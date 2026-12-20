@@ -21,8 +21,15 @@ Either the country is not covered yet, or OpenStreetMap has few parkings mapped 
 **Are the hotel prices real?**
 The planner shows typical price ranges per country and hotel class as a guide. The exact price is always on the booking site. The planner never invents a price for a specific hotel.
 
-**Vans (3.5 t) — do the rules apply to me?**
-That depends on the vehicle, the trip and the country. EU rules for light commercial vehicles in international transport have been phased in. Choose "3.5 t van" in fleet mode to plan with rest stops and open parking near the hotel, and check the rules that apply to your company.
+**Vans (2.5–3.5 t) — do the rules apply to me?**
+Since **1 July 2026** they do if your van has a maximum permissible mass **over 2.5 t and up to 3.5 t** and you carry goods **for hire or reward across borders or as cabotage** (Regulation (EU) 2020/1054). In that case you need a second-generation smart tachograph and must follow the EC 561/2006 driving and rest rules.
+They do **not** apply to own-account transport (your company's own goods) or to purely domestic trips. Not every van is covered, so check your case with your company or the national enforcement authority. Choose "3.5 t van" in fleet mode to plan shifts, breaks and open parking near the hotel.
+
+**Why was the planner created?**
+Because of exactly that change. Idea and first builds: July 2026, right after the rules took effect. Domain and first public prototype: 13 August 2026. Since then: 24 countries planned, six languages.
+
+**Can I see any of the code?**
+Yes. Five production modules (QR generator, event delegation, HTML escaping, request queue, report form) are published in [showcase/](../showcase/) with tests and a [live demo](https://wlodrek.github.io/automotel-eu-hub/demo/). Their SHA-256 hashes match the files the live site serves. How the whole system is built is described in [architecture.md](architecture.md).
 
 **Which languages are supported?**
 English, Polish, German, Russian, Ukrainian and Belarusian.

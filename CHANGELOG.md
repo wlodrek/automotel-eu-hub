@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — public code showcase & v0.2.36
+- Five production modules of the site are now public in [showcase/](showcase/) (MIT): QR generator, event delegation for a strict CSP, HTML escaping, request queue and report form. They come with tests, a SHA-256 manifest matching the live files, and a live demo.
+- New engineering notes: [docs/architecture.md](docs/architecture.md).
+- New **AutoMotel EU brand emblem**: favicon, PWA app icons (`192×192`, `512×512`) and social link preview image (`og:image`).
+
 ## December 2026 — v0.2.35
 - **Report / Idea** button in the footer and in the Contact window: report a bug, suggest an idea or flag wrong data via GitHub or e-mail. Technical context is optional and visible before sending.
 - The **Contact** window is now translated into all six languages and shows the real support address.

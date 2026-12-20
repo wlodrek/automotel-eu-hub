@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>AutoMotel EU — code showcase</title>
+    <meta name="description" content="Live demo of production modules of automotel.eu: local QR codes (ISO/IEC 18004), CSP-safe event delegation, HTML escaping and a 1 request/s queue.">
+    <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="top">
+    <h1>AutoMotel EU — code showcase</h1>
+    <p class="lead">
+        These are <strong>production files</strong> of <a href="https://automotel.eu/" rel="noopener">automotel.eu</a>, byte-identical
+        (see <a href="https://github.com/wlodrek/automotel-eu-hub/blob/main/showcase/MANIFEST.md" rel="noopener">MANIFEST.md</a>), running under a
+        strict Content Security Policy: no inline scripts, no inline handlers, no inline styles, no network access.
+    </p>
+    <nav class="links">
+        <a href="https://github.com/wlodrek/automotel-eu-hub/tree/main/showcase" rel="noopener">Source &amp; tests</a>
+        <a href="https://github.com/wlodrek/automotel-eu-hub/blob/main/docs/architecture.md" rel="noopener">Architecture notes</a>
+    </nav>
+</header>
+
+<main class="grid">
+    <section class="card" id="qr">
+        <h2>1 · QR code generated in the browser</h2>
+        <p class="hint"><code>qr_code.js</code> — ISO/IEC 18004 byte mode, versions 1–20, Reed–Solomon, automatic mask by penalty score. The waybill QR codes on printed route sheets are made like this — no external QR service ever sees the route.</p>
+        <label for="qrText">Text or link</label>
+        <textarea id="qrText" rows="3" maxlength="900">https://automotel.eu/</textarea>
+        <label for="qrEcl">Error correction</label>
+        <select id="qrEcl">
+            <option value="L">L — 7 %</option>
+            <option value="M" selected>M — 15 %</option>
+            <option value="Q">Q — 25 %</option>
+            <option value="H">H — 30 %</option>
+        </select>
+        <div class="qr-out" id="qrOut" aria-live="polite"></div>
+        <p class="meta" id="qrMeta"></p>
+    </section>
+
+    <section class="card" id="delegation">
+        <h2>2 · Event delegation without inline handlers</h2>
+        <p class="hint"><code>dom_actions.js</code> — one listener per event type on <code>document</code>. Elements name an action from a frozen white list (<code>data-click</code>, <code>data-input</code>…); arguments are typed. Anything else is refused.</p>
+        <div class="buttons">
+            <button type="button" data-click="switchMapLayer" data-arg="satellite">switchMapLayer("satellite")</button>
+            <button type="button" data-click="setSosTimeBuffer" data-arg="15">setSosTimeBuffer(15)</button>
+            <button type="button" class="bad" data-click="setSosTimeBuffer" data-arg="15px">number arg "15px" → refused</button>
+            <button type="button" class="bad" data-click="alert" data-arg="1">alert → not in the white list</button>
+            <button type="button" class="bad" data-click="constructor">constructor → refused</button>
+        </div>
+        <div class="nested" data-click="selectHotelCard" data-arg="hotel-7">
+            <span>Card <code>data-click="selectHotelCard"</code></span>
+            <button type="button" data-click="toggleMapLegend">inner button (both fire, inner first)</button>
+        </div>
+        <label for="delegInput">Typed value (<code>data-input</code>)</label>
+        <input id="delegInput" type="text" placeholder="type here" data-input="onHelpSearchInput">
+        <ol class="log" id="delegLog" aria-live="polite"></ol>
+    </section>
+
+    <section class="card" id="escape">
+        <h2>3 · Escaping untrusted text</h2>
+        <p class="hint"><code>html_utils.js</code> — place names from OpenStreetMap, shared links and user input pass <code>escapeHtml()</code> before they reach markup.</p>
+        <label for="escIn">Untrusted input</label>
+        <textarea id="escIn" rows="3">&lt;img src=x onerror=alert(1)&gt; Hotel "Sonne" &amp; Spa</textarea>
+        <p class="meta">escapeHtml() result</p>
+        <pre class="code" id="escCode"></pre>
+        <p class="meta">Rendered with innerHTML after escaping</p>
+        <div class="rendered" id="escOut"></div>
+    </section>
+
+    <section class="card" id="limiter">
+        <h2>4 · One request per second, cancellable per group</h2>
+        <p class="hint"><code>rate_limiter.js</code> — every OpenStreetMap request of the page goes through one FIFO queue (usage policy: 1 request/s). A newer request of the same group supersedes the older one; other groups are untouched. Requests here are simulated (the page has no network access).</p>
+        <div class="buttons">
+            <button type="button" id="limBurst">5 geocoding requests (no group)</button>
+            <button type="button" id="limTabs">3 quick tab switches (group "hotels")</button>
+            <button type="button" id="limClear" class="ghost">Clear</button>
+        </div>
+        <div class="timeline" id="limTimeline" aria-live="polite"></div>
+        <p class="legend"><span class="sw sw-wait"></span>waiting in queue <span class="sw sw-run"></span>request <span class="sw sw-abort"></span>superseded</p>
+    </section>
+</main>
+
+<footer class="foot">
+    <p>Code in <code>showcase/</code>: MIT licence. Planner: <a href="https://automotel.eu/" rel="noopener">automotel.eu</a> · <a href="https://auratir.com/" rel="noopener">auratir.com</a></p>
+</footer>
+
+<script src="../src/html_utils.js"></script>
+<script src="../src/qr_code.js"></script>
+<script src="../src/rate_limiter.js"></script>
+<script src="../src/dom_actions.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

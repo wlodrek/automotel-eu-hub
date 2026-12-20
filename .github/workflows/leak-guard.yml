@@ -1,8 +1,12 @@
 name: Leak guard
 
-# Blocks pushes and pull requests that would publish private material: infrastructure details, secrets, partner IDs,
-# internal journals or any application code / config. The deny-list is stored base64-encoded, so this file does not
-# match itself.
+# Blocks pushes and pull requests that would publish private material. v2 (code showcase):
+#   1. only an exact list of paths may exist (documentation, templates, workflows, the 5 showcase modules, tests, demo);
+#   2. deny-list: infrastructure details, secrets, partner identifiers, internal journals — stored base64-encoded so
+#      this file does not match itself; matching lines are reported by number only, never printed;
+#   3. showcase limits: code files ≤ 64 KB, lines ≤ 400 characters (no minified blobs), showcase/ ≤ 300 KB;
+#   4. every showcase/src file is listed in showcase/MANIFEST.md and matches its SHA-256 (no hand edits that differ
+#      from production).
 on:
   push:
   pull_request:
@@ -16,23 +20,54 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deny-list scan
-        env:
-          DENY_B64: "NDYuMjI0Lgo4MjkyCmhldHpuZXIKZnVlbHN5bmMKLmVudgpUQU5LRVJLT0VOSUcKMTAxODYwNTE3CkNMQVVERQpHRU1JTkkK"
+      - name: 1 · Allowed paths only
         run: |
-          echo "$DENY_B64" | base64 -d > "$RUNNER_TEMP/deny.txt"
-          if grep -rInFi -f "$RUNNER_TEMP/deny.txt" --exclude-dir=.git . ; then
-            echo "::error::Private material found (lines above). Remove it before publishing."
-            exit 1
-          fi
-          echo "Deny-list: clean"
-
-      - name: Documentation and templates only
-        run: |
-          bad=$(find . -path ./.git -prune -o -type f -print | grep -Ev '^\./(LICENSE|[^/]+\.md|docs/[^/]+\.md|\.github/(ISSUE_TEMPLATE|workflows)/[^/]+\.ya?ml)$' || true)
+          allow='^\./(LICENSE|[A-Z][A-Z_]*\.md|docs/[a-z0-9_-]+\.md|\.github/CODEOWNERS|\.github/(ISSUE_TEMPLATE|workflows)/[a-z0-9_-]+\.ya?ml'
+          allow="$allow"'|showcase/(README\.md|MANIFEST\.md|LICENSE)|showcase/src/(html_utils|qr_code|rate_limiter|dom_actions|feedback_report)\.js'
+          allow="$allow"'|showcase/tests/(_load\.mjs|_qr_decode\.js|[a-z0-9_]+\.test\.mjs)|showcase/demo/(index\.html|demo\.js|demo\.css))$'
+          bad=$(find . -path ./.git -prune -o -type f -print | grep -Ev "$allow" || true)
           if [ -n "$bad" ]; then
             echo "$bad"
-            echo "::error::Only Markdown documentation, LICENSE and GitHub templates / workflows belong in this public hub."
+            echo "::error::Files outside the allowed list (application code, configs and data never belong in this public hub)."
             exit 1
           fi
-          echo "File types: clean"
+          echo "Paths: clean"
+
+      - name: 2 · Deny-list scan
+        env:
+          DENY_B64: "NDYuMjI0Lgo4MjkyCmhldHpuZXIKZnVlbHN5bmMKLmVudgpUQU5LRVJLT0VOSUcKMTAxODYwNTE3CkNMQVVERQpHRU1JTkkKUEFSVE5FUl9DT05GSUcKQ09VTlRSWV9IT1RFTF9QUklDRV9USUVSUwp0a3FsaGNlCmpkb3FvY3kKYW5yZG9lenJzCmRwYm9sdncKa3F6eWZqCmdocF8KZ2l0aHViX3BhdF8KUFJJVkFURSBLRVkKMTQzMTI5MDcKMTU3MzQ4NDkKMTQzMTI4OTEKMTU3MzQ4OTcKMTU3MzQzNTEKMTU3MzQzNTIKMTU3MzQ3NTQKMTcwODU3NTgK"
+        run: |
+          echo "$DENY_B64" | base64 -d > "$RUNNER_TEMP/deny.txt"
+          found=0
+          while IFS= read -r -d '' f; do
+            lines=$(perl -pe 's/\b[0-9a-f]{64}\b//g' "$f" | grep -nFi -f "$RUNNER_TEMP/deny.txt" | cut -d: -f1 | head -5 | tr '\n' ' ' || true)
+            if [ -n "$lines" ]; then echo "::error file=${f#./}::deny-list match on line(s) $lines"; found=1; fi
+          done < <(find . -path ./.git -prune -o -type f -print0)
+          [ "$found" -eq 0 ] || exit 1
+          echo "Deny-list: clean"
+
+      - name: 3 · Showcase limits
+        run: |
+          bad=0; total=0
+          while IFS= read -r -d '' f; do
+            size=$(wc -c < "$f"); total=$((total + size))
+            case "$f" in *.js|*.mjs|*.html|*.css)
+              if [ "$size" -gt 65536 ]; then echo "::error file=$f::$size bytes > 64 KB"; bad=1; fi;;
+            esac
+            long=$(perl -CSD -nle 'print $. if length > 400' "$f" | head -3 | tr '\n' ' ')
+            if [ -n "$long" ]; then echo "::error file=$f::lines longer than 400 characters: $long"; bad=1; fi
+          done < <(find showcase -type f -print0)
+          if [ "$total" -gt 307200 ]; then echo "::error::showcase/ is $total bytes > 300 KB"; bad=1; fi
+          [ "$bad" -eq 0 ] || exit 1
+          echo "Limits: clean ($total bytes)"
+
+      - name: 4 · SHA-256 = MANIFEST
+        working-directory: showcase
+        run: |
+          sums=$(sed -nE 's/^\| `([^`]+)` \|.*\| [0-9]+ \| `([0-9a-f]{64})` \|$/\2  \1/p' MANIFEST.md)
+          if [ -z "$sums" ]; then echo "::error file=showcase/MANIFEST.md::no hashed rows"; exit 1; fi
+          echo "$sums" | sha256sum -c --strict
+          for f in src/*.js; do
+            if ! echo "$sums" | grep -q "  $f$"; then echo "::error file=showcase/$f::not listed in MANIFEST.md"; exit 1; fi
+          done
+          echo "Manifest: $(echo "$sums" | wc -l) files verified"

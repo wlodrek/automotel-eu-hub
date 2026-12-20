@@ -2,6 +2,11 @@
 
 Professional drivers of trucks (and of vans when the rules apply to them) follow **Regulation (EC) No 561/2006**. The planner builds your route around these rules. Here they are in plain words.
 
+## What changed on 1 July 2026
+Until then these rules were mainly for **trucks over 3.5 t**. Since **1 July 2026** (Regulation (EU) 2020/1054, the "Mobility Package") they also apply to **vans over 2.5 t and up to 3.5 t** when the van is used for **international transport or cabotage for hire or reward**, which means carrying goods for customers across borders, or within another EU country. Such vans also need a **second-generation smart tachograph**.
+
+**Not** covered by this change: vans used only for your own company's goods (own-account transport) and purely domestic trips. Check what applies to your company. This planner was started in July 2026 to help exactly these drivers.
+
 ## A normal day for one driver
 1. Drive up to **4 h 30 min**.
 2. Take a **45-minute break**. It can be split into 15 + 30 minutes, in that order.

@@ -1,8 +1,27 @@
 # AutoMotel EU · AuraTIR — public hub
 
+[![showcase-ci](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg)](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml)
+[![Leak guard](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg)](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml)
+
 **[automotel.eu](https://automotel.eu/)** (also available as **[auratir.com](https://auratir.com/)**) is a free web planner for truck drivers, 3.5 t vans and road trips in Europe. It plans legal rest stops under the EU driving-time rules (Regulation (EC) No 561/2006) and shows TIR truck parking, budget motels at motorway exits and fuel costs along the route.
 
-This repository is the project's **public hub**. Use it to report problems, suggest ideas and follow what changes. The application's source code is private and is **not** published here.
+## Why it exists: the EU rules of 1 July 2026
+
+On **1 July 2026** the EU Mobility Package (Regulation (EU) 2020/1054) extended the driving and rest rules of Regulation (EC) No 561/2006 to vans as well. They now apply to **vans over 2.5 t and up to 3.5 t used in international transport or cabotage for hire or reward**, which also need a second-generation smart tachograph. Own-account transport and purely domestic trips are not covered by this change, and trucks over 3.5 t were already subject to the rules.
+
+Many van drivers suddenly had to plan shifts, legal breaks and overnight stops, and the tools on the market were made for 40-tonne trucks or for tourists. AutoMotel EU was started to close that gap:
+- **July 2026:** idea and first local builds;
+- **13 August 2026:** domain and first public prototype online;
+- **November 2026:** structured release history (v0.2.1);
+- **December 2026:** six languages, a plan for 24 countries, and this public hub.
+
+## What this repository is
+
+The project's **public hub**: report problems, suggest ideas, follow what changes and look at real production code.
+- **[showcase/](showcase/)** — five production modules, byte-identical to the live site and checked by SHA-256, with tests and a **[live demo](https://wlodrek.github.io/automotel-eu-hub/demo/)**: a local QR generator (ISO/IEC 18004), event delegation that works under a strict CSP, HTML escaping and a 1 request/s queue. MIT licence.
+- **[docs/architecture.md](docs/architecture.md)** — how the planner is built: plain ES2015+ without a framework, strict CSP, PWA, Canvas maps, the OpenStreetMap data pipeline for 24 countries, and the testing approach.
+
+The planning core (tachograph shifts, parking selection, Safe Pair, corridor hotels) and the data pipeline remain private.
 
 ## Report a problem or suggest an idea
 
@@ -19,6 +38,8 @@ This repository is the project's **public hub**. Use it to report problems, sugg
 
 | Document | What it covers |
 |---|---|
+| [showcase/](showcase/) | Production modules with tests, SHA-256 manifest and [live demo](https://wlodrek.github.io/automotel-eu-hub/demo/) |
+| [docs/architecture.md](docs/architecture.md) | Engineering notes: stack, security model, offline, maps, data pipeline, tests |
 | [docs/site-map.md](docs/site-map.md) | Every screen and button of the planner, in one page |
 | [docs/eli5.md](docs/eli5.md) | The EU driving and rest rules, explained simply |
 | [docs/countries.md](docs/countries.md) | Which countries have truck-parking and hotel data, and how often it is refreshed |
@@ -34,6 +55,6 @@ The planner is available in English, Polish, German, Russian, Ukrainian and Bela
 
 ## Licence
 
-The documentation in this repository is licensed under [CC BY-NC-ND 4.0](LICENSE). "AutoMotel EU" and "AuraTIR" are the project's names. The licence does not cover the names, the website or the application.
+The documentation in this repository is licensed under [CC BY-NC-ND 4.0](LICENSE). The code in [showcase/](showcase/) is licensed under [MIT](showcase/LICENSE). "AutoMotel EU" and "AuraTIR" are the project's names. The licence does not cover the names, the website or the application.
 
 The planner is a planning aid. It does not replace the tachograph, the road signs or the rules of your company and the country you drive in.

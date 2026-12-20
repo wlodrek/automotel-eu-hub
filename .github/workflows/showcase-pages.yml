@@ -1,0 +1,44 @@
+name: showcase-pages
+
+# Publishes showcase/ (production modules + demo) to GitHub Pages after the tests pass.
+# One-time setup: Settings → Pages → Source: "GitHub Actions". Demo URL: https://wlodrek.github.io/automotel-eu-hub/demo/
+on:
+  push:
+    branches: [main]
+    paths: ["showcase/**", ".github/workflows/showcase-pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test showcase/tests/*.test.mjs
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}demo/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: showcase
+      - id: deployment
+        uses: actions/deploy-pages@v4
