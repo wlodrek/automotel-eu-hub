@@ -23,7 +23,7 @@ jobs:
       - name: 1 · Allowed paths only
         run: |
           allow='^\./(LICENSE|[A-Z][A-Z_]*\.md|docs/[a-z0-9_-]+\.md|\.github/CODEOWNERS|\.github/(ISSUE_TEMPLATE|workflows)/[a-z0-9_-]+\.ya?ml'
-          allow="$allow"'|showcase/(README\.md|MANIFEST\.md|LICENSE)|showcase/src/(html_utils|qr_code|rate_limiter|dom_actions|feedback_report)\.js'
+          allow="$allow"'|showcase/(README\.md|MANIFEST\.md|LICENSE|index\.html)|showcase/src/(html_utils|qr_code|rate_limiter|dom_actions|feedback_report)\.js'
           allow="$allow"'|showcase/tests/(_load\.mjs|_qr_decode\.js|[a-z0-9_]+\.test\.mjs)|showcase/demo/(index\.html|demo\.js|demo\.css))$'
           bad=$(find . -path ./.git -prune -o -type f -print | grep -Ev "$allow" || true)
           if [ -n "$bad" ]; then
