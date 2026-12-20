@@ -1,0 +1,47 @@
+name: Weekly digest
+
+# Every Monday: one issue that lists the reports opened during the last 7 days (bug / idea / data), so nothing is
+# missed. Uses only the built-in GITHUB_TOKEN; also makes sure the labels used by the issue forms exist.
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create site-report  -R "$REPO" --color 1d76db --description "Sent from the site's Report / Idea form" --force
+          gh label create bug          -R "$REPO" --color d73a4a --description "Something does not work" --force
+          gh label create idea         -R "$REPO" --color a2eeef --description "Feature or improvement" --force
+          gh label create data         -R "$REPO" --color fbca04 --description "Parking, hotel, price or border data" --force
+          gh label create needs-triage -R "$REPO" --color ededed --description "Not reviewed yet" --force
+          gh label create digest       -R "$REPO" --color 5319e7 --description "Weekly digest" --force
+
+      - name: Post the digest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          since=$(date -u -d '7 days ago' +%Y-%m-%d)
+          gh issue list -R "$REPO" --state all --limit 300 --search "created:>=$since -label:digest" \
+            --json number,title,state,labels \
+            --jq '.[] | "- #\(.number) [\(.state | ascii_downcase)] \(.title) — \([.labels[].name] | join(", "))"' > items.md
+          n=$(grep -c '^- #' items.md || true)
+          if [ "$n" -eq 0 ]; then echo "No new reports since $since."; exit 0; fi
+          open_triage=$(gh issue list -R "$REPO" --state open --label needs-triage --limit 300 --json number --jq 'length')
+          {
+            echo "**$n** new report(s) since $since. Still waiting for triage: **$open_triage**."
+            echo
+            cat items.md
+          } > body.md
+          gh issue create -R "$REPO" --title "Weekly digest — since $since" --label digest --body-file body.md

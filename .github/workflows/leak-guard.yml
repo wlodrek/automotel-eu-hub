@@ -1,0 +1,38 @@
+name: Leak guard
+
+# Blocks pushes and pull requests that would publish private material: infrastructure details, secrets, partner IDs,
+# internal journals or any application code / config. The deny-list is stored base64-encoded, so this file does not
+# match itself.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deny-list scan
+        env:
+          DENY_B64: "NDYuMjI0Lgo4MjkyCmhldHpuZXIKZnVlbHN5bmMKLmVudgpUQU5LRVJLT0VOSUcKMTAxODYwNTE3CkNMQVVERQpHRU1JTkkK"
+        run: |
+          echo "$DENY_B64" | base64 -d > "$RUNNER_TEMP/deny.txt"
+          if grep -rInFi -f "$RUNNER_TEMP/deny.txt" --exclude-dir=.git . ; then
+            echo "::error::Private material found (lines above). Remove it before publishing."
+            exit 1
+          fi
+          echo "Deny-list: clean"
+
+      - name: Documentation and templates only
+        run: |
+          bad=$(find . -path ./.git -prune -o -type f -print | grep -Ev '^\./(LICENSE|[^/]+\.md|docs/[^/]+\.md|\.github/(ISSUE_TEMPLATE|workflows)/[^/]+\.ya?ml)$' || true)
+          if [ -n "$bad" ]; then
+            echo "$bad"
+            echo "::error::Only Markdown documentation, LICENSE and GitHub templates / workflows belong in this public hub."
+            exit 1
+          fi
+          echo "File types: clean"

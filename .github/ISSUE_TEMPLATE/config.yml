@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private report or security issue (e-mail support@automotel.eu)
+    url: https://github.com/wlodrek/automotel-eu-hub/blob/main/SECURITY.md
+    about: Anything with personal data, and every security issue, goes to support@automotel.eu, not to a public issue.
+  - name: Open the planner
+    url: https://automotel.eu/
+    about: The EU tachograph rest planner with TIR parking and motels (also at auratir.com).

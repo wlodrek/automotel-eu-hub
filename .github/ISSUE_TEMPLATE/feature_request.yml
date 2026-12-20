@@ -1,0 +1,29 @@
+name: Idea
+description: Suggest a feature or an improvement
+title: "[idea] "
+labels: ["site-report", "idea", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas from drivers and dispatchers shape the [roadmap](https://github.com/wlodrek/automotel-eu-hub/blob/main/ROADMAP.md). Please search existing issues first and add a 👍 if your idea is already there.
+  - type: textarea
+    id: description
+    attributes:
+      label: Your idea
+      description: What would you like to do, and why? Who would it help (truck driver, van driver, dispatcher, road trip)?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Technical context (optional)
+      description: Filled in by the site if you chose to attach it. No coordinates, route or browser identification.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal data (names, plates, phone numbers, exact addresses, coordinates).
+          required: true

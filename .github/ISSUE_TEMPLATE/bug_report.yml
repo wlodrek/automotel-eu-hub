@@ -1,0 +1,30 @@
+name: Bug report
+description: Something on automotel.eu / auratir.com does not work as expected
+title: "[bug] "
+labels: ["site-report", "bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping drivers! Please **do not post personal data**: no names, phone numbers, licence plates, exact home addresses or GPS coordinates. Issues are public.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead? The site's "Report / Idea" button fills this in for you.
+      placeholder: "Example: Route Gdańsk → Lyon, truck, single driver — shift 2 is longer than 9 hours."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Technical context (optional)
+      description: Version, language, mode, vehicle, brand, viewport type and screen width rounded to 100 px. No coordinates, route or browser identification.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal data (names, plates, phone numbers, exact addresses, coordinates).
+          required: true

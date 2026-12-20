@@ -1,0 +1,49 @@
+# Site map — what is where on automotel.eu
+
+A one-page tour of the planner. The same interface is served on automotel.eu and auratir.com.
+
+## 1. Header
+- **Language** — EN, PL, DE, RU, UA, BE. The choice is remembered on your device.
+- **Theme** — light or dark.
+- **Help** — guides and a glossary with search, in all six languages.
+
+## 2. Mode
+- **Trip** — cars, campers and motorbikes: a comfortable daily distance and hotels at motorway exits.
+- **Fleet** — trucks and 3.5 t vans: tachograph shifts under EC 561/2006. Fleet mode has two roles:
+  - **Dispatcher** — plans the route and sends it to the driver;
+  - **Driver** — sees the plan.
+
+## 3. Route form
+- **From / To**, plus optional waypoints. Waypoints can be reordered or removed.
+- **Vehicle** — truck, 3.5 t van, car, camper or motorbike. Campers can set their height, so low-clearance hotels are filtered out.
+- **Crew** (fleet) — single driver or a two-driver crew.
+- **Start time**, and optionally a 10-hour driving day (allowed twice a week).
+- **Calculate** builds the route and the rest plan.
+
+## 4. Results
+- **Summary** — distance, driving time, number of shifts, tolls and fuel estimate, plus warnings for countries with little parking data.
+- **Shift tabs** — one tab per driving shift. Each tab has an overnight stop card with:
+  - truck parking or hotels nearby;
+  - **TIR Safe Pair** (a parking with a hotel within walking distance);
+  - links to book a hotel.
+- **Rest-point slider** — move the overnight stop earlier or later along the route.
+- **Fuel advisor** — where filling up across a border saves money.
+
+## 5. Map
+- **Layers** — roads, dark and satellite.
+- **Markers** — the route, overnight stops, truck parkings and corridor hotels.
+- **Legend** — explains the markers.
+- **Mobile view** — switch between the map and the list.
+
+## 6. Sharing and printing
+- **Share link** — opens the same plan on another device.
+- **Driver waybill** (fleet) — a link the driver opens. It contains no personal data, and the address is cleared from the browser right after it opens.
+- **PDF route sheet** — a printable plan with QR codes for every overnight stop. The QR codes are generated in your browser.
+
+## 7. SOS
+- **SOS rest stop** — the nearest legal rest point and hotels from your current position. Location is used only on your device.
+
+## 8. Footer
+- **Contact** — support and partnership e-mails.
+- **Report / Idea** — the report form. See the [README](../README.md#report-a-problem-or-suggest-an-idea).
+- **Privacy (GDPR / RODO)** — the privacy notice. See [privacy.md](privacy.md).

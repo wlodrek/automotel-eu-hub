@@ -1,0 +1,42 @@
+name: Data issue
+description: Wrong or missing truck parking, a closed motel, a wrong price, border or country warning
+title: "[data] "
+labels: ["site-report", "data", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Truck-parking and hotel data comes from OpenStreetMap. A fix made in OpenStreetMap reaches everyone with the next rebuild (about every 10 days). Tell us here too, so we can check it.
+        Name the place by its name, town and motorway exit, **not** by your own position.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - Truck parking missing / wrong / closed
+        - Hotel or motel missing / wrong / closed
+        - Price or fuel cost
+        - Country border or country warning
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Details
+      description: Name of the place, town, road and exit; what is wrong and what is right. A link to the OpenStreetMap object helps.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Technical context (optional)
+      description: Filled in by the site if you chose to attach it. No coordinates, route or browser identification.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal data (names, plates, phone numbers, home addresses).
+          required: true
