@@ -60,6 +60,11 @@ const DOM_ACTIONS = Object.freeze({
     removeWaypoint: "number",
     // Итоги маршрута, PDF, топливный советник
     openFullRouteInGoogleMaps: "none",
+    // v0.2.39: «📌 Мои ночлеги» (pinned_stays.js) — закрепить / открепить, «🧭 Маршрут дня», выбор объёма Google Maps
+    togglePinnedStay: "string",
+    unpinStayNight: "number",
+    openDayRouteInGoogleMaps: "number",
+    chooseGoogleMapsScope: "string",
     shareRouteToDriver: "none",
     generatePDFReport: "none",
     zoomToFuelAdvisorBorder: "none",
