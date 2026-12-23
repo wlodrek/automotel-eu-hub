@@ -33,6 +33,12 @@
 const DOM_ACTIONS = Object.freeze({
     // Шапка, режимы, подрежимы
     toggleNightHUDMode: "none",
+    // v0.2.40: «⚙ Вид» (ui_view.js) — окно, пресет, галочка виджета, чип скрытой настройки, «Всегда разблокировано»
+    openUiViewModal: "none",
+    setUiPreset: "string",
+    toggleUiWidget: "string",
+    revealUiWidget: "string",
+    setUiMapUnlocked: "none",
     setAppMode: "string",
     setTouristSubMode: "string",
     setB2BSubMode: "string",
