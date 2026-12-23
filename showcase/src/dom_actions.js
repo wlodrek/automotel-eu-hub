@@ -60,6 +60,8 @@ const DOM_ACTIONS = Object.freeze({
     validateAndRecalcFuelConsumption: "none",
     setFuelType: "string",
     setHighwayRadius: "number",
+    // v0.2.44: «Повторить» в плашке незагруженных стран (data_files.js)
+    retryFailedDataFiles: "none",
     // Точки маршрута (шаблоны ui_controller.js)
     moveWaypointUp: "number",
     moveWaypointDown: "number",
