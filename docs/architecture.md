@@ -22,7 +22,8 @@ Overnight, many van operators and drivers needed answers that heavy-truck driver
 - **Works on a phone in a truck cab.** Slow mobile networks, small screens and gloves all matter. The planner keeps working when the connection drops.
 
 ## 3. Front end: plain ES2015+, no framework, no build step
-- **24 modules** under `js/modules/` plus a small orchestrator:
+- **Zero third-party front-end CDNs.** Leaflet `1.9.4`, the variable `Inter` font (`400–700`) and a trimmed icon font (`AM Icons`, 89 icons, ~9.5 KB) are all self-hosted in `assets/vendor/`.
+- **26+ modules** under `js/modules/` plus a small orchestrator:
   - modules for routing, tachograph shifts, truck parking, hotels, fuel, UI and so on;
   - the orchestrator handles boot, state and synchronisation.
 - Every module is a classic browser script that is loaded in a fixed order, so the files the browser runs are the files in the repository. There is no bundler, transpiler or framework.
@@ -30,7 +31,7 @@ Overnight, many van operators and drivers needed answers that heavy-truck driver
 - **Leaflet 1.9.4** draws the map, **OSRM** calculates the route, and **OpenStreetMap** services provide geocoding and points of interest.
 
 ## 4. Security model: strict CSP without inline code
-- The page contains **no inline executable script, no `on*=` handler and no `style=` attribute**. The Content Security Policy allows scripts and styles from the site itself plus a short list of CDNs. That list is pinned by tests.
+- The page contains **no inline executable script, no `on*=` handler and no `style=` attribute**. The Content Security Policy allows scripts, styles and fonts strictly from `'self'` (plus privacy-friendly analytics `script-src` for Plausible) — zero external font, style or JS CDNs.
 - **Event delegation** ([`dom_actions.js`](../showcase/src/dom_actions.js)) makes this possible:
   - one listener per event type sits on `document`;
   - elements name an action from a **frozen white list** (`data-click="switchMapLayer" data-arg="satellite"`);

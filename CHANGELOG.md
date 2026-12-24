@@ -2,6 +2,28 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.45 (self-hosted fonts, instant demo route & road warnings)
+- **Self-hosted icons and fonts:** trimmed icon font (`AM Icons`, 89 icons, ~9.5 KB) and local variable `Inter` (`400–700`), removing all external style and font CDNs.
+- **Instant demo route & honest analytics:** the initial Warszawa → Berlin demo loads from a local file with zero requests to the public routing server; route calculation events count only human actions, and route failures are tracked anonymously.
+- **Vehicle-profile & shift warnings:** clear note under route summary for trucks (height, weight and truck bans not covered by car routing) and campers, plus an in-shift `13 / 15 / 21 h` spread warning and an updated OpenStreetMap "Fix map" attribution link.
+- **New link preview banner (`og:image`)** featuring car, cruiser motorbike, campervan, semi-truck and roadside hotel.
+
+## December 2026 — v0.2.44 (night Booking dates, resilient country loading & local Leaflet)
+- **Night arrivals (`00:00–04:59`):** Booking.com links automatically shift check-in to the previous night with a clear note on the card.
+- **Reliable offline & data loading:** retries on temporary errors, clear notice with a **Retry** button if a country file fails to load, line-based country selection (fewer downloads on long routes), separate persistent country-data cache, lighter service worker, and **self-hosted Leaflet 1.9.4**.
+
+## December 2026 — v0.2.42 – v0.2.43 (reliability & accuracy wave)
+- **Accurate addresses & offline routes:** full addresses stay intact with saved coordinates; offline copies match polyline segments instead of simplified vertices (no missing truck parkings).
+- **Safer GPS & sharing:** no fallback city when GPS is unavailable; race-safe switching between routes, SOS and "Near me"; robust URL-safe share links that preserve user settings; raw live OSM cache filtered per vehicle; comma-safe `?stops=`; `45 h` weekly rest warning after 6 shifts; proper in-shift arrival clock.
+
+## December 2026 — v0.2.40 – v0.2.41 (modular UI & route-first positioning)
+- **Route-first focus:** hotels, parking and rest stops for every road traveller in 23 published countries, with B2B tachograph tools as a pro mode. Country-level price estimates are **opt-in** (off by default inside **⚙ View**).
+- **Modular **⚙ View** panel:** toggle 15 widgets with dependency rules, **Simple / Pro / Custom** presets, hidden-setting chips, compact `26 px` map zoom, **Booking + 📌** buttons directly inside map popups, and mobile **Back** above the zoom buttons.
+
+## December 2026 — v0.2.37 – v0.2.39 (pinned stays & mobile map polish)
+- **📌 Pinned stays:** pin one chosen hotel per night from cards, popups or the slider; syncs to **Google Maps** (route or day route), driver waybills and PDF QR codes.
+- **Mobile map controls:** auto-fit route framing, draggable map/panel divider with **🔒**, **ⓘ** layer legend, Android **Back** button support, and clearer parking/hotel markers.
+
 ## December 2026 — public code showcase & v0.2.36
 - Five production modules of the site are now public in [showcase/](showcase/) (MIT): QR generator, event delegation for a strict CSP, HTML escaping, request queue and report form. They come with tests, a SHA-256 manifest matching the live files, and a live demo.
 - New engineering notes: [docs/architecture.md](docs/architecture.md).

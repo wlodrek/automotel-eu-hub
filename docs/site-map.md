@@ -5,6 +5,7 @@ A one-page tour of the planner. The same interface is served on automotel.eu and
 ## 1. Header
 - **Language** — EN, PL, DE, RU, UA, BE. The choice is remembered on your device.
 - **Theme** — light or dark.
+- **⚙ View** — toggle 15 widgets (with dependency rules), pick **Simple / Pro / Custom** presets, toggle opt-in country price estimates (off by default), or enable always-unlocked mobile map resizing.
 - **Help** — guides and a glossary with search, in all six languages.
 
 ## 2. Mode
@@ -21,10 +22,11 @@ A one-page tour of the planner. The same interface is served on automotel.eu and
 - **Calculate** builds the route and the rest plan.
 
 ## 4. Results
-- **Summary** — distance, driving time, number of shifts, tolls and fuel estimate, plus warnings for countries with little parking data.
+- **Summary** — distance, driving time, number of shifts, tolls and fuel estimate, vehicle-profile note (truck/camper), plus warnings for countries with little or failed parking data.
 - **Shift tabs** — one tab per driving shift. Each tab has an overnight stop card with:
-  - truck parking or hotels nearby;
+  - truck parking or hotels nearby (with night-arrival Booking dates shifted to the previous night for `00:00–04:59`);
   - **TIR Safe Pair** (a parking with a hotel within walking distance);
+  - **📌** pin-your-stay button (also directly inside map popups next to Booking.com) synced to Google Maps and PDF QR codes;
   - links to book a hotel.
 - **Rest-point slider** — move the overnight stop earlier or later along the route.
 - **Fuel advisor** — where filling up across a border saves money.
