@@ -2,6 +2,14 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.47 – v0.2.48 (new pin + bed icon set, −93% PNG size)
+- **New brand icon across browser tabs & PWA:** pure vector `favicon.svg` combining a **route map pin** (location on the route), a **crisp white bed** (overnight rest), and a **sunset-to-night gradient** (driving into the night) — cropped edge-to-edge for clear legibility at `16 px` and `32 px`.
+- **93% lighter PNG icons:** `favicon-32`, `apple-touch-icon`, `192×192`, `512×512` and `maskable-512` re-rendered from the vector source (`~708 KB → ~47.5 KB`).
+
+## December 2026 — v0.2.46 (clean initial URL & honest mode metrics)
+- **Clean landing URL:** opening `/` keeps `https://automotel.eu/` clean and indexable instead of rewriting the demo route into `?stops=` query parameters; custom routes write to the URL from the first user action.
+- **Honest mode switch metric & cleaner console:** `mode_switch` fires only on actual user clicks, and missing `*.map` files return `404`.
+
 ## December 2026 — v0.2.45 (self-hosted fonts, instant demo route & road warnings)
 - **Self-hosted icons and fonts:** trimmed icon font (`AM Icons`, 89 icons, ~9.5 KB) and local variable `Inter` (`400–700`), removing all external style and font CDNs.
 - **Instant demo route & honest analytics:** the initial Warszawa → Berlin demo loads from a local file with zero requests to the public routing server; route calculation events count only human actions, and route failures are tracked anonymously.
