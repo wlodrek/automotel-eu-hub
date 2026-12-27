@@ -200,3 +200,8 @@ Five self-contained production modules are MIT-licensed with unit tests and a **
 ## Licence
 
 Documentation in this hub is licensed under [CC BY-NC-ND 4.0](LICENSE). Code in [showcase/](showcase/) is licensed under [MIT](showcase/LICENSE). "AutoMotel EU" and "AuraTIR" are project names; the licence does not cover the brand names, website, or private application code.
+
+---
+
+Copyright © 2026 AutoMotel EU & AuraTIR COM. All rights reserved.  
+Proprietary software. Unauthorized reproduction, distribution, or reverse engineering is strictly prohibited.
