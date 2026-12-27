@@ -2,7 +2,8 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
-## December 2026 — v0.2.47 – v0.2.48 (new pin + bed icon set, −93% PNG size)
+## December 2026 — v0.2.47 – v0.2.49 (new pin + bed icon set, −93% PNG size, tooltip fix)
+- **B2B mode tooltip polish (v0.2.49):** the EC 561/2006 hint now appears only when hovering or focusing the **B2B Fleet** button while in **Road Trip** mode, with the arrow centered under that button.
 - **New brand icon across browser tabs & PWA:** pure vector `favicon.svg` combining a **route map pin** (location on the route), a **crisp white bed** (overnight rest), and a **sunset-to-night gradient** (driving into the night) — cropped edge-to-edge for clear legibility at `16 px` and `32 px`.
 - **93% lighter PNG icons:** `favicon-32`, `apple-touch-icon`, `192×192`, `512×512` and `maskable-512` re-rendered from the vector source (`~708 KB → ~47.5 KB`).
 
