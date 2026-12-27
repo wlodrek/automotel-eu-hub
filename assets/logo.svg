@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 28 456 456" role="img" aria-label="AutoMotel EU">
+  <defs>
+    <linearGradient id="pinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffc11e"/>
+      <stop offset="22%" stop-color="#f98a28"/>
+      <stop offset="40%" stop-color="#d95484"/>
+      <stop offset="58%" stop-color="#8f34eb"/>
+      <stop offset="100%" stop-color="#6422e8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pinGrad)" d="M256 32C146 32 58 120 58 230c0 112 104 203 181 247 10 6 24 6 34 0 77-44 181-135 181-247C454 120 366 32 256 32z"/>
+  <g fill="#ffffff">
+    <rect x="113.5" y="142" width="28.5" height="171" rx="10"/>
+    <circle cx="199" cy="199" r="28.5"/>
+    <path d="M266 170.5H342c31 0 56.5 25.5 56.5 57H266a10 10 0 0 1-10-10v-37a10 10 0 0 1 10-10z"/>
+    <path d="M128 256h256.5c8 0 14 6 14 14v33c0 6-4 10-10 10H380c-6 0-10-4-10-10v-18.5H128z"/>
+  </g>
+</svg>

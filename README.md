@@ -1,71 +1,202 @@
-# AutoMotel EU · AuraTIR — public hub
+<p align="center">
+  <a href="https://automotel.eu/">
+    <img src="assets/og-image.jpg" alt="AutoMotel EU — Hotels, parking and rest stops along your route across Europe" width="100%">
+  </a>
+</p>
 
-[![showcase-ci](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg)](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml)
-[![Leak guard](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg)](https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml)
+<h1 align="center">
+  <img src="assets/logo.svg" alt="" width="34" align="absmiddle">&nbsp; AutoMotel EU · AuraTIR
+</h1>
 
-**[automotel.eu](https://automotel.eu/)** (also available as **[auratir.com](https://auratir.com/)**) is a free web planner for finding **hotels, parking and rest stops along any road route in Europe** — built for **everyone** (cars, motorbikes, campers, 3.5 t vans and trucks). For professional drivers and fleets, it adds a dedicated B2B mode with EU driving-time rules (Regulation (EC) No 561/2006), TIR truck parking and printable waybills.
+<p align="center">
+  <strong>Find hotels, parking and rest stops along your actual road route in Europe.</strong><br>
+  Built for everyone — <b>car, motorbike, camper, 3.5 t van &amp; truck</b> — with pro <b>EC 561/2006</b> tachograph &amp; TIR tools.<br>
+  Free · No sign-up · 6 languages · Offline-ready PWA · 100 % self-hosted frontend
+</p>
 
-## Why it exists: the EU rules of 1 July 2026
+<p align="center">
+  <a href="https://automotel.eu/"><img src="https://img.shields.io/badge/Live-automotel.eu-6d28d9?style=flat-square" alt="Live site"></a>
+  <a href="https://auratir.com/"><img src="https://img.shields.io/badge/Alias-auratir.com-f59e0b?style=flat-square" alt="AuraTIR alias"></a>
+  <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg?style=flat-square" alt="showcase-ci"></a>
+  <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
+  <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
+  <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
+  <img src="https://img.shields.io/badge/Tests-1%2C041%2B%20checks-16a34a?style=flat-square" alt="Tests">
+</p>
 
-On **1 July 2026** the EU Mobility Package (Regulation (EU) 2020/1054) extended the driving and rest rules of Regulation (EC) No 561/2006 to vans as well. They now apply to **vans over 2.5 t and up to 3.5 t used in international transport or cabotage for hire or reward**, which also need a second-generation smart tachograph. Own-account transport and purely domestic trips are not covered by this change, and trucks over 3.5 t were already subject to the rules.
+<p align="center">
+  <a href="https://automotel.eu/"><b>Open planner</b></a> ·
+  <a href="docs/scenarios.md"><b>Worked scenarios</b></a> ·
+  <a href="docs/countries.md"><b>Country coverage</b></a> ·
+  <a href="docs/architecture.md"><b>Architecture</b></a> ·
+  <a href="showcase/"><b>Public code showcase</b></a> ·
+  <a href="https://wlodrek.github.io/automotel-eu-hub/demo/"><b>Live showcase demo</b></a>
+</p>
 
-Many van drivers suddenly had to plan shifts, legal breaks and overnight stops, and the tools on the market were made for 40-tonne trucks or for tourists. AutoMotel EU was started to close that gap:
-- **July 2026:** idea and first local builds;
-- **13 August 2026:** domain and first public prototype online;
-- **November 2026:** structured release history (v0.2.1);
-- **December 2026:** six languages, 23 published countries (24-country plan), **100 % self-hosted frontend** (no font/style/script CDNs beyond privacy-friendly analytics), modular mobile UI (**⚙ View**), and this public hub.
+---
 
-## What this repository is
+## Why this project exists (July 2026)
 
-The project's **public hub**: report problems, suggest ideas, follow what changes and look at real production code.
-- **[showcase/](showcase/)** — five production modules, byte-identical to the live site and checked by SHA-256, with tests and a **[live demo](https://wlodrek.github.io/automotel-eu-hub/demo/)**: a local QR generator (ISO/IEC 18004), event delegation that works under a strict CSP, HTML escaping and a 1 request/s queue. MIT licence.
-- **[docs/architecture.md](docs/architecture.md)** — how the planner is built: plain ES2015+ without a framework, strict CSP, PWA, Canvas maps, the OpenStreetMap data pipeline for 24 countries, and the testing approach.
+On **1 July 2026**, the EU Mobility Package (Regulation (EU) 2020/1054) extended Regulation (EC) No 561/2006 driving and rest rules to **light commercial vehicles over 2.5 t and up to 3.5 t** used in international transport or cabotage for hire or reward (requiring a second-generation smart tachograph). Domestic runs and own-account transport are outside that rule; heavy trucks over 3.5 t were already covered.
 
-The planning core (tachograph shifts, parking selection, Safe Pair, corridor hotels, affiliate wiring) and the data pipeline remain in a **private repository**. This public hub holds only documentation, worked examples and the five verified open-source infrastructure modules above.
+Existing tools were split between 40-tonne fleet software and tourist hotel maps — leaving everyday drivers, van operators, campers, bikers and dispatchers juggling half a dozen tabs just to pick one sensible stop near the motorway.
 
-## See it in action: worked examples
+| When | Milestone |
+|---|---|
+| **July 2026** | Idea and first local prototypes right after the 1 July 2026 EU rules took effect |
+| **13 August 2026** | Domain registered and first public prototype online |
+| **November 2026** | Structured releases (`v0.2.1`), modular JS architecture, multi-country OSM data |
+| **December 2026** | **23 live European countries**, **6 languages**, **100 % self-hosted frontend**, unified brand & public hub |
 
-New to the site? Start with **[docs/scenarios.md](docs/scenarios.md)** — six step-by-step walkthroughs:
-- Weekend **car / motorbike** trip with the overnight slider and **📌** pinned stays → Google Maps
-- **Night arrival (`00:00–04:59`)** → Booking shifted to the previous night automatically
-- **3.5 t van** international run with open surface parking (`VAN`)
-- **Two-driver crew** + sudden destination change, shift-in-progress (`13 / 15 / 21 h`) and **SOS**
-- **Dispatcher → driver** `#waybill=v1:` link and PDF route sheet with local QR codes
-- **Direct same-day route** with destination Booking search
+> **One brand, one symbol:** The sunset-to-night teardrop pin combines **location on your route** (pin), **overnight rest** (sleeping figure), and **driving from dusk into night** (gradient).
 
-## Report a problem or suggest an idea
+---
 
-- **On the site:** use the **"Report / Idea"** button in the footer or in the Contact window. It opens a ready-to-send GitHub issue (or an e-mail). Attaching technical context is optional, and you see exactly what is attached.
-- **Here on GitHub:** [open an issue](https://github.com/wlodrek/automotel-eu-hub/issues/new/choose) and pick a form:
-  - **Bug report** — something does not work as expected;
-  - **Idea** — a feature or an improvement;
-  - **Data issue** — wrong or missing truck parking, a closed motel, a wrong price or border.
-- **Privately:** write to **support@automotel.eu**. Use e-mail for anything with personal data and for security issues (see [SECURITY.md](SECURITY.md)).
+## Live OpenStreetMap coverage at a glance
 
-> Please do not post personal data in issues: no names, phone numbers, licence plates, exact home addresses or GPS coordinates.
+Built offline from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) — **not** guessed or hardcoded, and refreshed continuously:
 
-## What is in this repository
+| Dataset (December 2026) | Live total | Notes |
+|---|---:|---|
+| **Published European countries** | **23 / 24** | `CH` queued; expansion continues beyond the initial 24-country plan |
+| **TIR truck parkings** | **9,786** | Split dataset (`~627 KB` gzip total) — cars, bikes & campers never download it |
+| **Walkable hotels near TIR parkings** | **2,258** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
+| **Motorway-exit & trunk-road hotels** | **57,690** | Along **57,481** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
+| **Open surface parking lots checked** | **3,267,809** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
+
+See the full per-country breakdown and coverage warnings in **[docs/countries.md](docs/countries.md)**.
+
+---
+
+## How it works (user flow)
+
+```mermaid
+flowchart LR
+    Start["Open automotel.eu\n(no account, works offline)"] --> Mode{"Choose mode"}
+
+    Mode --> Trip["Road Trip\n(Car · Motorbike · Camper)"]
+    Mode --> Fleet["B2B Fleet\n(Truck · 3.5 t Van)"]
+
+    Trip --> TSub["Full Route  |  Hotels Near Me (GPS / Map)"]
+    Fleet --> FSub["Full Route  |  Shift in Progress  |  SOS Tacho"]
+
+    TSub --> Plan["Calculate route\n& interactive corridor map"]
+    FSub --> Plan
+
+    Plan --> Stops["Explore rest window\n• Overnight slider & density strip\n• Exit hotels / TIR parkings / Safe Pair\n• Night-arrival (< 05:00) smart date\n• Cross-border fuel advice"]
+
+    Stops --> Act{"Next action"}
+    Act --> Book["Check live prices\non Booking.com"]
+    Act --> Pin["📌 Pin chosen stays\n→ Google Maps route"]
+    Act --> Dispatch["#waybill=v1: link\n+ Printable PDF & local QR"]
+    Act --> Offline["Offline route copy\n(available without signal)"]
+```
+
+---
+
+## Dual modes & complete feature guide
+
+### 1. For every road traveller (**Road Trip** mode)
+- **Vehicles:** Car, Motorbike, Camper / RV — each uses matching filters (e.g. open surface parking / height awareness for campers, *Moto Safe Parking* highlight for motorbikes).
+- **Route-first hotel discovery:** Real hotels, motels, and guesthouses directly along your route corridor and near motorway exits — **57,690** mapped exit/trunk-road properties across 23 countries, plus on-demand live OpenStreetMap search.
+- **Direct same-day routes:** Short trips show *"Direct Route — no overnight rest required"* with a destination search option.
+- **Overnight slider + density strip:** Drag along the entire route to preview where hotels cluster and spot empty stretches before committing to a stop.
+- **Hotels Near Me (GPS or Map point):** Pick your device GPS or click any point on the map (one-shot pick mode — after placing the pin, you can click hotels and parkings normally), pick a **10–60 min** radius, and see the nearest verified options.
+- **📌 Pinned stays → Google Maps:** Pin one hotel per night from cards, popups, or the slider, then export your multi-stop route or today's leg straight to Google Maps.
+- **Night-arrival protection (`00:00–04:59`):** If your ETA falls after midnight, Booking.com check-in automatically shifts to the **previous night** with a clear explanation note.
+- **Transparent country estimates (opt-in):** Off by default inside **⚙ View**. When enabled, clearly labelled as **indicative country-level ranges** — never fake live prices. Live availability and final prices are always on Booking.com.
+
+### 2. For professional drivers & dispatchers (**B2B Fleet** mode)
+- **EC 561/2006 shift engine:**
+  - Standard single-driver shifts (`4.5 h → 45 min break → 4.5 h`, `9 h` daily driving; optional `10 h` quota max **2×/week**, automatically reverting to `9 h` on shift #3+).
+  - Short `4.5 h` shifts for express runs.
+  - **Two-driver crew mode (Art. 8.5):** `30 h` window, `9 h` daily rest per driver, `18–20 h` driving.
+  - **45 h weekly rest outside the cab** warning after 6 consecutive daily shifts.
+  - **Shift-in-progress spread warning (`13 / 15 / 21 h`):** warns if a long pause pushes the shift past legal spread limits without silently altering the stop calculation.
+  - **3.5 t Van rules:** distinguishes domestic runs vs international / cabotage EC 561 scope (including Germany's FPersV note) and highlights **open surface parking (`VAN`)**.
+- **Split TIR parking layer & Safe Pair:**
+  - Truck routes load **9,786** classified TIR parkings (`designated` / `allowed`, capacity where mapped) along the corridor — including across country borders in SOS mode.
+  - **TIR Safe Pair** links truck parkings with hotels within walking distance (**Class A ≤ 150 m**, **Class B ≤ 700 m**) — both along route stops and around SOS points.
+  - Sparse or unmapped countries (`CH`, `IT`, `ES`, or outside the 23 published countries) display **honest coverage notices** rather than inventing results.
+- **Dispatcher / Driver roles:** Switch interface density with one click — dispatchers see planning controls, drivers get a focused cab-ready view.
+- **Serverless `#waybill=v1:` links & offline PDF with QR:** Share a route plan in the URL fragment (never sent to any server). Generate printable A4 PDF route sheets with **locally generated ISO/IEC 18004 QR codes** for both the full waybill and every individual overnight GPS stop.
+- **Cross-border fuel savings advisor:** Compares diesel (`ON`) and petrol (`Pb95`) prices across countries along the route (using realistic bounds and comparable sources) and highlights worthwhile border refuel stops.
+- **Honest vehicle-profile note:** Explicitly reminds truck and camper drivers that car routing does not cover height, weight, or truck-ban restrictions — always verify with road signs and a truck sat-nav.
+
+### 3. Map, mobile UX, privacy & offline reliability
+- **Three map layers:** Roads (OpenStreetMap), Dark Logistics (night cab mode to reduce glare), and Satellite — plus a layer legend (**ⓘ**) and **26 px** compact zoom buttons with **44 px** touch targets.
+- **Modular **⚙ View** panel (Flightradar-style):** Toggle **15 widgets** with logical dependency rules, **Simple / Pro / Custom** presets, and chips showing hidden active settings.
+- **Mobile-first map control:** Draggable map/panel divider (**25 / 40 / 60 %**) with a **🔒 lock toggle**, auto-fit route framing, floating Full Map button, and **Back** button support.
+- **Shared Canvas rendering:** Thousands of parking and exit-hotel dots render smoothly on mid-range phones with expanded touch hitboxes.
+- **Offline-first PWA:** Service worker caches the app shell; country data lives in a separate persistent cache across releases with retry + **Retry** button on flaky mobile networks; the last route is preserved locally (Douglas–Peucker simplified copy).
+- **100 % self-hosted frontend & strict CSP:** Leaflet `1.9.4`, variable `Inter` (`400–700`), and trimmed `AM Icons` (`89` icons, `~9.5 KB`) are all self-hosted — zero third-party font/style/JS CDNs, no inline scripts, cookie-free analytics.
+- **6 languages at 100 % key parity:** English, Polish, German, Russian, Ukrainian, Belarusian (*Мапа*), with **12 B2B + 8 Road Trip** built-in help scenarios, live search, and **21 glossary entries**.
+- **Clean landing URLs & SEO:** Clean `https://automotel.eu/` with `hreflang` clusters across all 6 languages, `sitemap.xml`, JSON-LD, and `noindex` on shared route links.
+
+---
+
+## Automated map-data rebuild pipeline (high-level overview)
+
+Rather than hammering public APIs on every search, the planner runs on **pre-built, per-country datasets** refreshed continuously by an automated pipeline. *(The build scripts and tuning parameters stay in the private repository; the process itself is transparent:)*
+
+```mermaid
+flowchart LR
+    Sched["Scheduled rotation\nMon & Thu (A → B → C)"] --> Fetch["Fresh OpenStreetMap\ncountry extracts\n(verified downloads)"]
+    Fetch --> Split["Split per country:\n• TIR parkings + Safe Pair\n• Exit & trunk-road hotels\n• Open surface lots (VAN)"]
+    Split --> Guard["Quality & size budget\n(carry-over unchanged files,\nper-country diff summary)"]
+    Guard --> PR["Automated review PR\n+ regression tests"]
+    PR --> Live["Published to planner\n(~10-day cycle per country)"]
+```
+
+- **Why split files?** Trucks fetch compact parking data (`~627 KB` gzip for all 23 countries combined); cars, motorbikes and campers fetch only exit/trunk-road hotels without truck-parking overhead.
+- **Why carry-over?** If a country has no OpenStreetMap changes, its file keeps the exact same bytes and cache version — returning users re-download **nothing**.
+- **Ongoing work:** Switzerland (`CH`) is queued to complete the initial 24-country plan, and expansion to additional European countries continues after launch (followed by a separate North America stage on AuraTIR).
+
+---
+
+## Public vs private repositories
+
+| Component | Where | Why |
+|---|---|---|
+| **Product docs, scenarios, roadmap & changelog** | **This public hub** (`CC BY-NC-ND 4.0`) | Transparent product handbook, issue tracker, and public history |
+| **5 verified production JS modules + tests + live demo** | **[showcase/](showcase/)** (`MIT`) | Byte-identical to production (`SHA-256` checked in [MANIFEST.md](showcase/MANIFEST.md)) |
+| **Planning core** (tachograph shifts, Safe Pair, fuel advisor, corridor selection, monetization) | Private repository | Core product logic & partner integration |
+| **Data pipeline & generated country files** | Private repository | Download automation, classification tuning, and build budgets |
+| **Server / operations config** | Private | Security & infrastructure hygiene |
+
+### Try the open-source showcase modules live
+Five self-contained production modules are MIT-licensed with unit tests and a **[live demo](https://wlodrek.github.io/automotel-eu-hub/demo/)**:
+- `qr_code.js` — pure JS ISO/IEC 18004 QR generator (UTF-8, versions 1–20, Reed–Solomon, independent test decoder)
+- `dom_actions.js` — CSP-strict typed event delegation with a frozen action allow-list
+- `html_utils.js` — context-safe HTML escaping for OSM / link / user strings
+- `rate_limiter.js` — 1 req/s FIFO queue with abort groups for polite public API access
+- `feedback_report.js` — transparent, user-reviewed bug/idea report builder
+
+---
+
+## Documentation map
 
 | Document | What it covers |
 |---|---|
-| [showcase/](showcase/) | Production modules with tests, SHA-256 manifest and [live demo](https://wlodrek.github.io/automotel-eu-hub/demo/) |
-| [docs/architecture.md](docs/architecture.md) | Engineering notes: stack, security model, offline, maps, data pipeline, tests |
-| [docs/scenarios.md](docs/scenarios.md) | Six worked examples showing how the planner works for cars, bikes, vans and trucks |
-| [docs/site-map.md](docs/site-map.md) | Every screen and button of the planner, in one page |
-| [docs/eli5.md](docs/eli5.md) | The EU driving and rest rules, explained simply |
-| [docs/countries.md](docs/countries.md) | Which countries have truck-parking and hotel data, and how often it is refreshed |
-| [docs/privacy.md](docs/privacy.md) | What the site stores, what it never collects, analytics and affiliate links |
-| [docs/faq.md](docs/faq.md) | Frequently asked questions |
-| [ROADMAP.md](ROADMAP.md) | What we plan to work on next |
-| [CHANGELOG.md](CHANGELOG.md) | User-facing release notes |
-| [SECURITY.md](SECURITY.md) | How to report a vulnerability |
+| **[docs/scenarios.md](docs/scenarios.md)** | Six worked step-by-step walkthroughs (car/bike, night arrival, 3.5 t van, crew + SOS, waybill PDF, direct route) |
+| **[docs/site-map.md](docs/site-map.md)** | Every screen, tab, toggle and button of the planner in one page |
+| **[docs/countries.md](docs/countries.md)** | Live 23-country dataset totals, rotation groups, coverage flags & expansion notes |
+| **[docs/architecture.md](docs/architecture.md)** | Engineering deep-dive: zero-framework JS, CSP, Canvas maps, offline PWA, testing & mutation checks |
+| **[docs/eli5.md](docs/eli5.md)** | EU driving & rest rules (EC 561/2006) explained simply |
+| **[docs/privacy.md](docs/privacy.md)** | What stays in your browser, what is never collected, analytics & affiliate transparency |
+| **[docs/faq.md](docs/faq.md)** | Frequently asked questions |
+| **[ROADMAP.md](ROADMAP.md)** | Planned improvements (lazy loading, Google Play app, hitchhiking mode, routing server, North America) |
+| **[CHANGELOG.md](CHANGELOG.md)** | User-facing release history |
+| **[SECURITY.md](SECURITY.md)** | Private vulnerability reporting |
 
-## Languages
+---
 
-The planner is available in English, Polish, German, Russian, Ukrainian and Belarusian. Issues may be written in any of these languages.
+## Report a bug, suggest an idea, or fix map data
+
+- **In the planner:** tap **Report / Idea** in the footer or Contact window — opens a pre-filled GitHub issue (or e-mail) with optional, visible technical context.
+- **Here on GitHub:** **[open an issue](https://github.com/wlodrek/automotel-eu-hub/issues/new/choose)** (*Bug report*, *Idea*, or *Data issue*) in any of the 6 supported languages.
+- **Privately:** **support@automotel.eu** (for personal data or security topics — please never post names, phone numbers, plates, home addresses, or private GPS coordinates in public issues).
 
 ## Licence
 
-The documentation in this repository is licensed under [CC BY-NC-ND 4.0](LICENSE). The code in [showcase/](showcase/) is licensed under [MIT](showcase/LICENSE). "AutoMotel EU" and "AuraTIR" are the project's names. The licence does not cover the names, the website or the application.
-
-The planner is a planning aid. It does not replace the tachograph, the road signs or the rules of your company and the country you drive in.
+Documentation in this hub is licensed under [CC BY-NC-ND 4.0](LICENSE). Code in [showcase/](showcase/) is licensed under [MIT](showcase/LICENSE). "AutoMotel EU" and "AuraTIR" are project names; the licence does not cover the brand names, website, or private application code.

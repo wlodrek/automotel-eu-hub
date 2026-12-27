@@ -2,6 +2,10 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.52 (one-shot "Pick on map", cleaner focus & popup fit)
+- **One-shot "Pick on map" (SOS & Hotels Near Me):** after placing the orange search point, the map automatically exits pick mode so you can tap hotels and parkings normally; tap **Pick on map** again (highlighted amber) to move the point.
+- **Cleaner map focus & point popup:** clicking the route line no longer draws a bounding rectangle around it (keyboard Tab focus stays visible), and the search-point popup is narrower with generous auto-pan margins.
+
 ## December 2026 — v0.2.47 – v0.2.51 (unified sleeper-bed pin brand, −93% PNG size, tooltip fix)
 - **Grid-snapped sleeper-bed pin everywhere (v0.2.51):** refined the white bed silhouette to a crisp sleeping-person mark snapped to the `28.5`-unit pixel grid (`74 / 89 / 92%` sharp pixels at `16 / 32 / 64 px`), re-rendered across browser tabs, header emblem, PWA icons, and the `og:image` banner.
 - **Unified header logo & link preview (v0.2.50):** the header emblem (`80×80` WebP, `1.8 KB`) and `og:image` banner (`1200×630`) now share the exact same sunset-to-violet vector pin as browser tabs and PWA icons.
