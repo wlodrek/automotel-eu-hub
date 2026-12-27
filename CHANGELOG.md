@@ -2,8 +2,9 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
-## December 2026 — v0.2.47 – v0.2.50 (unified pin + bed brand, −93% PNG size, tooltip fix)
-- **Unified header logo & link preview (v0.2.50):** the header emblem (`80×80` WebP, `1.7 KB`) and `og:image` banner (`1200×630`) now feature the same sunset-to-violet pin + bed icon as browser tabs and PWA icons.
+## December 2026 — v0.2.47 – v0.2.51 (unified sleeper-bed pin brand, −93% PNG size, tooltip fix)
+- **Grid-snapped sleeper-bed pin everywhere (v0.2.51):** refined the white bed silhouette to a crisp sleeping-person mark snapped to the `28.5`-unit pixel grid (`74 / 89 / 92%` sharp pixels at `16 / 32 / 64 px`), re-rendered across browser tabs, header emblem, PWA icons, and the `og:image` banner.
+- **Unified header logo & link preview (v0.2.50):** the header emblem (`80×80` WebP, `1.8 KB`) and `og:image` banner (`1200×630`) now share the exact same sunset-to-violet vector pin as browser tabs and PWA icons.
 - **B2B mode tooltip polish (v0.2.49):** the EC 561/2006 hint now appears only when hovering or focusing the **B2B Fleet** button while in **Road Trip** mode, with the arrow centered under that button.
 - **New brand icon across browser tabs & PWA:** pure vector `favicon.svg` combining a **route map pin** (location on the route), a **crisp white bed** (overnight rest), and a **sunset-to-night gradient** (driving into the night) — cropped edge-to-edge for clear legibility at `16 px` and `32 px`.
 - **93% lighter PNG icons:** `favicon-32`, `apple-touch-icon`, `192×192`, `512×512` and `maskable-512` re-rendered from the vector source (`~708 KB → ~47.5 KB`).
