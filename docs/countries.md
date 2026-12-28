@@ -7,11 +7,11 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 | Metric | Live count |
 |---|---:|
 | Published European countries | **23** *(CH queued)* |
-| TIR truck parkings (split payload, never downloaded by cars/bikes) | **9,786** |
-| Walkable hotels near TIR parkings (*Safe Pair* candidates) | **2,258** |
-| Motorway-exit & trunk-road corridor hotels | **57,690** |
-| Motorway junctions analyzed | **57,481** |
-| Open surface parking lots checked (VAN / camper verification) | **3,267,809** |
+| TIR truck parkings (split payload, never downloaded by cars/bikes) | **9,787** |
+| Walkable hotels near TIR parkings (*Safe Pair* candidates) | **2,264** |
+| Motorway-exit & trunk-road corridor hotels | **57,714** |
+| Motorway junctions analyzed | **57,483** |
+| Open surface parking lots checked (VAN / camper verification) | **3,268,718** |
 
 ## Rotation groups
 
@@ -35,18 +35,18 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 | `NL` Netherlands | B | 253 | 82 | 2,415 | `ok` |
 | `LU` Luxembourg | B | 22 | 1 | 101 | `ok` |
 | `UK` United Kingdom | B | 232 | 166 | 5,545 | `low` |
-| `IT` Italy | C | 502 | 133 | 10,055 | `low` *(warning shown)* |
-| `ES` Spain | C | 125 | 63 | 6,859 | `low` *(warning shown)* |
+| `IT` Italy | C | 502 | 133 | 10,070 | `low` *(warning shown)* |
+| `ES` Spain | C | 125 | 64 | 6,868 | `low` *(warning shown)* |
 | `PT` Portugal | C | 137 | 97 | 1,741 | `low` |
 | `SE` Sweden | C | 204 | 45 | 1,143 | `low` |
-| `HU` Hungary | C | 139 | 19 | 885 | `low` |
-| `SK` Slovakia | C | 116 | 46 | 654 | `low` |
-| `DK` Denmark | C | 104 | 17 | 398 | `low` |
+| `HU` Hungary | C | 139 | 19 | 883 | `low` |
+| `SK` Slovakia | C | 116 | 46 | 653 | `low` |
+| `DK` Denmark | C | 104 | 17 | 399 | `low` |
 | `HR` Croatia | C | 54 | 3 | 475 | `low` |
-| `BG` Bulgaria | C | 53 | 9 | 299 | `low` *(+ trunk roads)* |
-| `RO` Romania | C | 52 | 14 | 1,247 | `low` *(+ trunk roads)* |
+| `BG` Bulgaria | C | 53 | 9 | 298 | `low` *(+ trunk roads)* |
+| `RO` Romania | C | 53 | 19 | 1,249 | `low` *(+ trunk roads)* |
 | `SI` Slovenia | C | 23 | 4 | 384 | `low` |
-| `LV` Latvia | C | 22 | 1 | 40 | `low` |
+| `LV` Latvia | C | 22 | 1 | 41 | `low` |
 | `LT` Lithuania | C | 18 | 2 | 225 | `low` |
 | `EE` Estonia | C | 27 | 5 | 13 | `low` |
 

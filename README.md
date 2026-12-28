@@ -59,10 +59,10 @@ Built offline from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) — *
 | Dataset (December 2026) | Live total | Notes |
 |---|---:|---|
 | **Published European countries** | **23 / 24** | `CH` queued; expansion continues beyond the initial 24-country plan |
-| **TIR truck parkings** | **9,786** | Split dataset (`~627 KB` gzip total) — cars, bikes & campers never download it |
-| **Walkable hotels near TIR parkings** | **2,258** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
-| **Motorway-exit & trunk-road hotels** | **57,690** | Along **57,481** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
-| **Open surface parking lots checked** | **3,267,809** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
+| **TIR truck parkings** | **9,787** | Split dataset (`~627 KB` gzip total) — cars, bikes & campers never download it |
+| **Walkable hotels near TIR parkings** | **2,264** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
+| **Motorway-exit & trunk-road hotels** | **57,714** | Along **57,483** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
+| **Open surface parking lots checked** | **3,268,718** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
 
 See the full per-country breakdown and coverage warnings in **[docs/countries.md](docs/countries.md)**.
 
@@ -98,7 +98,7 @@ flowchart LR
 
 ### 1. For every road traveller (**Road Trip** mode)
 - **Vehicles:** Car, Motorbike, Camper / RV — each uses matching filters (e.g. open surface parking / height awareness for campers, *Moto Safe Parking* highlight for motorbikes).
-- **Route-first hotel discovery:** Real hotels, motels, and guesthouses directly along your route corridor and near motorway exits — **57,690** mapped exit/trunk-road properties across 23 countries, plus on-demand live OpenStreetMap search.
+- **Route-first hotel discovery:** Real hotels, motels, and guesthouses directly along your route corridor and near motorway exits — **57,714** mapped exit/trunk-road properties across 23 countries, plus on-demand live OpenStreetMap search.
 - **Direct same-day routes:** Short trips show *"Direct Route — no overnight rest required"* with a destination search option.
 - **Overnight slider + density strip:** Drag along the entire route to preview where hotels cluster and spot empty stretches before committing to a stop.
 - **Hotels Near Me (GPS or Map point):** Pick your device GPS or click any point on the map (one-shot pick mode — after placing the pin, you can click hotels and parkings normally), pick a **10–60 min** radius, and see the nearest verified options.
@@ -120,7 +120,7 @@ flowchart LR
   - **Overnight focus window (`±50 km`):** On mega-routes with more than `6,000` mapped exit hotels, the planner draws **100 % of hotels within `±50 km`** around your selected overnight slider stop and evenly samples the rest of the corridor.
   - **3.5 t Van rules:** distinguishes domestic runs vs international / cabotage EC 561 scope (including Germany's FPersV note) and highlights **open surface parking (`VAN`)**.
 - **Split TIR parking layer & Safe Pair:**
-  - Truck routes load **9,786** classified TIR parkings (`designated` / `allowed`, capacity where mapped) along the corridor — including across country borders in SOS mode.
+  - Truck routes load **9,787** classified TIR parkings (`designated` / `allowed`, capacity where mapped) along the corridor — including across country borders in SOS mode.
   - **TIR Safe Pair** links truck parkings with hotels within walking distance (**Class A ≤ 150 m**, **Class B ≤ 700 m**) — both along route stops and around SOS points.
   - Sparse or unmapped countries (`CH`, `IT`, `ES`, or outside the 23 published countries) display **honest coverage notices** rather than inventing results.
 - **Dispatcher / Driver roles:** Switch interface density with one click — dispatchers see planning controls, drivers get a focused cab-ready view.
