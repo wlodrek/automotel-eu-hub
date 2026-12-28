@@ -1,12 +1,13 @@
 /**
  * ============================================================================
- * AutoMotel EU & AuraTIR COM — Report a problem / Idea (v0.2.35, D2 variant A)
+ * AutoMotel EU & AuraTIR COM — Report a problem / Idea (v0.2.35; sending from the site — v0.2.56)
  * ============================================================================
  * @module      js/modules/feedback_report.js
- * @description Форма «Сообщить о проблеме / Идея» без бэкенда: окно #reportModal (кнопки в футере и в #contactModal),
- *              тип (bug / idea / data), текст, чекбокс «Приложить технический контекст» с видимым превью.
- *              Отправка — на выбор пользователя:
- *                - «Открыть на GitHub» — форма Issue публичного репозитория wlodrek/automotel-eu-hub, поля заполнены
+ * @description Форма «Сообщить о проблеме / Идея»: окно #reportModal (кнопки в футере и в #contactModal), тип (bug / idea /
+ *              data / parking), текст, чекбокс «Приложить технический контекст» с видимым превью.
+ *              v0.2.56: «Отправить» — POST /api/feedback на тот же адрес (Cloudflare Worker, tools/feedback-worker/). Успех —
+ *              только ответ {ok: true}. Сбой, лимит, офлайн — текст остаётся в поле, появляются «Скопировать» и e-mail:
+ *                - «Открыть на GitHub» (тихая ссылка, всегда) — форма Issue публичного репозитория wlodrek/automotel-eu-hub, поля заполнены
  *                  через query-параметры issue forms (id полей description / context в .github/ISSUE_TEMPLATE/*.yml);
  *                  адрес ≤ REPORT_CONFIG.maxGithubUrlChars, лишний текст обрезается с пометкой;
  *                - «Отправить на e-mail» — mailto:support@automotel.eu, адрес ≤ REPORT_CONFIG.maxMailtoChars (лимит
@@ -14,10 +15,12 @@
  *                - «Скопировать» — полный текст отчёта в буфер обмена.
  *              Приватность: контекст — только версия, язык, режим, ТС, бренд, тип экрана и округлённая ширина. Никаких
  *              координат, маршрута, адреса страницы, User-Agent: функции контекста их не читают (тест 70).
- *              Plausible: report_open / report_github / report_email {type} — без текста отчёта.
- *              CSP: только навигация (github.com, mailto) — connect-src не меняется; события — белый список
+ *              Координаты центра карты — только у типа «Нет стоянки», только по отдельной галочке (каждый раз выключена),
+ *              видны в превью и никогда не уходят на GitHub (публично).
+ *              Plausible: report_open / report_send / report_send_failed / report_github / report_email {type} — без текста.
+ *              CSP: connect-src остаётся 'self' (Turnstile выключен: turnstileSiteKey пуст); события — белый список
  *              dom_actions.js. Зависимости (call-time): TRANSLATIONS (translations.js), currentLang / currentAppMode (app.js),
- *              VEHICLE_CONFIGS (config.js), plausible (analytics_shim.js).
+ *              VEHICLE_CONFIGS (config.js), getMapCenterPoint (map_layout.js), plausible (analytics_shim.js).
  * ============================================================================
  */
 
@@ -33,10 +36,21 @@ const REPORT_CONFIG = Object.freeze({
     maxMailtoChars: 1800,
     /** потолок текста в поле формы */
     maxTextChars: 4000,
-    templates: Object.freeze({ bug: "bug_report.yml", idea: "feature_request.yml", data: "data_issue.yml" })
+    /** v0.2.56: Worker на том же адресе; тело, минимум на заполнение — как в tools/feedback-worker/feedback.mjs (LIMITS) */
+    endpoint: "/api/feedback",
+    maxBodyBytes: 8192,
+    minFillMs: 3000,
+    sendTimeoutMs: 15000,
+    /** пусто = Turnstile выключен (включение — tools/feedback-worker/README.md: нужен ещё CSP) */
+    turnstileSiteKey: "",
+    templates: Object.freeze({ bug: "bug_report.yml", idea: "feature_request.yml", data: "data_issue.yml", parking: "data_issue.yml" })
 });
 /** @global {Array<string>} REPORT_TYPES - типы отчёта (значения #reportType) */
-const REPORT_TYPES = Object.freeze(["bug", "idea", "data"]);
+const REPORT_TYPES = Object.freeze(["bug", "idea", "data", "parking"]);
+/** @global {(number|null)} _reportOpenedAt - когда начали заполнять форму (сбрасывается после отправки) */
+let _reportOpenedAt = null;
+/** @global {boolean} _reportSending - запрос в пути: повторное нажатие ничего не делает */
+let _reportSending = false;
 /** @global {Array<string>} REPORT_CONTEXT_FIELDS - единственные поля технического контекста (порядок превью) */
 const REPORT_CONTEXT_FIELDS = Object.freeze(["version", "lang", "mode", "vehicle", "brand", "viewportType", "screenWidth"]);
 
@@ -106,9 +120,19 @@ function formatReportContext(ctx) {
 }
 
 /**
+ * @function formatReportExtras
+ * @param {(Object|null)} ctx
+ * @param {string} [point]
+ * @returns {string} контекст и координаты — ровно то, что показано в превью; "" — ничего не приложено
+ */
+function formatReportExtras(ctx, point) {
+    return [ctx ? formatReportContext(ctx) : "", point ? `point: ${point}` : ""].filter(Boolean).join("\n");
+}
+
+/**
  * @function normalizeReportType
  * @param {*} type
- * @returns {string} bug | idea | data (иначе bug)
+ * @returns {string} bug | idea | data | parking (иначе bug)
  */
 function normalizeReportType(type) {
     return REPORT_TYPES.includes(type) ? type : "bug";
@@ -132,11 +156,13 @@ function buildReportTitle(type, text) {
  * @param {string} type
  * @param {string} text
  * @param {(Object|null)} ctx
+ * @param {string} [point] - v0.2.56: координаты по галочке («Нет стоянки»)
  * @returns {string}
  */
-function buildReportPlainText(type, text, ctx) {
+function buildReportPlainText(type, text, ctx, point) {
     const parts = [`Type: ${normalizeReportType(type)}`, "", String(text || "").trim()];
-    if (ctx) parts.push("", "---", formatReportContext(ctx));
+    const extra = formatReportExtras(ctx, point);
+    if (extra) parts.push("", "---", extra);
     return parts.join("\n");
 }
 
@@ -188,27 +214,30 @@ function buildGithubIssueUrl(type, text, ctx) {
  * @param {string} type
  * @param {string} text
  * @param {(Object|null)} ctx
+ * @param {string} [point]
  * @returns {{href: string, truncated: boolean}}
  */
-function buildReportMailto(type, text, ctx) {
+function buildReportMailto(type, text, ctx, point) {
     const t = normalizeReportType(type);
     const head = `mailto:${REPORT_CONFIG.email}?subject=${encodeURIComponent(`AutoMotel ${buildReportTitle(t, text)}`)}`;
-    const r = fitReportText(String(text || "").trim(), (s) => `${head}&body=${encodeURIComponent(buildReportPlainText(t, s, ctx))}`,
+    const r = fitReportText(String(text || "").trim(), (s) => `${head}&body=${encodeURIComponent(buildReportPlainText(t, s, ctx, point))}`,
         REPORT_CONFIG.maxMailtoChars, "\n[… truncated — full text in the clipboard]");
     return { href: r.value, truncated: r.truncated };
 }
 
 /**
  * @function readReportForm
- * @returns {{type: string, text: string, ctx: (Object|null)}} значения формы (текст ≤ maxTextChars)
+ * @returns {{type: string, text: string, ctx: (Object|null), point: string}} значения формы (текст ≤ maxTextChars)
  */
 function readReportForm() {
     const $ = (id) => document.getElementById(id);
-    const typeEl = $("reportType"), textEl = $("reportText"), attachEl = $("reportAttachContext");
+    const typeEl = $("reportType"), textEl = $("reportText"), attachEl = $("reportAttachContext"), pointEl = $("reportAttachPoint");
+    const type = normalizeReportType(typeEl ? typeEl.value : "bug");
     return {
-        type: normalizeReportType(typeEl ? typeEl.value : "bug"),
+        type,
         text: String(textEl && textEl.value ? textEl.value : "").trim().slice(0, REPORT_CONFIG.maxTextChars),
-        ctx: attachEl && attachEl.checked ? getReportContext() : null
+        ctx: attachEl && attachEl.checked ? getReportContext() : null,
+        point: type === "parking" && pointEl && pointEl.checked && typeof getMapCenterPoint === "function" ? getMapCenterPoint() : ""
     };
 }
 
@@ -223,24 +252,48 @@ function setReportStatus(key) {
 
 /**
  * @function trackReport
- * @param {string} event - report_open | report_github | report_email
+ * @param {string} event - report_open | report_send | report_send_failed | report_github | report_email
  * @param {string} type
+ * @param {string} [reason] - почему не отправилось: offline | too_long | limit | failed
  */
-function trackReport(event, type) {
+function trackReport(event, type, reason) {
     try {
-        if (typeof plausible === "function") plausible(event, { props: { type: normalizeReportType(type) } });
+        if (typeof plausible === "function") plausible(event, { props: Object.assign({ type: normalizeReportType(type) }, reason ? { reason } : {}) });
     } catch (e) { /* аналитика не мешает работе */ }
 }
 
 /**
  * @function updateReportPreview
- * @description Превью контекста ровно в том виде, в каком он уйдёт (или «не прикладывается»); сброс статуса.
+ * @description Превью контекста и координат ровно в том виде, в каком они уйдут (или «не прикладывается»); сброс статуса.
+ *              v0.2.56: галочка координат видна только у «Нет стоянки»; карта слишком далеко — галочка снимается с подсказкой.
  */
 function updateReportPreview() {
     const form = readReportForm();
     const pre = document.getElementById("reportContextPreview");
-    if (pre) pre.textContent = form.ctx ? formatReportContext(form.ctx) : reportT("reportContextOff");
-    setReportStatus("");
+    if (pre) pre.textContent = formatReportExtras(form.ctx, form.point) || reportT("reportContextOff");
+    const row = document.getElementById("reportPointRow"), box = document.getElementById("reportAttachPoint");
+    if (row && row.classList) row.classList.toggle("hidden", form.type !== "parking");
+    const noPlace = form.type === "parking" && !!box && box.checked && !form.point;
+    if (noPlace) box.checked = false;
+    setReportStatus(noPlace ? "reportPointZoom" : "");
+}
+
+/**
+ * @function resetReportPoint
+ * @description Галочка координат выключена при каждом открытии и после отправки: согласие — на одно сообщение.
+ */
+function resetReportPoint() {
+    const box = document.getElementById("reportAttachPoint");
+    if (box) box.checked = false;
+}
+
+/**
+ * @function setReportFallback
+ * @param {boolean} on - показать «Скопировать» и e-mail (отправка с сайта не удалась)
+ */
+function setReportFallback(on) {
+    const el = document.getElementById("reportFallback");
+    if (el && el.classList) el.classList.toggle("hidden", !on);
 }
 
 /**
@@ -253,6 +306,8 @@ function openReportModal() {
     const modal = document.getElementById("reportModal");
     if (!modal) return;
     modal.classList.remove("hidden");
+    if (_reportOpenedAt === null) _reportOpenedAt = Date.now();
+    resetReportPoint();
     updateReportPreview();
     trackReport("report_open", readReportForm().type);
 }
@@ -269,6 +324,99 @@ function copyTextToClipboard(text) {
         }
     } catch (e) { /* нет доступа к буферу */ }
     return Promise.resolve(false);
+}
+
+/**
+ * @function getReportChallenge
+ * @description Turnstile — только при заданном ключе: сторонний скрипт не грузится, пока выключатель выключен.
+ * @param {string} [siteKey=REPORT_CONFIG.turnstileSiteKey]
+ * @returns {Promise<string>} токен; "" — выключен или не загрузился (тогда решает сервер)
+ */
+function getReportChallenge(siteKey = REPORT_CONFIG.turnstileSiteKey) {
+    const box = document.getElementById("reportTurnstile");
+    if (!siteKey || !box) return Promise.resolve("");
+    return new Promise((resolve) => {
+        const render = () => {
+            box.textContent = "";
+            window.turnstile.render(box, { sitekey: siteKey, callback: resolve, "error-callback": () => resolve("") });
+        };
+        if (window.turnstile) { render(); return; }
+        const s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        s.onload = render;
+        s.onerror = () => resolve("");
+        document.head.appendChild(s);
+    });
+}
+
+/**
+ * @function postReport
+ * @param {string} body - JSON
+ * @returns {Promise<string>} "" — принято; иначе причина: limit | too_long | failed
+ */
+async function postReport(body) {
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), REPORT_CONFIG.sendTimeoutMs) : null;
+    try {
+        const res = await fetch(REPORT_CONFIG.endpoint, Object.assign({ method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit", body },
+            ctrl ? { signal: ctrl.signal } : {}));
+        if (res.status === 429) return "limit";
+        if (res.status === 413) return "too_long";
+        const answer = res.ok ? await res.json() : null;   // 200 без {ok: true} — это не Worker, а страница сайта
+        return answer && answer.ok === true ? "" : "failed";
+    } catch (e) {
+        return "failed";
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
+
+/**
+ * @function submitReport
+ * @description v0.2.56: отправка с сайта. Текст исчезает из поля только после подтверждённой отправки.
+ * @returns {Promise<boolean>} отправлено
+ */
+async function submitReport() {
+    if (_reportSending) return false;
+    const form = readReportForm();
+    if (!form.text) { setReportStatus("reportEmpty"); return false; }
+    const $ = (id) => document.getElementById(id);
+    const btn = $("reportSendBtn"), textEl = $("reportText"), trap = $("reportWebsite");
+    const fail = (reason) => {
+        setReportStatus({ offline: "reportOffline", limit: "reportLimit", too_long: "reportTooLong" }[reason] || "reportFailed");
+        setReportFallback(true);
+        trackReport("report_send_failed", form.type, reason);
+        return false;
+    };
+    const build = (elapsed, token) => JSON.stringify(Object.assign({ type: form.type, text: form.text, context: form.ctx, elapsed, website: trap ? trap.value : "" },
+        form.point ? { point: form.point } : {}, token ? { token } : {}));
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return fail("offline");
+    if (new TextEncoder().encode(build(0, "")).length > REPORT_CONFIG.maxBodyBytes - 32) return fail("too_long");
+    _reportSending = true;
+    if (btn) btn.disabled = true;
+    if (textEl) textEl.readOnly = true;
+    setReportStatus("reportSending");
+    try {
+        const token = await getReportChallenge();
+        // Быстрый человек (текст остался с прошлого раза) не должен получить отказ «слишком быстро» — ждём за него
+        const since = _reportOpenedAt === null ? Date.now() : _reportOpenedAt;
+        const wait = REPORT_CONFIG.minFillMs + 100 - (Date.now() - since);
+        if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+        const reason = await postReport(build(Date.now() - since, token));
+        if (reason) return fail(reason);
+        if (textEl) textEl.value = "";
+        resetReportPoint();
+        updateReportPreview();
+        setReportFallback(false);
+        setReportStatus("reportSent");
+        _reportOpenedAt = Date.now();
+        trackReport("report_send", form.type);
+        return true;
+    } finally {
+        _reportSending = false;
+        if (btn) btn.disabled = false;
+        if (textEl) textEl.readOnly = false;
+    }
 }
 
 /**
@@ -292,9 +440,9 @@ function submitReportGithub() {
 function submitReportEmail() {
     const form = readReportForm();
     if (!form.text) { setReportStatus("reportEmpty"); return false; }
-    const r = buildReportMailto(form.type, form.text, form.ctx);
+    const r = buildReportMailto(form.type, form.text, form.ctx, form.point);
     if (r.truncated) {
-        copyTextToClipboard(buildReportPlainText(form.type, form.text, form.ctx)).then((ok) => setReportStatus(ok ? "reportEmailTruncated" : "reportCopyFailed"));
+        copyTextToClipboard(buildReportPlainText(form.type, form.text, form.ctx, form.point)).then((ok) => setReportStatus(ok ? "reportEmailTruncated" : "reportCopyFailed"));
     } else {
         setReportStatus("");
     }
@@ -310,7 +458,7 @@ function submitReportEmail() {
 function copyReportText() {
     const form = readReportForm();
     if (!form.text) { setReportStatus("reportEmpty"); return Promise.resolve(false); }
-    return copyTextToClipboard(buildReportPlainText(form.type, form.text, form.ctx)).then((ok) => {
+    return copyTextToClipboard(buildReportPlainText(form.type, form.text, form.ctx, form.point)).then((ok) => {
         setReportStatus(ok ? "reportCopied" : "reportCopyFailed");
         return ok;
     });

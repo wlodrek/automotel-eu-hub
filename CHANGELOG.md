@@ -2,6 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.56 (in-app feedback form, "No parking" reports & strict privacy)
+- **Direct in-app report submission (`/api/feedback`):** users can submit bug reports, ideas, and **No parking** flags right inside the planner without needing a GitHub account or a mail app.
+- **Opt-in coordinates & strict privacy:** coordinates (map centre, only at zoom `≥ 11`) are sent **only** if explicitly ticked — never sent to GitHub. Request logs are off, IP addresses are never included in emails (rate-limited via a short-lived daily-salted hash: `5/h` per address, `50/day` global), and emails are deleted within `90` days after closing.
+- **Resilient fallbacks:** if offline, rate-limited, or before the endpoint is enabled, your message stays in the text box with one-tap **Copy**, `mailto:`, and a quiet GitHub link.
+- **Public showcase updated:** `showcase/src/feedback_report.js` and `showcase/src/dom_actions.js` synced byte-identically (`MANIFEST.md` SHA-256 verified).
+
 ## December 2026 — v0.2.55 (DE & AT Sunday/holiday driving-ban warnings, ±50 km focus window)
 - **Germany & Austria Sunday / holiday truck-ban warnings (B2B Fleet only):** built-in offline `2026–2027` calendar checked against your route's actual shift hours, breaks, and countries (e.g. a New Year's route into Germany flags `Fri 1 Jan 07:00–11:12, ban until 22:00`).
   - **Germany (`§ 30 Abs. 3 StVO`):** covers trucks `> 7.5 t` **and** commercial goods vehicles with any trailer (new **With a trailer** checkbox for **3.5 t vans**, also saved in `#waybill=v1:` links); regional holidays note which federal states observe them.

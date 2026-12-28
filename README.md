@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C123%2B%20checks-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C125%2B%20checks-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -204,7 +204,7 @@ Five self-contained production modules are MIT-licensed with unit tests and a **
 
 ## Report a bug, suggest an idea, or fix map data
 
-- **In the planner:** tap **Report / Idea** in the footer or Contact window — opens a pre-filled GitHub issue (or e-mail) with optional, visible technical context.
+- **In the planner:** tap **Report / Idea** in the footer or Contact window — send directly via the privacy-first `/api/feedback` endpoint (with **No parking** reports and optional opt-in map-centre coordinates at zoom `≥ 11`, never sent to GitHub), or fall back to **Copy**, e-mail, or a quiet link to this hub.
 - **Here on GitHub:** **[open an issue](https://github.com/wlodrek/automotel-eu-hub/issues/new/choose)** (*Bug report*, *Idea*, or *Data issue*) in any of the 6 supported languages.
 - **Privately:** **support@automotel.eu** (for personal data or security topics — please never post names, phone numbers, plates, home addresses, or private GPS coordinates in public issues).
 

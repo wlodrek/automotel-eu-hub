@@ -101,6 +101,7 @@ const DOM_ACTIONS = Object.freeze({
     // v0.2.35: «Сообщить о проблеме / Идея» (feedback_report.js)
     openReportModal: "none",
     updateReportPreview: "none",
+    submitReport: "none",   // v0.2.56: POST /api/feedback
     submitReportGithub: "none",
     submitReportEmail: "none",
     copyReportText: "none",
