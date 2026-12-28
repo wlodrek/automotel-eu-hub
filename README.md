@@ -123,6 +123,12 @@ flowchart LR
 - **Cross-border fuel savings advisor:** Compares diesel (`ON`) and petrol (`Pb95`) prices across countries along the route (using realistic bounds and comparable sources) and highlights worthwhile border refuel stops.
 - **Honest vehicle-profile note:** Explicitly reminds truck and camper drivers that car routing does not cover height, weight, or truck-ban restrictions — always verify with road signs and a truck sat-nav.
 
+### How cross-border fuel savings are calculated
+1. **Route country detection:** As your route crosses European borders, the planner identifies each consecutive country using simplified border polygons.
+2. **Comparable price check:** It compares **diesel (`ON`)** or **petrol (`Pb95`)** reference prices between neighbouring countries — only when sources are comparable and prices fall within realistic European plausibility bounds (outliers are discarded, never guessed).
+3. **Estimated savings & border marker:** When the price difference between two consecutive countries is significant, the planner estimates savings for a standard tank size matching your vehicle class (car, camper, van, or heavy truck), places an interactive **⛽ border marker** on the map, shows a savings card in the sidebar, and includes the advice in the printable PDF route sheet.
+4. **Honesty note:** Shown figures are country-level reference prices refreshed regularly — actual station prices (especially on motorways) vary locally, so always check the price board before refuelling.
+
 ### 3. Map, mobile UX, privacy & offline reliability
 - **Three map layers:** Roads (OpenStreetMap), Dark Logistics (night cab mode to reduce glare), and Satellite — plus a layer legend (**ⓘ**) and **26 px** compact zoom buttons with **44 px** touch targets.
 - **Modular **⚙ View** panel (Flightradar-style):** Toggle **15 widgets** with logical dependency rules, **Simple / Pro / Custom** presets, and chips showing hidden active settings.
