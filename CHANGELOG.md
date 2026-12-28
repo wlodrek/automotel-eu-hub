@@ -2,6 +2,14 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.57 (truck driving-ban calendar expanded to 7 countries: FR, IT, CZ, PL, HU)
+- **Now covering `DE`, `AT`, `FR`, `IT`, `CZ`, `PL`, and `HU` (B2B Fleet only):** upgraded the offline driving-ban calendar to format 2 (seasonal windows, per-day hours, holiday eves, and unpublished-date warnings) across **203 dates** with official legal references.
+  - **France (`FR`):** unpublished `2027` summer/winter Saturdays are explicitly flagged *"check"* instead of assuming the road is free.
+  - **Poland (`PL`):** regular Sundays are free; restrictions apply to public holidays and designated eves.
+  - **Hungary (`HU`):** active from `2026-12-24` (when the current schedule took effect).
+  - **Italy (`IT`):** covers `DM 325/2025` (`2026`) and `DM 282/2026` (`2027`, pending *Gazzetta Ufficiale* publication).
+  - **Van + trailer toggle:** remains **Germany-only** (`§ 30 Abs. 3 StVO`) because the weight thresholds in the other six countries sit above a `3.5 t` van with trailer. Road Trip mode is untouched.
+
 ## December 2026 — v0.2.56 (in-app feedback form, "No parking" reports & strict privacy)
 - **Direct in-app report submission (`/api/feedback`):** users can submit bug reports, ideas, and **No parking** flags right inside the planner without needing a GitHub account or a mail app.
 - **Opt-in coordinates & strict privacy:** coordinates (map centre, only at zoom `≥ 11`) are sent **only** if explicitly ticked — never sent to GitHub. Request logs are off, IP addresses are never included in emails (rate-limited via a short-lived daily-salted hash: `5/h` per address, `50/day` global), and emails are deleted within `90` days after closing.
