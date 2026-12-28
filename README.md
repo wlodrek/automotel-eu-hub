@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C049%2B%20checks-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C123%2B%20checks-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -113,6 +113,11 @@ flowchart LR
   - **Two-driver crew mode (Art. 8.5):** `30 h` window, `9 h` daily rest per driver, `18–20 h` driving.
   - **45 h weekly rest outside the cab** warning after 6 consecutive daily shifts.
   - **Shift-in-progress spread warning (`13 / 15 / 21 h`):** warns if a long pause pushes the shift past legal spread limits without silently altering the stop calculation.
+  - **DE & AT Sunday / public holiday driving-ban warnings (`v0.2.55`):** Checks your actual route countries, shift hours, and breaks against an offline `2026–2027` holiday calendar (**Germany `§ 30 Abs. 3 StVO`** and **Austria `§ 42 StVO`**):
+    - **Germany:** trucks `> 7.5 t` **and** commercial goods vehicles of any weight towing a trailer (toggle **With a trailer** for **3.5 t vans**); regional German holidays are tagged with their applicable federal states.
+    - **Austria:** covers the weekend ban starting **Saturday 15:00** plus Sundays and public holidays until `22:00` (`3.5 t` van + trailer `≤ 3.5 t` is **not** covered under `§ 42 StVO`, so the trailer toggle applies to `DE` only).
+    - **Honest scope:** dates beyond `2027-12-31` show *"no calendar data"* (never *"no ban"*). Nighttime, summer, local bans, and other countries are explicitly flagged as not checked yet (`FR, IT, CZ, PL, HU` planned next). Private **Road Trip** mode is untouched.
+  - **Overnight focus window (`±50 km`):** On mega-routes with more than `6,000` mapped exit hotels, the planner draws **100 % of hotels within `±50 km`** around your selected overnight slider stop and evenly samples the rest of the corridor.
   - **3.5 t Van rules:** distinguishes domestic runs vs international / cabotage EC 561 scope (including Germany's FPersV note) and highlights **open surface parking (`VAN`)**.
 - **Split TIR parking layer & Safe Pair:**
   - Truck routes load **9,786** classified TIR parkings (`designated` / `allowed`, capacity where mapped) along the corridor — including across country borders in SOS mode.

@@ -2,6 +2,13 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.55 (DE & AT Sunday/holiday driving-ban warnings, ±50 km focus window)
+- **Germany & Austria Sunday / holiday truck-ban warnings (B2B Fleet only):** built-in offline `2026–2027` calendar checked against your route's actual shift hours, breaks, and countries (e.g. a New Year's route into Germany flags `Fri 1 Jan 07:00–11:12, ban until 22:00`).
+  - **Germany (`§ 30 Abs. 3 StVO`):** covers trucks `> 7.5 t` **and** commercial goods vehicles with any trailer (new **With a trailer** checkbox for **3.5 t vans**, also saved in `#waybill=v1:` links); regional holidays note which federal states observe them.
+  - **Austria (`§ 42 StVO`):** covers the weekend ban from **Saturday 15:00** plus Sundays & public holidays until `22:00` (a `3.5 t` van towing a trailer `≤ 3.5 t` is outside `§ 42`, so the trailer checkbox applies to `DE` only).
+  - **Explicit disclaimer:** nighttime, summer, local bans, and other countries are not checked yet; dates outside `2026–2027` show *"no data"*, never *"no ban"*. Road Trip mode is unaffected.
+- **`±50 km` overnight hotel window on mega-routes:** when a route exceeds `6,000` mapped exit hotels, **100 % of hotels within `±50 km`** around the selected overnight slider position are shown while the rest of the route is evenly sampled.
+
 ## December 2026 — v0.2.54 (full-route hotel dots up to 6,000, cleaner map labels)
 - **Exit hotels to the very end of long routes:** lifted the map-layer cap from `1,500` to `6,000` with even sampling across the whole route when exceeded (e.g. Kraków → Saint-Tropez now shows all `2,115` exit hotels; extreme `13,883 km` loops sample evenly end-to-end instead of stopping at `1,200 km`).
 - **Faster, overlap-free route labels:** dynamic milestone spacing (`250 / 500 / 1,000 km`) and viewport placement cut labels on mega-routes from `1,385` down to `6–16` (`14×` faster on mobile).
