@@ -2,7 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
-## December 2026 — v0.2.52 (one-shot "Pick on map", cleaner focus & popup fit)
+## December 2026 — v0.2.54 (full-route hotel dots up to 6,000, cleaner map labels)
+- **Exit hotels to the very end of long routes:** lifted the map-layer cap from `1,500` to `6,000` with even sampling across the whole route when exceeded (e.g. Kraków → Saint-Tropez now shows all `2,115` exit hotels; extreme `13,883 km` loops sample evenly end-to-end instead of stopping at `1,200 km`).
+- **Faster, overlap-free route labels:** dynamic milestone spacing (`250 / 500 / 1,000 km`) and viewport placement cut labels on mega-routes from `1,385` down to `6–16` (`14×` faster on mobile).
+- **Cleaner UI:** removed duplicate emoji icons on the **Road Trip** / **B2B Fleet** switch and fixed the mobile cookie-banner button overflow.
+
+## December 2026 — v0.2.52 – v0.2.53 (one-shot "Pick on map", author metadata & cleaner focus)
 - **One-shot "Pick on map" (SOS & Hotels Near Me):** after placing the orange search point, the map automatically exits pick mode so you can tap hotels and parkings normally; tap **Pick on map** again (highlighted amber) to move the point.
 - **Cleaner map focus & point popup:** clicking the route line no longer draws a bounding rectangle around it (keyboard Tab focus stays visible), and the search-point popup is narrower with generous auto-pan margins.
 
