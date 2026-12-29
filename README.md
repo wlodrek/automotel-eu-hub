@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C160%2B%20checks-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C161%2B%20checks-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -113,11 +113,9 @@ flowchart LR
   - **Two-driver crew mode (Art. 8.5):** `30 h` window, `9 h` daily rest per driver, `18–20 h` driving.
   - **45 h weekly rest outside the cab** warning after 6 consecutive daily shifts.
   - **Shift-in-progress spread warning (`13 / 15 / 21 h`):** warns if a long pause pushes the shift past legal spread limits without silently altering the stop calculation.
-  - **7-country Sunday / holiday driving-ban warnings (`v0.2.57`, format 2):** Checks your actual route countries, shift hours, and breaks against an offline `2026–2027` calendar for **`DE`, `AT`, `FR`, `IT`, `CZ`, `PL`, and `HU`**:
-    - **Germany (`§ 30 Abs. 3 StVO`):** trucks `> 7.5 t` **and** commercial goods vehicles of any weight towing a trailer (toggle **With a trailer** for **3.5 t vans**); regional holidays tagged with federal states.
-    - **Austria (`§ 42 StVO`):** weekend ban from **Saturday 15:00** plus Sundays & holidays until `22:00` (`3.5 t` van + trailer `≤ 3.5 t` is **not** covered — the trailer toggle applies to `DE` only).
-    - **France, Italy, Czechia, Poland & Hungary:** national decrees with seasonal/holiday-eve windows (`PL` regular Sundays are free; `HU` from `2026-12-24`; `FR` unpublished `2027` summer/winter Saturdays are honestly flagged *"check"* rather than *"free"*; `IT` `DM 282/2026` noted pending *Gazzetta Ufficiale*).
-    - **Honest scope:** dates outside `validFrom–validTo` show *"no calendar data"* (never *"no ban"*); nighttime, summer, local bans, and other countries are not checked yet. Private **Road Trip** mode is untouched.
+  - **8-country truck driving-ban warnings + permitted weight (`v0.2.60`, format 3):** Checks your actual route countries, shift hours, breaks, **and permitted vehicle weight (`GVW`)** against an offline `2026–2027` calendar for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`**:
+    - **Per-country weight thresholds:** **`CH` `3.5 t`** (plus **nightly `22:00–05:00` ban**), **`PL` `12 t`**, **`DE / AT / FR / IT / CZ / HU` `7.5 t`**. Trailer rules match each country's law (e.g. `DE` commercial goods vehicle + any trailer; `CH` notes articulated/heavy trailer conditions).
+    - **Honest scope:** cantonal (`CH`) and federal-state (`DE`) holidays are tagged; unpublished `FR` `2027` Saturdays show *"check"*; dates outside `validFrom–validTo` show *"no calendar data"*. Private **Road Trip** mode is untouched.
   - **Overnight focus window (`±50 km`):** On mega-routes with more than `6,000` mapped exit hotels, the planner draws **100 % of hotels within `±50 km`** around your selected overnight slider stop and evenly samples the rest of the corridor.
   - **3.5 t Van rules:** distinguishes domestic runs vs international / cabotage EC 561 scope (including Germany's FPersV note) and highlights **open surface parking (`VAN`)**.
 - **Split TIR parking layer & Safe Pair:**
@@ -144,7 +142,7 @@ flowchart LR
 - **100 % self-hosted frontend & strict CSP:** Leaflet `1.9.4`, variable `Inter` (`400–700`), and trimmed `AM Icons` (`89` icons, `~9.5 KB`) are all self-hosted — zero third-party font/style/JS CDNs, no inline scripts, cookie-free analytics.
 - **6 languages at 100 % key parity:** English, Polish, German, Russian, Ukrainian, Belarusian (*Мапа*), with **12 B2B + 8 Road Trip** built-in help scenarios, live search, and **21 glossary entries**.
 - **Fast first load (`584 → 266 KB` gzip, `−54 %`):** only the active language dictionary (`~12–15 KB` gzip) loads at startup (all 6 cached for offline), the static hotel catalogue (`78 KB` gzip) loads after the first screen, and deployments strip comments/whitespace with AST-verified parity while keeping full readable source code and JSDoc intact.
-- **Clean landing URLs, static SEO pages & Search Console hygiene:** Clean `https://automotel.eu/` plus **8 static Polish & German pages** (`/pl/`, `/de/`, plus 3 topics × 2 languages built from live datasets: 2.5–3.5 t van tachograph, DE/FR TIR parkings, 7-country truck bans), clean `sitemap.xml` (`9` self-canonical URLs, zero `?lang=` duplicates), `robots.txt` (`Disallow: /cdn-cgi/`), `hreflang`, `BreadcrumbList`, and `noindex` on shared route links.
+- **Clean landing URLs, static SEO pages & Search Console hygiene:** Clean `https://automotel.eu/` plus **8 static Polish & German pages** (`/pl/`, `/de/`, plus 3 topics × 2 languages built from live datasets: 2.5–3.5 t van tachograph, DE/FR TIR parkings, 8-country truck bans), clean `sitemap.xml` (`9` self-canonical URLs, zero `?lang=` duplicates), `robots.txt` (`Disallow: /cdn-cgi/`), `hreflang`, `BreadcrumbList`, and `noindex` on shared route links.
 
 ---
 

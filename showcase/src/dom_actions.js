@@ -56,7 +56,7 @@ const DOM_ACTIONS = Object.freeze({
     // ТС, топливо, темп, радиус
     onTouristPaceChange: "none",
     onVehicleTypeChange: "none",
-    onVanTrailerChange: "none",   // v0.2.55 (driving_bans.js)
+    onVehicleWeightChange: "none",   // v0.2.60: полная масса и «С прицепом» (driving_bans.js)
     onFuelConsumptionInput: "none",
     validateAndRecalcFuelConsumption: "none",
     setFuelType: "string",

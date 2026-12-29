@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.60 (Switzerland CH bans + permitted weight selector in B2B Fleet)
+- **Switzerland (`CH`) added — now 8 countries in the offline driving-ban calendar (format 3):** covers Swiss Sundays & holidays (`00:00–24:00`) plus the **nightly ban (`22:00–05:00`)**, noting cantonal holiday scope (`26.12.2026` correctly unbanned; `26.12.2027` banned).
+- **Permitted vehicle weight (`GVW`) selector in B2B Fleet:** bans now apply each country's exact legal weight threshold (**`CH` `3.5 t`**, **`PL` `12 t`**, **`DE / AT / FR / IT / CZ / HU` `7.5 t`**) and country-specific trailer rules. Saved in storage and `#waybill=v1:` links (field `g`). Road Trip mode is untouched.
+- **Static PL & DE ban guides refreshed** for all 8 countries, and `showcase/src/dom_actions.js` synced (`MANIFEST.md` SHA-256 verified).
+
 ## December 2026 — v0.2.59 (8 static PL/DE SEO pages, clean sitemap, offline shell fix)
 - **8 static Polish & German pages built from live data:** `/pl/`, `/de/`, plus 3 topics × 2 languages — **2.5–3.5 t van tachograph**, **TIR parkings in DE & FR**, and **7-country truck bans** — each with self-canonical URLs, `hreflang`, `BreadcrumbList`, and deep links into the planner (`?vehicle=`). First-screen app weight stays **`266 KB` gzip**.
 - **Clean Search Console setup:** removed `?lang=` duplicates from `sitemap.xml` (`9` real self-canonical URLs), added `Disallow: /cdn-cgi/` to `robots.txt`, and fixed `sw.js` navigation caching so visiting a landing page never overwrites the offline app shell.
