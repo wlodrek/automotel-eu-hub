@@ -35,6 +35,22 @@
 
 ---
 
+## Latest highlights (`v0.2.54 → v0.2.60`, December 2026)
+
+| Release | Highlight |
+|---|---|
+| **`v0.2.60`** | **Switzerland (`CH`) driving bans** (`3.5 t`, Sundays/holidays `00:00–24:00`, **every night `22:00–05:00`**) + **permitted weight (`GVW`) selector** in B2B Fleet (`PL 12 t`, `DE/AT/FR/IT/CZ/HU 7.5 t`) |
+| **`v0.2.59`** | **8 static PL & DE SEO pages** built from live datasets (`/pl/`, `/de/`, 3 guides × 2 languages), clean `sitemap.xml` (`9` URLs, zero `?lang=` duplicates), offline app-shell fix & strict `404` |
+| **`v0.2.58`** | **54 % lighter first screen (`584 → 266 KB` gzip):** single-language loading (`js/i18n/*`), deferred `hotels_data.js` (`78 KB`), AST-verified deploy minification |
+| **`v0.2.57`** | **7-country driving-ban calendar (format 2):** added `FR`, `IT`, `CZ`, `PL`, `HU` with seasonal/eve windows & honest *"check"* flags for unpublished `FR` `2027` Saturdays |
+| **`v0.2.56`** | **In-app `/api/feedback` reporting** (no GitHub/mail app needed), **No parking** type with opt-in coordinates, zero IP logs, **Copy** / `mailto:` / GitHub fallbacks |
+| **`v0.2.55`** | **DE & AT driving bans** (incl. Germany's commercial `3.5 t` van + trailer rule) + **`±50 km` full-density hotel window** around the selected overnight stop |
+| **`v0.2.54`** | **`6,000` full-route hotel dots** (evenly sampled end-to-end on mega-routes) + **14× faster** viewport-placed route labels |
+
+See the full user-facing history in **[CHANGELOG.md](CHANGELOG.md)** and upcoming plans in **[ROADMAP.md](ROADMAP.md)**.
+
+---
+
 ## Why this project exists (July 2026)
 
 On **1 July 2026**, the EU Mobility Package (Regulation (EU) 2020/1054) extended Regulation (EC) No 561/2006 driving and rest rules to **light commercial vehicles over 2.5 t and up to 3.5 t** used in international transport or cabotage for hire or reward (requiring a second-generation smart tachograph). Domestic runs and own-account transport are outside that rule; heavy trucks over 3.5 t were already covered.

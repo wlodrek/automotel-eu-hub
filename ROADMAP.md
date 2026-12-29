@@ -3,17 +3,23 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026)
-- **Report / Idea form** on the site, connected to this hub.
-- **Search visibility** in all six languages (correct page language, descriptions, hreflang and sitemap).
-- **Self-hosted frontend** (`v0.2.44–v0.2.45`): local Leaflet `1.9.4`, trimmed `AM Icons`, local `Inter`, strict CSP with zero font/style/script CDNs beyond privacy-friendly analytics.
+- **8-country truck driving-ban calendar + permitted weight (`v0.2.55`, `v0.2.57`, `v0.2.60`):** offline `2026–2027` rules for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`** tied to shift hours, breaks, **permitted vehicle weight (`GVW`)**, and country-specific trailer rules (incl. Germany's commercial `3.5 t` van + trailer and Switzerland's `3.5 t` threshold + nightly `22:00–05:00` ban).
+- **Direct in-app `/api/feedback` form (`v0.2.56`):** privacy-first reporting with **No parking** flags and optional opt-in map-centre coordinates (never sent to GitHub), rate-limited without storing IP addresses, with **Copy** / `mailto:` / GitHub fallbacks.
+- **54 % lighter first screen (`v0.2.58`):** `584 → 266 KB` gzip via per-language dictionary loading (`js/i18n/*`), deferred hotel catalogue (`78 KB` gzip), and zero-dependency AST-verified deploy minification.
+- **8 static PL/DE SEO pages & clean Search Console (`v0.2.59`):** `/pl/`, `/de/`, plus 3 topics × 2 languages built from live data (2.5–3.5 t van tachograph, DE/FR TIR parkings, 8-country truck bans), clean `sitemap.xml` (`9` self-canonical URLs), `robots.txt` (`Disallow: /cdn-cgi/`), offline app-shell fix, and strict `404` responses (no soft 404s).
+- **Full-route hotel dots (`6,000` cap + `±50 km` focus window) & 14× faster labels (`v0.2.54–v0.2.55`).**
+- **Self-hosted frontend (`v0.2.44–v0.2.45`):** local Leaflet `1.9.4`, trimmed `AM Icons`, local `Inter`, strict CSP with zero font/style/script CDNs beyond privacy-friendly analytics.
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Switzerland** — the first published truck-parking build (the last missing country of the 24).
-- **Gather real-world usage metrics** (after launch) before changing bundle loading.
+- **Next-free-departure button (`v0.2.61`):** one-tap *"Depart at HH:MM — no bans"* beside driving-ban warnings (without falsely clearing unpublished/unknown dates).
+- **Switzerland (`CH`) truck-parking dataset** — the last missing country of the initial 24.
+- **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next
+- **German federal-state borders** for regional holiday accuracy (e.g. *Corpus Christi* in Bavaria vs Berlin).
 - More mapped truck parkings in **Italy and Spain** (the countries with the thinnest data), working with OpenStreetMap mappers.
+- **Additional countries** beyond the initial 24 (`RS`, `NO`, `GR`, `IE`, `FI`, `BA`, `TR`) and **Spain (`ES`)** as the next UI language pilot.
 - Clearer **data-quality hints** on stop cards, for example "last checked" and "reported closed".
 - Better **3.5 t van** guidance per country.
 

@@ -17,12 +17,13 @@ A one-page tour of the planner. The same interface is served on automotel.eu and
 ## 3. Route form
 - **From / To**, plus optional waypoints. Waypoints can be reordered or removed.
 - **Vehicle** — truck, 3.5 t van, car, camper or motorbike. Campers can set their height, so low-clearance hotels are filtered out.
+- **Permitted weight (`GVW`) & trailer (fleet)** — sets the legal mass class so driving bans match each country's threshold (`CH` `3.5 t`, `PL` `12 t`, `DE/AT/FR/IT/CZ/HU` `7.5 t`), plus **With a trailer** for `3.5 t` vans.
 - **Crew** (fleet) — single driver or a two-driver crew.
 - **Start time**, and optionally a 10-hour driving day (allowed twice a week).
 - **Calculate** builds the route and the rest plan.
 
 ## 4. Results
-- **Summary** — distance, driving time, number of shifts, tolls and fuel estimate, vehicle-profile note (truck/camper), plus warnings for countries with little or failed parking data.
+- **Summary** — distance, driving time, number of shifts, tolls and fuel estimate, vehicle-profile note (truck/camper), **8-country driving-ban banner** (incl. Switzerland's nightly `22:00–05:00` ban and regional/pending disclaimers), plus warnings for countries with little or failed parking data.
 - **Shift tabs** — one tab per driving shift. Each tab has an overnight stop card with:
   - truck parking or hotels nearby (with night-arrival Booking dates shifted to the previous night for `00:00–04:59`);
   - **TIR Safe Pair** (a parking with a hotel within walking distance);

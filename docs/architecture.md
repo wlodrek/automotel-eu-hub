@@ -14,20 +14,19 @@ Overnight, many van operators and drivers needed answers that heavy-truck driver
 | July 2026 | Idea and first local builds, right after the rules took effect |
 | 13 August 2026 | Domain registered, first public prototype online |
 | November 2026 | Structured release history starts (v0.2.1) |
-| December 2026 | 24-country data coverage plan, six languages, public hub |
+| December 2026 | **23/24 countries**, **6 languages**, **8-country driving bans (incl. CH night ban + GVW)**, **266 KB gzip first screen**, **8 static PL/DE SEO pages**, live **`/api/feedback`**, public hub |
 
 ## 2. Constraints that shaped everything
 - **Zero backend.** The site is static files. Route state lives in the browser, and there is no account and no database of users. Running costs stay near zero, and there is nothing personal on a server to leak.
 - **Privacy by design.** Location is used only in the browser. Shared links carry only the route. Analytics are cookie-free (Plausible). The report form sends nothing by itself.
 - **Works on a phone in a truck cab.** Slow mobile networks, small screens and gloves all matter. The planner keeps working when the connection drops.
 
-## 3. Front end: plain ES2015+, no framework, no build step
+## 3. Front end: plain ES2015+, no framework, `266 KB` gzip first screen
 - **Zero third-party front-end CDNs.** Leaflet `1.9.4`, the variable `Inter` font (`400–700`) and a trimmed icon font (`AM Icons`, 89 icons, ~9.5 KB) are all self-hosted in `assets/vendor/`.
-- **26+ modules** under `js/modules/` plus a small orchestrator:
-  - modules for routing, tachograph shifts, truck parking, hotels, fuel, UI and so on;
-  - the orchestrator handles boot, state and synchronisation.
-- Every module is a classic browser script that is loaded in a fixed order, so the files the browser runs are the files in the repository. There is no bundler, transpiler or framework.
-- Functions are documented with JSDoc. Module boundaries are enforced by tests: each new module must be wired into the page, the service-worker cache list, the syntax check and the test harness.
+- **Split languages & deferred catalogue (`v0.2.58`):** six separate dictionaries (`js/i18n/{en,pl,de,ru,ua,be}.js`, only the active `~12–15 KB` gzip loads at startup; all 6 remain cached offline by the service worker). The static hotel catalogue (`78 KB` gzip) loads after the first screen. First-screen own assets dropped **`584 → 266 KB` gzip (`−54 %`)**.
+- **Zero-dependency deploy minification:** a small build script strips only comments, indentation, and blank lines while verifying AST equivalence — full JSDoc stays in source, stack traces stay readable, and only allow-listed files are published.
+- **27+ modules** under `js/modules/` (including the 8-country driving-ban engine + `data/driving_bans.json`) plus a small orchestrator.
+- **Static SEO guides (`v0.2.59–v0.2.60`):** 8 Polish & German HTML pages generated directly from the live datasets (`/pl/`, `/de/`, plus 3 topics × 2 languages) with self-canonical URLs, `hreflang`, and `BreadcrumbList`, kept separate from the offline app shell in `sw.js`.
 - **Leaflet 1.9.4** draws the map, **OSRM** calculates the route, and **OpenStreetMap** services provide geocoding and points of interest.
 
 ## 4. Security model: strict CSP without inline code
@@ -84,7 +83,7 @@ The tests read every code back with an **independent decoder** that checks finde
 - The link contains no names or plates unless the dispatcher typed them, and nothing is stored centrally.
 
 ## 11. Quality: tests that try to break the tests
-- **Isolated parallel zones:** the private suite runs as 11 zones in separate processes, in parallel — 75 fast smoke tests and a regression suite of more than 1,000 checks.
+- **Isolated parallel zones:** the private suite runs as 11 zones in separate processes, in parallel — **99 fast smoke tests** (run against both source **and** the minified deploy copy) and a regression suite of **1,161+ checks**.
 - **Strict DOM:** UI tests run against a DOM built from the real `index.html`. Every `getElementById` or selector in the code must match an element that exists, so dead lookups fail the build.
 - **Mutation testing on every release:** a small in-house tool applies 5–15 targeted code mutations (for example "accept a 4000-character line" or "forget the abort group"). Each mutation must make a named test fail; a surviving mutation means a missing assertion.
 - **Six languages at 100 % key parity:** English, Polish, German, Russian, Ukrainian and Belarusian. A missing translation fails the build.
