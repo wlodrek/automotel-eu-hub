@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.58 (54 % lighter first screen: 584 → 266 KB gzip)
+- **Single-language startup:** language packs are now split into 6 files (`en`, `pl`, `de`, `ru`, `ua`, `be`), so first visits download only the active language (`~12–15 KB` gzip instead of `~84 KB`). All 6 remain cached offline by the service worker.
+- **Deferred hotel catalogue:** `hotels_data.js` (`78 KB` gzip) loads after the first screen without blocking the map or form (first route waits safely if needed).
+- **Zero-dependency deploy minification:** strips comments, indentation, and blank lines in the deployed copy with AST-equivalence verification — readable stack traces stay intact and only allow-listed files are published.
+
 ## December 2026 — v0.2.57 (truck driving-ban calendar expanded to 7 countries: FR, IT, CZ, PL, HU)
 - **Now covering `DE`, `AT`, `FR`, `IT`, `CZ`, `PL`, and `HU` (B2B Fleet only):** upgraded the offline driving-ban calendar to format 2 (seasonal windows, per-day hours, holiday eves, and unpublished-date warnings) across **203 dates** with official legal references.
   - **France (`FR`):** unpublished `2027` summer/winter Saturdays are explicitly flagged *"check"* instead of assuming the road is free.

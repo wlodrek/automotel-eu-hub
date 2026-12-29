@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C150%2B%20checks-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C158%2B%20checks-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -143,6 +143,7 @@ flowchart LR
 - **Offline-first PWA:** Service worker caches the app shell; country data lives in a separate persistent cache across releases with retry + **Retry** button on flaky mobile networks; the last route is preserved locally (Douglas–Peucker simplified copy).
 - **100 % self-hosted frontend & strict CSP:** Leaflet `1.9.4`, variable `Inter` (`400–700`), and trimmed `AM Icons` (`89` icons, `~9.5 KB`) are all self-hosted — zero third-party font/style/JS CDNs, no inline scripts, cookie-free analytics.
 - **6 languages at 100 % key parity:** English, Polish, German, Russian, Ukrainian, Belarusian (*Мапа*), with **12 B2B + 8 Road Trip** built-in help scenarios, live search, and **21 glossary entries**.
+- **Fast first load (`584 → 266 KB` gzip, `−54 %`):** only the active language dictionary (`~12–15 KB` gzip) loads at startup (all 6 cached for offline), the static hotel catalogue (`78 KB` gzip) loads after the first screen, and deployments strip comments/whitespace with AST-verified parity while keeping full readable source code and JSDoc intact.
 - **Clean landing URLs & SEO:** Clean `https://automotel.eu/` with `hreflang` clusters across all 6 languages, `sitemap.xml`, JSON-LD, and `noindex` on shared route links.
 
 ---
