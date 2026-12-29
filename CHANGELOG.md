@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.59 (8 static PL/DE SEO pages, clean sitemap, offline shell fix)
+- **8 static Polish & German pages built from live data:** `/pl/`, `/de/`, plus 3 topics × 2 languages — **2.5–3.5 t van tachograph**, **TIR parkings in DE & FR**, and **7-country truck bans** — each with self-canonical URLs, `hreflang`, `BreadcrumbList`, and deep links into the planner (`?vehicle=`). First-screen app weight stays **`266 KB` gzip**.
+- **Clean Search Console setup:** removed `?lang=` duplicates from `sitemap.xml` (`9` real self-canonical URLs), added `Disallow: /cdn-cgi/` to `robots.txt`, and fixed `sw.js` navigation caching so visiting a landing page never overwrites the offline app shell.
+- **Deploy polish:** preserved non-breaking spaces in `tools/build_dist.js` so large counts never wrap mid-number, and switched Nginx fallback to true `404` (no soft-404 pages).
+
 ## December 2026 — v0.2.58 (54 % lighter first screen: 584 → 266 KB gzip)
 - **Single-language startup:** language packs are now split into 6 files (`en`, `pl`, `de`, `ru`, `ua`, `be`), so first visits download only the active language (`~12–15 KB` gzip instead of `~84 KB`). All 6 remain cached offline by the service worker.
 - **Deferred hotel catalogue:** `hotels_data.js` (`78 KB` gzip) loads after the first screen without blocking the map or form (first route waits safely if needed).
