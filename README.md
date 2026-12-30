@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C161%2B%20checks-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C162%2B%20checks%20(100%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.60`, December 2026)
+## Latest highlights (`v0.2.54 → v0.2.61`, December 2026)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.61`** | **One-tap *"Depart at … — no bans"* button** beside driving-ban warnings (`≤ 72 h` search, shifts the full EC 561 plan cleanly, stricter checks on `FR` pending / regional / `CH` conditional dates, names checked countries; **`100/100` smoke tests milestone!**) |
 | **`v0.2.60`** | **Switzerland (`CH`) driving bans** (`3.5 t`, Sundays/holidays `00:00–24:00`, **every night `22:00–05:00`**) + **permitted weight (`GVW`) selector** in B2B Fleet (`PL 12 t`, `DE/AT/FR/IT/CZ/HU 7.5 t`) |
 | **`v0.2.59`** | **8 static PL & DE SEO pages** built from live datasets (`/pl/`, `/de/`, 3 guides × 2 languages), clean `sitemap.xml` (`9` URLs, zero `?lang=` duplicates), offline app-shell fix & strict `404` |
 | **`v0.2.58`** | **54 % lighter first screen (`584 → 266 KB` gzip):** single-language loading (`js/i18n/*`), deferred `hotels_data.js` (`78 KB`), AST-verified deploy minification |
@@ -129,7 +130,8 @@ flowchart LR
   - **Two-driver crew mode (Art. 8.5):** `30 h` window, `9 h` daily rest per driver, `18–20 h` driving.
   - **45 h weekly rest outside the cab** warning after 6 consecutive daily shifts.
   - **Shift-in-progress spread warning (`13 / 15 / 21 h`):** warns if a long pause pushes the shift past legal spread limits without silently altering the stop calculation.
-  - **8-country truck driving-ban warnings + permitted weight (`v0.2.60`, format 3):** Checks your actual route countries, shift hours, breaks, **and permitted vehicle weight (`GVW`)** against an offline `2026–2027` calendar for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`**:
+  - **8-country truck driving-ban warnings + permitted weight + clean departure (`v0.2.60–v0.2.61`, format 3):** Checks your actual route countries, shift hours, breaks, **and permitted vehicle weight (`GVW`)** against an offline `2026–2027` calendar for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`**:
+    - **One-tap *"Depart at … — no bans"*:** Finds the earliest ban-free departure within **`72 h`**, shifts the entire EC 561 schedule cleanly, and recalculates the route. Stricter than the warning banner (`FR` unpublished Saturdays are blocked end-to-end; regional & conditional bans count as banned); lists the exact checked countries if transit countries lack a calendar; hidden in *Shift in Progress*, *Road Trip*, *SOS*, and offline copies.
     - **Per-country weight thresholds:** **`CH` `3.5 t`** (plus **nightly `22:00–05:00` ban**), **`PL` `12 t`**, **`DE / AT / FR / IT / CZ / HU` `7.5 t`**. Trailer rules match each country's law (e.g. `DE` commercial goods vehicle + any trailer; `CH` notes articulated/heavy trailer conditions).
     - **Honest scope:** cantonal (`CH`) and federal-state (`DE`) holidays are tagged; unpublished `FR` `2027` Saturdays show *"check"*; dates outside `validFrom–validTo` show *"no calendar data"*. Private **Road Trip** mode is untouched.
   - **Overnight focus window (`±50 km`):** On mega-routes with more than `6,000` mapped exit hotels, the planner draws **100 % of hotels within `±50 km`** around your selected overnight slider stop and evenly samples the rest of the corridor.

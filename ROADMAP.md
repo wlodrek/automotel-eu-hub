@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026)
+- **One-tap *"Depart at … — no bans"* button (`v0.2.61`):** finds the earliest ban-free departure within `72 h` beside driving-ban warnings, shifts the full EC 561 plan cleanly, and stays strictly honest on unpublished/regional/unmapped countries.
 - **8-country truck driving-ban calendar + permitted weight (`v0.2.55`, `v0.2.57`, `v0.2.60`):** offline `2026–2027` rules for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`** tied to shift hours, breaks, **permitted vehicle weight (`GVW`)**, and country-specific trailer rules (incl. Germany's commercial `3.5 t` van + trailer and Switzerland's `3.5 t` threshold + nightly `22:00–05:00` ban).
 - **Direct in-app `/api/feedback` form (`v0.2.56`):** privacy-first reporting with **No parking** flags and optional opt-in map-centre coordinates (never sent to GitHub), rate-limited without storing IP addresses, with **Copy** / `mailto:` / GitHub fallbacks.
 - **54 % lighter first screen (`v0.2.58`):** `584 → 266 KB` gzip via per-language dictionary loading (`js/i18n/*`), deferred hotel catalogue (`78 KB` gzip), and zero-dependency AST-verified deploy minification.
@@ -12,8 +13,7 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Next-free-departure button (`v0.2.61`):** one-tap *"Depart at HH:MM — no bans"* beside driving-ban warnings (without falsely clearing unpublished/unknown dates).
-- **Switzerland (`CH`) truck-parking dataset** — the last missing country of the initial 24.
+- **Switzerland (`CH`) truck-parking & exit-hotel dataset (`v0.2.62`)** — the last missing country of the initial 24, so drivers can see where to wait out Swiss night & Sunday bans.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next

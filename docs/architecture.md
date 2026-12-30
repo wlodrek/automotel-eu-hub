@@ -83,7 +83,7 @@ The tests read every code back with an **independent decoder** that checks finde
 - The link contains no names or plates unless the dispatcher typed them, and nothing is stored centrally.
 
 ## 11. Quality: tests that try to break the tests
-- **Isolated parallel zones:** the private suite runs as 11 zones in separate processes, in parallel — **99 fast smoke tests** (run against both source **and** the minified deploy copy) and a regression suite of **1,161+ checks**.
+- **Isolated parallel zones:** the private suite runs as 11 zones in separate processes, in parallel — **100 fast smoke tests** (run against both source **and** the minified deploy copy) and a regression suite of **1,162+ checks**.
 - **Strict DOM:** UI tests run against a DOM built from the real `index.html`. Every `getElementById` or selector in the code must match an element that exists, so dead lookups fail the build.
 - **Mutation testing on every release:** a small in-house tool applies 5–15 targeted code mutations (for example "accept a 4000-character line" or "forget the abort group"). Each mutation must make a named test fail; a surviving mutation means a missing assertion.
 - **Six languages at 100 % key parity:** English, Polish, German, Russian, Ukrainian and Belarusian. A missing translation fails the build.

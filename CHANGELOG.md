@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.61 ("Depart at … — no bans" button, 100/100 smoke tests)
+- **One-tap clean departure (`≤ 72 h`):** directly beneath the driving-ban warning, a new button calculates the earliest ban-free departure time, fills the departure date/time fields, and recalculates the route (shifting the whole EC 561 shift, break, and rest plan together).
+- **Honest & stricter guardrails:** blocks entire unpublished `FR` Saturdays, treats regional and conditional bans (`CH` van + trailer) as banned, and explicitly names checked countries when a route also crosses countries without a calendar (e.g. `NL`, `SK`). Hidden in *Shift in Progress* (extending an active shift would violate daily spread), *Road Trip*, *SOS*, and offline copies, or when no clean window exists within `72 h`. Notes clearly that nighttime and local bans outside `CH` are not checked.
+- **Public showcase & QA milestone:** `showcase/src/dom_actions.js` synced (`MANIFEST.md` SHA-256 verified), private test suite crosses **`100/100` smoke checks** (`1,162+` full regression).
+
 ## December 2026 — v0.2.60 (Switzerland CH bans + permitted weight selector in B2B Fleet)
 - **Switzerland (`CH`) added — now 8 countries in the offline driving-ban calendar (format 3):** covers Swiss Sundays & holidays (`00:00–24:00`) plus the **nightly ban (`22:00–05:00`)**, noting cantonal holiday scope (`26.12.2026` correctly unbanned; `26.12.2027` banned).
 - **Permitted vehicle weight (`GVW`) selector in B2B Fleet:** bans now apply each country's exact legal weight threshold (**`CH` `3.5 t`**, **`PL` `12 t`**, **`DE / AT / FR / IT / CZ / HU` `7.5 t`**) and country-specific trailer rules. Saved in storage and `#waybill=v1:` links (field `g`). Road Trip mode is untouched.

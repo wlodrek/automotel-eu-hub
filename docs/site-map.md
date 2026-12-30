@@ -23,7 +23,7 @@ A one-page tour of the planner. The same interface is served on automotel.eu and
 - **Calculate** builds the route and the rest plan.
 
 ## 4. Results
-- **Summary** — distance, driving time, number of shifts, tolls and fuel estimate, vehicle-profile note (truck/camper), **8-country driving-ban banner** (incl. Switzerland's nightly `22:00–05:00` ban and regional/pending disclaimers), plus warnings for countries with little or failed parking data.
+- **Summary** — distance, driving time, number of shifts, tolls and fuel estimate, vehicle-profile note (truck/camper), **8-country driving-ban banner** (incl. Switzerland's nightly `22:00–05:00` ban, regional/pending disclaimers, and a one-tap ***"Depart at … — no bans"*** button within `72 h`), plus warnings for countries with little or failed parking data.
 - **Shift tabs** — one tab per driving shift. Each tab has an overnight stop card with:
   - truck parking or hotels nearby (with night-arrival Booking dates shifted to the previous night for `00:00–04:59`);
   - **TIR Safe Pair** (a parking with a hotel within walking distance);

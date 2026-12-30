@@ -57,6 +57,7 @@ const DOM_ACTIONS = Object.freeze({
     onTouristPaceChange: "none",
     onVehicleTypeChange: "none",
     onVehicleWeightChange: "none",   // v0.2.60: полная масса и «С прицепом» (driving_bans.js)
+    departWithoutBans: "number",     // v0.2.61: «Выехать … — без запретов» под предупреждением о запрете
     onFuelConsumptionInput: "none",
     validateAndRecalcFuelConsumption: "none",
     setFuelType: "string",
