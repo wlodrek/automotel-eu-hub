@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 31 December 2026 — **24 / 24 countries live** (PR #5: Switzerland `CH` + Group A refresh)
+- **Switzerland (`CH`) published — completing all 24 initially planned European countries:** **`111`** TIR truck parkings, **`50`** walkable *Safe Pair* hotels, and **`1,863`** motorway-exit hotels (with honest `low` coverage notice at `2.69 / 1,000 km²`).
+- **Fresh Group A rebuild (`DE`, `AT`, `CZ`, `PL`):** added **`+6,632`** exit hotels overall (incl. `DE` `10,973 → 14,201`, `AT` `1,588 → 2,228`, `CZ` `1,167 → 1,584`, `PL` `1,748 → 2,232`), **`+142`** TIR parkings (`9,929` total), **`+50`** *Safe Pair* hotels (`2,314` total), and **`+112,422`** checked open surface lots (`3,381,140` total).
+- **Automated country-count sync verified in production:** all 6 language dictionaries, guide packs, landing pages (`/pl/`, `/de/`), `index.html`, `llms.txt`, and `README.md` switched to **`24`** automatically.
+
 ## December 2026 — v0.2.62 (Switzerland CH dataset ready — automated 24-country sync)
 - **Automated country-count sync in data PRs:** every OpenStreetMap rebuild pull request now automatically updates published country counts across all 6 guide packs, About texts, landing metadata, `llms.txt`, and `README.md` directly from the dataset index — no manual drift when Switzerland (`CH`) goes live.
 - **Ready for the 24th country (`CH`):** full Group A (`DE, AT, CH, CZ, PL`) simulation passes **`1,163/1,163`** regression checks and **`101/101`** smoke tests. Honest low-coverage warning threshold (`4.0`) stays enabled for `CH`, and guides now reference `NO` / `RS` as examples of unmapped countries.

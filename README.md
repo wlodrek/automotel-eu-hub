@@ -19,7 +19,7 @@
   <a href="https://auratir.com/"><img src="https://img.shields.io/badge/Alias-auratir.com-f59e0b?style=flat-square" alt="AuraTIR alias"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg?style=flat-square" alt="showcase-ci"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
-  <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
+  <img src="https://img.shields.io/badge/Countries-24%20%2F%2024%20live-2563eb?style=flat-square" alt="24 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
   <img src="https://img.shields.io/badge/Tests-1%2C163%2B%20checks%20(101%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
@@ -64,7 +64,7 @@ Existing tools were split between 40-tonne fleet software and tourist hotel maps
 | **July 2026** | Idea and first local prototypes right after the 1 July 2026 EU rules took effect |
 | **13 August 2026** | Domain registered and first public prototype online |
 | **November 2026** | Structured releases (`v0.2.1`), modular JS architecture, multi-country OSM data |
-| **December 2026** | **23 live European countries**, **6 languages**, **100 % self-hosted frontend**, unified brand & public hub |
+| **December 2026** | **All 24 / 24 planned European countries live**, **8-country bans + `GVW`**, **6 languages**, **`266 KB` gzip first screen**, **8 PL/DE SEO pages**, live **`/api/feedback`** |
 
 > **One brand, one symbol:** The sunset-to-night teardrop pin combines **location on your route** (pin), **overnight rest** (sleeping figure), and **driving from dusk into night** (gradient).
 
@@ -76,11 +76,11 @@ Built offline from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) — *
 
 | Dataset (December 2026) | Live total | Notes |
 |---|---:|---|
-| **Published European countries** | **23 / 24** | `CH` queued; expansion continues beyond the initial 24-country plan |
-| **TIR truck parkings** | **9,787** | Split dataset (`~627 KB` gzip total) — cars, bikes & campers never download it |
-| **Walkable hotels near TIR parkings** | **2,264** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
-| **Motorway-exit & trunk-road hotels** | **57,714** | Along **57,483** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
-| **Open surface parking lots checked** | **3,268,718** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
+| **Published European countries** | **24 / 24** | **All 24 planned countries live** (Switzerland `CH` added 31 Dec 2026!); expansion continues |
+| **TIR truck parkings** | **9,929** | Split dataset — cars, bikes & campers never download it |
+| **Walkable hotels near TIR parkings** | **2,314** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
+| **Motorway-exit & trunk-road hotels** | **64,346** | Along **58,502** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
+| **Open surface parking lots checked** | **3,381,140** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
 
 See the full per-country breakdown and coverage warnings in **[docs/countries.md](docs/countries.md)**.
 
@@ -116,7 +116,7 @@ flowchart LR
 
 ### 1. For every road traveller (**Road Trip** mode)
 - **Vehicles:** Car, Motorbike, Camper / RV — each uses matching filters (e.g. open surface parking / height awareness for campers, *Moto Safe Parking* highlight for motorbikes).
-- **Route-first hotel discovery:** Real hotels, motels, and guesthouses directly along your route corridor and near motorway exits — **57,714** mapped exit/trunk-road properties across 23 countries, plus on-demand live OpenStreetMap search.
+- **Route-first hotel discovery:** Real hotels, motels, and guesthouses directly along your route corridor and near motorway exits — **64,346** mapped exit/trunk-road properties across **24** countries, plus on-demand live OpenStreetMap search.
 - **Direct same-day routes:** Short trips show *"Direct Route — no overnight rest required"* with a destination search option.
 - **Overnight slider + density strip:** Drag along the entire route to preview where hotels cluster and spot empty stretches before committing to a stop.
 - **Hotels Near Me (GPS or Map point):** Pick your device GPS or click any point on the map (one-shot pick mode — after placing the pin, you can click hotels and parkings normally), pick a **10–60 min** radius, and see the nearest verified options.
@@ -138,7 +138,7 @@ flowchart LR
   - **Overnight focus window (`±50 km`):** On mega-routes with more than `6,000` mapped exit hotels, the planner draws **100 % of hotels within `±50 km`** around your selected overnight slider stop and evenly samples the rest of the corridor.
   - **3.5 t Van rules:** distinguishes domestic runs vs international / cabotage EC 561 scope (including Germany's FPersV note) and highlights **open surface parking (`VAN`)**.
 - **Split TIR parking layer & Safe Pair:**
-  - Truck routes load **9,787** classified TIR parkings (`designated` / `allowed`, capacity where mapped) along the corridor — including across country borders in SOS mode.
+  - Truck routes load **9,929** classified TIR parkings (`designated` / `allowed`, capacity where mapped) along the corridor — including across country borders in SOS mode.
   - **TIR Safe Pair** links truck parkings with hotels within walking distance (**Class A ≤ 150 m**, **Class B ≤ 700 m**) — both along route stops and around SOS points.
   - Sparse or unmapped countries (`CH`, `IT`, `ES`, or outside the 23 published countries) display **honest coverage notices** rather than inventing results.
 - **Dispatcher / Driver roles:** Switch interface density with one click — dispatchers see planning controls, drivers get a focused cab-ready view.
@@ -180,7 +180,7 @@ flowchart LR
 
 - **Why split files?** Trucks fetch compact parking data (`~627 KB` gzip for all 23 countries combined); cars, motorbikes and campers fetch only exit/trunk-road hotels without truck-parking overhead.
 - **Why carry-over?** If a country has no OpenStreetMap changes, its file keeps the exact same bytes and cache version — returning users re-download **nothing**.
-- **Ongoing work:** Switzerland (`CH`) is queued to complete the initial 24-country plan, and expansion to additional European countries continues after launch (followed by a separate North America stage on AuraTIR).
+- **Ongoing work:** all **24** initially planned European countries are now live (`CH` published `31 Dec 2026`); expansion to additional European countries continues next (`RS`, `NO`, `GR`, `IE`, `FI`, `BA`, `TR`), followed by a separate North America stage on AuraTIR.
 
 ---
 

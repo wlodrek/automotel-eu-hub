@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026)
+- **All 24 / 24 planned European countries live (PR #5, `31 Dec 2026`):** **Switzerland (`CH`)** added (`111` TIR, `50` Safe Pair, `1,863` exit hotels) plus fresh `DE, AT, CZ, PL` rebuild (`64,346` exit hotels, `9,929` TIR parkings, `2,314` Safe Pair hotels, `3,381,140` open lots).
 - **One-tap *"Depart at … — no bans"* button (`v0.2.61`):** finds the earliest ban-free departure within `72 h` beside driving-ban warnings, shifts the full EC 561 plan cleanly, and stays strictly honest on unpublished/regional/unmapped countries.
 - **8-country truck driving-ban calendar + permitted weight (`v0.2.55`, `v0.2.57`, `v0.2.60`):** offline `2026–2027` rules for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`** tied to shift hours, breaks, **permitted vehicle weight (`GVW`)**, and country-specific trailer rules (incl. Germany's commercial `3.5 t` van + trailer and Switzerland's `3.5 t` threshold + nightly `22:00–05:00` ban).
 - **Direct in-app `/api/feedback` form (`v0.2.56`):** privacy-first reporting with **No parking** flags and optional opt-in map-centre coordinates (never sent to GitHub), rate-limited without storing IP addresses, with **Copy** / `mailto:` / GitHub fallbacks.

@@ -2,22 +2,22 @@
 
 Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenStreetMap contributors, ODbL 1.0) in three rotating country groups (Monday & Thursday). Each country is refreshed roughly every 10 days.
 
-## Live totals (December 2026 — 23 of 24 countries)
+## Live totals (31 December 2026 — **24 / 24 countries live**)
 
 | Metric | Live count |
 |---|---:|
-| Published European countries | **23** *(CH queued)* |
-| TIR truck parkings (split payload, never downloaded by cars/bikes) | **9,787** |
-| Walkable hotels near TIR parkings (*Safe Pair* candidates) | **2,264** |
-| Motorway-exit & trunk-road corridor hotels | **57,714** |
-| Motorway junctions analyzed | **57,483** |
-| Open surface parking lots checked (VAN / camper verification) | **3,268,718** |
+| Published European countries | **24 / 24** *(Switzerland `CH` live!)* |
+| TIR truck parkings (split payload, never downloaded by cars/bikes) | **9,929** |
+| Walkable hotels near TIR parkings (*Safe Pair* candidates) | **2,314** |
+| Motorway-exit & trunk-road corridor hotels | **64,346** |
+| Motorway junctions analyzed | **58,502** |
+| Open surface parking lots checked (VAN / camper verification) | **3,381,140** |
 
 ## Rotation groups
 
 | Group | Countries |
 |---|---|
-| **A** | Germany (`DE`), Austria (`AT`), Switzerland (`CH`, queued), Czechia (`CZ`), Poland (`PL`) |
+| **A** | Germany (`DE`), Austria (`AT`), Switzerland (`CH`), Czechia (`CZ`), Poland (`PL`) |
 | **B** | France (`FR`), Belgium (`BE`), Netherlands (`NL`), Luxembourg (`LU`), United Kingdom (`UK`) |
 | **C** | Spain (`ES`), Portugal (`PT`), Italy (`IT`), Hungary (`HU`), Slovakia (`SK`), Slovenia (`SI`), Croatia (`HR`), Romania (`RO`), Bulgaria (`BG`), Lithuania (`LT`), Latvia (`LV`), Estonia (`EE`), Denmark (`DK`), Sweden (`SE`) |
 
@@ -25,11 +25,11 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 
 | Country | Group | TIR parkings | Walkable hotels (Safe Pair) | Exit / trunk hotels | Parking coverage flag |
 |---|---|---:|---:|---:|---|
-| `DE` Germany | A | 2,913 | 555 | 10,973 | `ok` |
-| `AT` Austria | A | 359 | 124 | 1,588 | `ok` |
-| `PL` Poland | A | 803 | 177 | 1,748 | `low` |
-| `CZ` Czechia | A | 181 | 53 | 1,167 | `low` |
-| `CH` Switzerland | A | — | — | — | *queued (honest warning shown)* |
+| `DE` Germany | A | 2,941 | 553 | 14,201 | `ok` |
+| `AT` Austria | A | 358 | 125 | 2,228 | `ok` |
+| `PL` Poland | A | 804 | 177 | 2,232 | `low` |
+| `CZ` Czechia | A | 184 | 54 | 1,584 | `low` |
+| `CH` Switzerland | A | 111 | 50 | 1,863 | `low` *(new — 31 Dec 2026!)* |
 | `FR` France | B | 3,195 | 607 | 8,376 | `ok` |
 | `BE` Belgium | B | 252 | 35 | 1,359 | `ok` |
 | `NL` Netherlands | B | 253 | 82 | 2,415 | `ok` |
@@ -51,7 +51,7 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 | `EE` Estonia | C | 27 | 5 | 13 | `low` |
 
 ## Current notes
-- **Switzerland (`CH`)** will appear after its first published build. Until then, the planner warns honestly that truck-parking data is not available yet instead of guessing.
+- **Switzerland (`CH`) is now live** (`111` TIR parkings, `50` walkable Safe Pair hotels, `1,863` exit hotels, `2.69/1000 km²` → honest low-coverage warning displayed just like `PL` and `CZ`).
 - **Italy and Spain** still have sparse mapped TIR truck parkings in OSM, so truck routes through them display a separate caution notice.
 - **Romania and Bulgaria:** for every vehicle except heavy trucks, the hotel corridor also includes main (`trunk`) roads (≤ 2 km), labelled *km from the main road*.
 - **UK:** clipped to the OSM boundary (Great Britain + Northern Ireland; Republic of Ireland excluded). **PT:** mainland only.

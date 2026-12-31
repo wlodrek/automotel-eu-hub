@@ -14,7 +14,7 @@ Overnight, many van operators and drivers needed answers that heavy-truck driver
 | July 2026 | Idea and first local builds, right after the rules took effect |
 | 13 August 2026 | Domain registered, first public prototype online |
 | November 2026 | Structured release history starts (v0.2.1) |
-| December 2026 | **23/24 countries**, **6 languages**, **8-country driving bans (incl. CH night ban + GVW)**, **266 KB gzip first screen**, **8 static PL/DE SEO pages**, live **`/api/feedback`**, public hub |
+| December 2026 | **24 / 24 countries live (CH included)**, **6 languages**, **8-country driving bans (incl. CH night ban + GVW)**, **266 KB gzip first screen**, **8 static PL/DE SEO pages**, live **`/api/feedback`**, public hub |
 
 ## 2. Constraints that shaped everything
 - **Zero backend.** The site is static files. Route state lives in the browser, and there is no account and no database of users. Running costs stay near zero, and there is nothing personal on a server to leak.
