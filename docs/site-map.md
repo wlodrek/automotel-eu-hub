@@ -34,8 +34,8 @@ A one-page tour of the planner. The same interface is served on automotel.eu and
 
 ## 5. Map
 - **Layers** — roads, dark and satellite.
-- **Markers** — the route, overnight stops, truck parkings and corridor hotels.
-- **Legend** — explains the markers.
+- **Markers** — the route, overnight stops, truck parkings, **unconfirmed motorway rest areas** (white circle with grey ring, toggleable separately in low-data corridors) and corridor hotels.
+- **Legend** — explains the active map layers (auto-hides unused rows; includes the unconfirmed rest-area ring when toggled on).
 - **Mobile view** — switch between the map and the list.
 
 ## 6. Sharing and printing

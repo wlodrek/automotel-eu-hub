@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026)
+- **Unconfirmed motorway rest areas (`v0.2.65`):** white-circle / grey-ring layer for `highway=rest_area` / `services` without an `hgv` tag — strictly separate from TIR counts, density warnings, and *Safe Pair*; auto-on in low-data corridors, toggleable elsewhere (`ES ~885`, `IT ~762`, `BG ~149`, `RS ~127`, `RO ~101` in OSM samples; `+1.4…+15 KB` gzip).
 - **Serbia (`RS`) pipeline ready (`v0.2.64`):** added to Group C with **Serbian Cyrillic → Latin** transliteration (`name:sr-Latn` preferred), capped reference fuel prices (`1.92 / 1.59 €/l`), `CEE` Booking targeting, Kosovo excluded (`XK`), honest low-coverage flag (`~0.17 / 1,000 km²`), and updated 6-language help examples (`NO, MK`). First GitHub Actions data build queued (`~318` exit hotels expected).
 - **German federal-state borders (`v0.2.63`):** lazy-loaded `15.7 KB` gzip borders for all 16 states so regional holidays (*Fronleichnam*, *Reformationstag*, *Allerheiligen*) warn only on routes entering those states.
 - **All 24 / 24 planned European countries live (PR #5, `31 Dec 2026`):** **Switzerland (`CH`)** added (`111` TIR, `50` Safe Pair, `1,863` exit hotels) plus fresh `DE, AT, CZ, PL` rebuild (`64,346` exit hotels, `9,929` TIR parkings, `2,314` Safe Pair hotels, `3,381,140` open lots).
@@ -16,8 +17,12 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Publish Serbia (`RS`) first OSM build (`countries: RS`)** — automatically switches all 6 languages, guides, landing pages, `llms.txt`, and `README.md` from `24 → 25` countries.
-- **Unconfirmed motorway rest areas (`v0.2.65` candidate):** surface `rest_area` / `services` without an explicit `hgv` tag under a distinct *"truck access not confirmed"* icon — huge win in sparse countries (in `RS` alone: **`~155`** motorway rest areas vs **`13`** tagged TIR parkings; also helps `RO`, `ES`, `BG`).
+- **Group C OSM rebuild (`ES, IT, RO, BG, RS`, etc.)** — publishes **Serbia (`RS`, `24 → 25` countries)** and the first wave of unconfirmed motorway rest areas (`v0.2.65`).
+- **Popup honesty, amenity icon legend, `RO` `trunk` rest areas & driver feedback (`v0.2.66`):**
+  - include Romania (`RO`) main-road (`trunk`) rest areas (`~490` extra) with honest missing-data labels;
+  - show explicit white-background badges when OSM lacks even basic toilet/amenity info;
+  - add a secondary expandable popup-icon legend (amenities, missing data, unconfirmed truck access);
+  - add a ***"Trucks park here? Report"*** button inside rest-area popups wired to `/api/feedback`.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next

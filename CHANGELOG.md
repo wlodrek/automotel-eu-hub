@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 31 December 2026 — v0.2.65 (Unconfirmed motorway rest areas — separate honest layer)
+- **Motorway rest areas without a truck tag (`rest_areas.js`):** displays `highway=rest_area` and `services` lacking any `hgv` / `parking:hgv` / `capacity:hgv` tag as a **white circle with a grey ring**, strictly separate from verified TIR parkings, density metrics (`per1000km2`), *"low data"* notices, and *TIR Safe Pair* links.
+- **Smart defaults & low weight:** automatically turns on along routes or SOS zones with sparse TIR data (gap `> 100 km`, country `< 2 / 1,000 km²`, empty SOS zone); everywhere else, a summary row offers a **Show / Hide** toggle (preference kept for the session, `1 km` route corridor, drawn beneath TIR pins). Old country files keep working seamlessly until each group rebuilds.
+- **Expected impact from OSM samples:** `ES ~885`, `IT ~762`, `DE ~309`, `FR ~228`, `PL ~223`, `BG ~149`, `RS ~127`, `RO ~101` (`+1.4…+15 KB` gzip per country file; first screen `271 KB` gzip vs `269 KB`). Also finishes replacing `Serbia` with `North Macedonia` in all 6 in-app help guides and syncs `showcase/src/dom_actions.js` (`MANIFEST.md` SHA-256 verified).
+
 ## 31 December 2026 — v0.2.64 (Serbia `RS` ready in OSM pipeline — `HU → BG / GR` corridor)
 - **Serbia (`RS`) added to the Geofabrik rotation (Group C, first data build queued):** closes the main transit gap between Hungary, Bulgaria, and Greece. Based on a live Overpass sample (`31 Dec 2026`), the first build is expected to bring **`~13` TIR truck parkings** (`0.17 / 1,000 km²` — triggers the honest *"low data, follow road signs"* warning), **`~12` walkable *Safe Pair* hotels**, and **`~318` motorway-exit hotels** (`~265` on the main transit corridor, `~11 KB` gzip). Kosovo is excluded (`XK` is a separate extract).
 - **Automatic Serbian Cyrillic → Latin names:** prefers explicit `name:sr-Latn` tags and transliterates all 30 Serbian Cyrillic letters (handling `Љ → Lj` / `ЉУБИЋ → LJUBIĆ`) across hotel, brand, city, and place names while leaving non-Serbian Cyrillic untouched. Also filters generic lodging placeholders (*sobe*, *apartmani*, *prenoćište*, *konačište*, *pansion*, *smeštaj*).
