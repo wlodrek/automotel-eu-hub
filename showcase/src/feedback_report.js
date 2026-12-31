@@ -15,8 +15,9 @@
  *                - «Скопировать» — полный текст отчёта в буфер обмена.
  *              Приватность: контекст — только версия, язык, режим, ТС, бренд, тип экрана и округлённая ширина. Никаких
  *              координат, маршрута, адреса страницы, User-Agent: функции контекста их не читают (тест 70).
- *              Координаты центра карты — только у типа «Нет стоянки», только по отдельной галочке (каждый раз выключена),
- *              видны в превью и никогда не уходят на GitHub (публично).
+ *              Координаты — только у типа «Стоянка», только по отдельной галочке, видны в превью и никогда не уходят на GitHub
+ *              (публично). Центр карты: галочка каждый раз выключена. v0.2.66: форма открыта кнопкой «Фуры здесь стоят? Сообщить» в
+ *              попапе площадки (openReportForPlace) — координаты этой площадки, галочка уже стоит, её можно снять.
  *              Plausible: report_open / report_send / report_send_failed / report_github / report_email {type} — без текста.
  *              CSP: connect-src остаётся 'self' (Turnstile выключен: turnstileSiteKey пуст); события — белый список
  *              dom_actions.js. Зависимости (call-time): TRANSLATIONS (translations.js), currentLang / currentAppMode (app.js),
@@ -51,6 +52,8 @@ const REPORT_TYPES = Object.freeze(["bug", "idea", "data", "parking"]);
 let _reportOpenedAt = null;
 /** @global {boolean} _reportSending - запрос в пути: повторное нажатие ничего не делает */
 let _reportSending = false;
+/** @global {({prompt: string, point: string}|null)} _reportPlace - v0.2.66: о каком месте спросили; null — обычная форма */
+let _reportPlace = null;
 /** @global {Array<string>} REPORT_CONTEXT_FIELDS - единственные поля технического контекста (порядок превью) */
 const REPORT_CONTEXT_FIELDS = Object.freeze(["version", "lang", "mode", "vehicle", "brand", "viewportType", "screenWidth"]);
 
@@ -233,12 +236,23 @@ function readReportForm() {
     const $ = (id) => document.getElementById(id);
     const typeEl = $("reportType"), textEl = $("reportText"), attachEl = $("reportAttachContext"), pointEl = $("reportAttachPoint");
     const type = normalizeReportType(typeEl ? typeEl.value : "bug");
+    const getPoint = () => (_reportPlace ? _reportPlace.point : typeof getMapCenterPoint === "function" ? getMapCenterPoint() : "");
     return {
         type,
         text: String(textEl && textEl.value ? textEl.value : "").trim().slice(0, REPORT_CONFIG.maxTextChars),
         ctx: attachEl && attachEl.checked ? getReportContext() : null,
-        point: type === "parking" && pointEl && pointEl.checked && typeof getMapCenterPoint === "function" ? getMapCenterPoint() : ""
+        point: type === "parking" && pointEl && pointEl.checked ? getPoint() : ""
     };
+}
+
+/**
+ * @function getReportTextProblem
+ * @param {{text: string}} form - readReportForm()
+ * @returns {string} ключ подсказки: текста нет; v0.2.66 — на вопрос о площадке не ответили; "" — можно отправлять
+ */
+function getReportTextProblem(form) {
+    if (!form.text) return "reportEmpty";
+    return _reportPlace && form.text.endsWith(_reportPlace.prompt.trim()) ? "reportAnswerMissing" : "";
 }
 
 /**
@@ -273,6 +287,8 @@ function updateReportPreview() {
     if (pre) pre.textContent = formatReportExtras(form.ctx, form.point) || reportT("reportContextOff");
     const row = document.getElementById("reportPointRow"), box = document.getElementById("reportAttachPoint");
     if (row && row.classList) row.classList.toggle("hidden", form.type !== "parking");
+    const label = document.getElementById("reportPointText"), labelKey = _reportPlace ? "reportPlaceLabel" : "reportPointLabel";
+    if (label) { label.setAttribute("data-i18n", labelKey); label.textContent = reportT(labelKey); }   // data-i18n: смена языка
     const noPlace = form.type === "parking" && !!box && box.checked && !form.point;
     if (noPlace) box.checked = false;
     setReportStatus(noPlace ? "reportPointZoom" : "");
@@ -280,11 +296,15 @@ function updateReportPreview() {
 
 /**
  * @function resetReportPoint
- * @description Галочка координат выключена при каждом открытии и после отправки: согласие — на одно сообщение.
+ * @description Галочка координат выключена при каждом открытии и после отправки: согласие — на одно сообщение. v0.2.66: место из
+ *              попапа забыто; вопрос о нём без ответа убран из поля, набранный человеком текст остаётся.
  */
 function resetReportPoint() {
     const box = document.getElementById("reportAttachPoint");
     if (box) box.checked = false;
+    const textEl = document.getElementById("reportText"), text = textEl ? String(textEl.value || "").trim() : "";
+    if (_reportPlace && text.endsWith(_reportPlace.prompt.trim())) textEl.value = text.slice(0, -_reportPlace.prompt.trim().length).trim();
+    _reportPlace = null;
 }
 
 /**
@@ -310,6 +330,29 @@ function openReportModal() {
     resetReportPoint();
     updateReportPreview();
     trackReport("report_open", readReportForm().type);
+}
+
+/**
+ * @function openReportForPlace
+ * @description v0.2.66: форма о конкретном месте карты: тип «Стоянка», вопрос в поле (после уже набранного текста), координаты места
+ *              видны в превью. Без ответа на вопрос не отправляется (getReportTextProblem).
+ * @param {{prompt: string, point: string}} place - point: «52.22970, 21.01220»
+ * @returns {boolean} форма открыта
+ */
+function openReportForPlace(place) {
+    const $ = (id) => document.getElementById(id), typeEl = $("reportType"), textEl = $("reportText"), box = $("reportAttachPoint");
+    if (_reportSending || !typeEl || !textEl || !box) return false;
+    resetReportPoint();
+    typeEl.value = "parking";
+    openReportModal();
+    const draft = String(textEl.value || "").trim();
+    _reportPlace = { prompt: place.prompt, point: place.point };
+    textEl.value = `${draft ? `${draft}\n\n` : ""}${place.prompt.trim()} `;
+    box.checked = true;
+    updateReportPreview();
+    if (typeof textEl.focus === "function") textEl.focus();
+    if (typeof textEl.setSelectionRange === "function") textEl.setSelectionRange(textEl.value.length, textEl.value.length);
+    return true;
 }
 
 /**
@@ -379,7 +422,7 @@ async function postReport(body) {
 async function submitReport() {
     if (_reportSending) return false;
     const form = readReportForm();
-    if (!form.text) { setReportStatus("reportEmpty"); return false; }
+    if (getReportTextProblem(form)) { setReportStatus(getReportTextProblem(form)); return false; }
     const $ = (id) => document.getElementById(id);
     const btn = $("reportSendBtn"), textEl = $("reportText"), trap = $("reportWebsite");
     const fail = (reason) => {
@@ -425,7 +468,7 @@ async function submitReport() {
  */
 function submitReportGithub() {
     const form = readReportForm();
-    if (!form.text) { setReportStatus("reportEmpty"); return false; }
+    if (getReportTextProblem(form)) { setReportStatus(getReportTextProblem(form)); return false; }
     const r = buildGithubIssueUrl(form.type, form.text, form.ctx);
     try { window.open(r.url, "_blank", "noopener,noreferrer"); } catch (e) { /* блокировщик окон */ }
     setReportStatus(r.truncated ? "reportTruncated" : "");
@@ -439,7 +482,7 @@ function submitReportGithub() {
  */
 function submitReportEmail() {
     const form = readReportForm();
-    if (!form.text) { setReportStatus("reportEmpty"); return false; }
+    if (getReportTextProblem(form)) { setReportStatus(getReportTextProblem(form)); return false; }
     const r = buildReportMailto(form.type, form.text, form.ctx, form.point);
     if (r.truncated) {
         copyTextToClipboard(buildReportPlainText(form.type, form.text, form.ctx, form.point)).then((ok) => setReportStatus(ok ? "reportEmailTruncated" : "reportCopyFailed"));
@@ -457,7 +500,7 @@ function submitReportEmail() {
  */
 function copyReportText() {
     const form = readReportForm();
-    if (!form.text) { setReportStatus("reportEmpty"); return Promise.resolve(false); }
+    if (getReportTextProblem(form)) { setReportStatus(getReportTextProblem(form)); return Promise.resolve(false); }
     return copyTextToClipboard(buildReportPlainText(form.type, form.text, form.ctx, form.point)).then((ok) => {
         setReportStatus(ok ? "reportCopied" : "reportCopyFailed");
         return ok;

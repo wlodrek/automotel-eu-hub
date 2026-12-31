@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026)
+- **Honest popup badges, icon legend, `RO` `trunk` rest areas & driver reporting (`v0.2.66`):** distinguishes **WC**, **No toilet**, **Toilet not marked**, and **Amenities not marked** on white popups (live immediately for `7,338 / 9,929` TIR parkings), adds a **What do the icons mean?** modal, enables **`RO` `trunk` rest areas** (`101 → ~518`, repair shops filtered), and adds ***"Trucks park here? Report"*** via `/api/feedback`.
 - **Unconfirmed motorway rest areas (`v0.2.65`):** white-circle / grey-ring layer for `highway=rest_area` / `services` without an `hgv` tag — strictly separate from TIR counts, density warnings, and *Safe Pair*; auto-on in low-data corridors, toggleable elsewhere (`ES ~885`, `IT ~762`, `BG ~149`, `RS ~127`, `RO ~101` in OSM samples; `+1.4…+15 KB` gzip).
 - **Serbia (`RS`) pipeline ready (`v0.2.64`):** added to Group C with **Serbian Cyrillic → Latin** transliteration (`name:sr-Latn` preferred), capped reference fuel prices (`1.92 / 1.59 €/l`), `CEE` Booking targeting, Kosovo excluded (`XK`), honest low-coverage flag (`~0.17 / 1,000 km²`), and updated 6-language help examples (`NO, MK`). First GitHub Actions data build queued (`~318` exit hotels expected).
 - **German federal-state borders (`v0.2.63`):** lazy-loaded `15.7 KB` gzip borders for all 16 states so regional holidays (*Fronleichnam*, *Reformationstag*, *Allerheiligen*) warn only on routes entering those states.
@@ -17,15 +18,11 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Group C OSM rebuild (`ES, IT, RO, BG, RS`, etc.)** — publishes **Serbia (`RS`, `24 → 25` countries)** and the first wave of unconfirmed motorway rest areas (`v0.2.65`).
-- **Popup honesty, amenity icon legend, `RO` `trunk` rest areas & driver feedback (`v0.2.66`):**
-  - include Romania (`RO`) main-road (`trunk`) rest areas (`~490` extra) with honest missing-data labels;
-  - show explicit white-background badges when OSM lacks even basic toilet/amenity info;
-  - add a secondary expandable popup-icon legend (amenities, missing data, unconfirmed truck access);
-  - add a ***"Trucks park here? Report"*** button inside rest-area popups wired to `/api/feedback`.
+- **Group C OSM rebuild (`ES, IT, RO, BG, RS`, etc.)** — publishes **Serbia (`RS`, `24 → 25` countries)**, **`RO` `~518` rest areas** (motorway + `trunk`), `FLAG.noToilets`, and the first wave of unconfirmed rest areas across Group C.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next
+- **Nearby standalone toilets / showers (`v0.2.67` candidate):** detect `amenity=toilets` / `amenity=shower` mapped as separate OSM nodes within `150 m` of parkings or rest areas to reduce *"not marked"* badges (`ES ~54 / 620`, `RO ~16 / 380` in samples).
 - More mapped truck parkings in **Italy and Spain** (the countries with the thinnest data), working with OpenStreetMap mappers.
 - **Additional countries** beyond the initial 24 (`RS`, `NO`, `GR`, `IE`, `FI`, `BA`, `TR`) and **Spain (`ES`)** as the next UI language pilot.
 - Clearer **data-quality hints** on stop cards, for example "last checked" and "reported closed".

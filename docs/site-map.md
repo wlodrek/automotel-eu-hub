@@ -35,7 +35,8 @@ A one-page tour of the planner. The same interface is served on automotel.eu and
 ## 5. Map
 - **Layers** — roads, dark and satellite.
 - **Markers** — the route, overnight stops, truck parkings, **unconfirmed motorway rest areas** (white circle with grey ring, toggleable separately in low-data corridors) and corridor hotels.
-- **Legend** — explains the active map layers (auto-hides unused rows; includes the unconfirmed rest-area ring when toggled on).
+- **Legend** — explains the active map layers (auto-hides unused rows; includes the unconfirmed rest-area ring when toggled on) and links to the **What do the icons mean?** popup explaining amenity badges (`WC`, `No toilet`, `Toilet not marked`, `Amenities not marked`, shower, guarded, fee, unconfirmed access).
+- **Driver feedback from popups** — rest-area popups include ***"Trucks park here? Report"*** opening the pre-filled `/api/feedback` form (requires an explicit answer and never sends coordinates to GitHub).
 - **Mobile view** — switch between the map and the list.
 
 ## 6. Sharing and printing

@@ -2,6 +2,13 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 31 December 2026 — v0.2.66 (Honest amenity badges, icon legend, `RO` `trunk` rest areas & driver feedback)
+- **Honest white-popup badges (`poi_info.js`, live immediately):** replaces silent gaps and mismatched emoji with crisp self-hosted icons (`AM Icons`, `92` glyphs, `+0.5 KB`) and clear labels that never leave an empty row — explicitly distinguishing **`WC`**, **`No toilet`** (new `FLAG.noToilets = 64`), **`Toilet not marked`**, and **`Amenities not marked`** (immediately helpful for **`7,338` of `9,929`** published TIR parkings that lack amenity tags in OSM).
+- ***"What do the icons mean?"* modal:** standalone legend popup accessible from both parking popups and the map legend (fits cleanly on small mobile viewports).
+- **Romania (`RO`) main-road (`trunk`) rest areas:** expands `RO`'s `restAreas` layer from `101` motorway sites to **`~518`** (`+417` along `trunk` roads, `6.8 KB` gzip; `4` auto-repair shops filtered out). Strictly excluded from TIR counts, density warnings, and *Safe Pair*.
+- ***"Trucks park here? Report"*** button inside rest-area popups: opens the existing `/api/feedback` form pre-filled with the parking type and exact coordinates (opt-in checked, blocks sending an unanswered prompt, never sends coordinates to GitHub; no server/worker changes needed).
+- **Public showcase updated:** `showcase/src/dom_actions.js` and `showcase/src/feedback_report.js` synced byte-identically (`MANIFEST.md` SHA-256 verified). First screen: `274 KB` gzip (was `271 KB`).
+
 ## 31 December 2026 — v0.2.65 (Unconfirmed motorway rest areas — separate honest layer)
 - **Motorway rest areas without a truck tag (`rest_areas.js`):** displays `highway=rest_area` and `services` lacking any `hgv` / `parking:hgv` / `capacity:hgv` tag as a **white circle with a grey ring**, strictly separate from verified TIR parkings, density metrics (`per1000km2`), *"low data"* notices, and *TIR Safe Pair* links.
 - **Smart defaults & low weight:** automatically turns on along routes or SOS zones with sparse TIR data (gap `> 100 km`, country `< 2 / 1,000 km²`, empty SOS zone); everywhere else, a summary row offers a **Show / Hide** toggle (preference kept for the session, `1 km` route corridor, drawn beneath TIR pins). Old country files keep working seamlessly until each group rebuilds.

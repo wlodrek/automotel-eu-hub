@@ -94,6 +94,8 @@ const DOM_ACTIONS = Object.freeze({
     toggleMobileView: "none",
     toggleMapLegend: "none",
     toggleRestAreaLayer: "none",     // v0.2.65: площадки отдыха без отметки для фур (rest_areas.js)
+    reportRestAreaTrucks: "latlng",  // v0.2.66: «Фуры здесь стоят? Сообщить» — открывает форму обращения
+    openPoiLegend: "none",           // v0.2.66: «Что значат значки» (poi_info.js)
     // Модальные окна, справка, cookie
     openHelpModal: "none",
     // v0.2.31 RFC-53: «Подробнее в справке →» из предупреждений (цель проверяет parseHelpTarget, user_guides.js)
