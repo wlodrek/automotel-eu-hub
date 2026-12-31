@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-24%20%2F%2024%20live-2563eb?style=flat-square" alt="24 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C163%2B%20checks%20(101%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C164%2B%20checks%20(102%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,11 +35,12 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.62`, December 2026)
+## Latest highlights (`v0.2.54 → v0.2.63`, December 2026)
 
 | Release | Highlight |
 |---|---|
-| **`v0.2.62`** | **Switzerland (`CH`) parking & hotel publication ready (`24/24` plan):** automated country-count sync across all 6 languages & docs in data PRs, verified by a full 24-country Group A simulation (`1,163/1,163` checks, `101/101` smoke) |
+| **`v0.2.63`** | **German federal-state regional holiday precision:** lazy `15.7 KB` gzip borders for all **16 German states** — regional holidays (*Fronleichnam*, *Reformationstag*, *Allerheiligen*) warn only when your route actually enters that state (e.g. *Berlin → Leipzig* clear, *Berlin → Munich* warns entering Bavaria!) |
+| **`v0.2.62` + PR #5** | **All `24 / 24` planned European countries live!** Added Switzerland (`CH`: `111` TIR, `50` Safe Pair, `1,863` exit hotels) + fresh Group A rebuild (`64,346` exit hotels, `9,929` TIR) + automated country-count sync in data PRs |
 | **`v0.2.61`** | **One-tap *"Depart at … — no bans"* button** beside driving-ban warnings (`≤ 72 h` search, shifts the full EC 561 plan cleanly, stricter checks on `FR` pending / regional / `CH` conditional dates, names checked countries; **`100/100` smoke tests milestone!**) |
 | **`v0.2.60`** | **Switzerland (`CH`) driving bans** (`3.5 t`, Sundays/holidays `00:00–24:00`, **every night `22:00–05:00`**) + **permitted weight (`GVW`) selector** in B2B Fleet (`PL 12 t`, `DE/AT/FR/IT/CZ/HU 7.5 t`) |
 | **`v0.2.59`** | **8 static PL & DE SEO pages** built from live datasets (`/pl/`, `/de/`, 3 guides × 2 languages), clean `sitemap.xml` (`9` URLs, zero `?lang=` duplicates), offline app-shell fix & strict `404` |
@@ -134,7 +135,8 @@ flowchart LR
   - **8-country truck driving-ban warnings + permitted weight + clean departure (`v0.2.60–v0.2.61`, format 3):** Checks your actual route countries, shift hours, breaks, **and permitted vehicle weight (`GVW`)** against an offline `2026–2027` calendar for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`**:
     - **One-tap *"Depart at … — no bans"*:** Finds the earliest ban-free departure within **`72 h`**, shifts the entire EC 561 schedule cleanly, and recalculates the route. Stricter than the warning banner (`FR` unpublished Saturdays are blocked end-to-end; regional & conditional bans count as banned); lists the exact checked countries if transit countries lack a calendar; hidden in *Shift in Progress*, *Road Trip*, *SOS*, and offline copies.
     - **Per-country weight thresholds:** **`CH` `3.5 t`** (plus **nightly `22:00–05:00` ban**), **`PL` `12 t`**, **`DE / AT / FR / IT / CZ / HU` `7.5 t`**. Trailer rules match each country's law (e.g. `DE` commercial goods vehicle + any trailer; `CH` notes articulated/heavy trailer conditions).
-    - **Honest scope:** cantonal (`CH`) and federal-state (`DE`) holidays are tagged; unpublished `FR` `2027` Saturdays show *"check"*; dates outside `validFrom–validTo` show *"no calendar data"*. Private **Road Trip** mode is untouched.
+    - **Exact German state borders (`v0.2.63`):** lazy-loaded **`15.7 KB` gzip** Natural Earth borders for all 16 German states ensure *Fronleichnam*, *Reformationstag*, and *Allerheiligen* trigger only on routes entering those states at that hour (with graceful fallback if borders fail to load).
+    - **Honest scope:** cantonal (`CH`) and regional (`FR`) holidays are tagged; unpublished `FR` `2027` Saturdays show *"check"*; dates outside `validFrom–validTo` show *"no calendar data"*. Private **Road Trip** mode is untouched.
   - **Overnight focus window (`±50 km`):** On mega-routes with more than `6,000` mapped exit hotels, the planner draws **100 % of hotels within `±50 km`** around your selected overnight slider stop and evenly samples the rest of the corridor.
   - **3.5 t Van rules:** distinguishes domestic runs vs international / cabotage EC 561 scope (including Germany's FPersV note) and highlights **open surface parking (`VAN`)**.
 - **Split TIR parking layer & Safe Pair:**

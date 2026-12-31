@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026)
+- **German federal-state borders (`v0.2.63`):** lazy-loaded `15.7 KB` gzip borders for all 16 states so regional holidays (*Fronleichnam*, *Reformationstag*, *Allerheiligen*) warn only on routes entering those states.
 - **All 24 / 24 planned European countries live (PR #5, `31 Dec 2026`):** **Switzerland (`CH`)** added (`111` TIR, `50` Safe Pair, `1,863` exit hotels) plus fresh `DE, AT, CZ, PL` rebuild (`64,346` exit hotels, `9,929` TIR parkings, `2,314` Safe Pair hotels, `3,381,140` open lots).
 - **One-tap *"Depart at … — no bans"* button (`v0.2.61`):** finds the earliest ban-free departure within `72 h` beside driving-ban warnings, shifts the full EC 561 plan cleanly, and stays strictly honest on unpublished/regional/unmapped countries.
 - **8-country truck driving-ban calendar + permitted weight (`v0.2.55`, `v0.2.57`, `v0.2.60`):** offline `2026–2027` rules for **`DE`, `AT`, `CH`, `FR`, `IT`, `CZ`, `PL`, and `HU`** tied to shift hours, breaks, **permitted vehicle weight (`GVW`)**, and country-specific trailer rules (incl. Germany's commercial `3.5 t` van + trailer and Switzerland's `3.5 t` threshold + nightly `22:00–05:00` ban).
@@ -14,8 +15,7 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Publish Switzerland (`CH`) truck-parking & exit-hotel build (`v0.2.62` data PR)** — code and 24-country simulation are ready; completing the initial 24 countries (`DE, AT, CH, CZ, PL` refresh).
-- **German federal-state borders (`v0.2.63`)** — lazy-loaded borders for the 16 states so regional holidays (*Corpus Christi*, etc.) only warn on routes actually entering that state.
+- **Serbia (`RS`) truck-parking & exit-hotel dataset (`v0.2.64`)** — closes the main `HU → BG / GR` transit gap beyond the initial 24 countries.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next

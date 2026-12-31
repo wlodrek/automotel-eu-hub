@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 31 December 2026 — v0.2.63 (German 16-state borders for regional truck-ban holidays)
+- **Exact regional holiday checks in Germany:** added lazy-loaded **`15.7 KB` gzip** Natural Earth borders for all **16 German federal states** (`data/de_states.json`). Downloaded **only** when a planned route crosses Germany on a regional holiday (*Fronleichnam*, *Reformationstag*, *Allerheiligen*) — first-screen weight stays virtually unchanged (`~269 KB` gzip).
+- **Real-world example (`Fronleichnam 27 May 2027`):** *Berlin → Leipzig* shows **no warning**, while *Berlin → Munich* flags the ban starting at entry into Bavaria (`11:29`) and the departure button suggests `18:45`.
+- **Honest fallback:** if the border file fails to load, the planner reverts to the previous *"possible ban"* notice listing the affected states (retried on the next calculation). French regional dates stay listed as conditional.
+
 ## 31 December 2026 — **24 / 24 countries live** (PR #5: Switzerland `CH` + Group A refresh)
 - **Switzerland (`CH`) published — completing all 24 initially planned European countries:** **`111`** TIR truck parkings, **`50`** walkable *Safe Pair* hotels, and **`1,863`** motorway-exit hotels (with honest `low` coverage notice at `2.69 / 1,000 km²`).
 - **Fresh Group A rebuild (`DE`, `AT`, `CZ`, `PL`):** added **`+6,632`** exit hotels overall (incl. `DE` `10,973 → 14,201`, `AT` `1,588 → 2,228`, `CZ` `1,167 → 1,584`, `PL` `1,748 → 2,232`), **`+142`** TIR parkings (`9,929` total), **`+50`** *Safe Pair* hotels (`2,314` total), and **`+112,422`** checked open surface lots (`3,381,140` total).
