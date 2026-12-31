@@ -19,7 +19,7 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 |---|---|
 | **A** | Germany (`DE`), Austria (`AT`), Switzerland (`CH`), Czechia (`CZ`), Poland (`PL`) |
 | **B** | France (`FR`), Belgium (`BE`), Netherlands (`NL`), Luxembourg (`LU`), United Kingdom (`UK`) |
-| **C** | Spain (`ES`), Portugal (`PT`), Italy (`IT`), Hungary (`HU`), Slovakia (`SK`), Slovenia (`SI`), Croatia (`HR`), Romania (`RO`), Bulgaria (`BG`), Lithuania (`LT`), Latvia (`LV`), Estonia (`EE`), Denmark (`DK`), Sweden (`SE`) |
+| **C** | Spain (`ES`), Portugal (`PT`), Italy (`IT`), Hungary (`HU`), Slovakia (`SK`), Slovenia (`SI`), Croatia (`HR`), Romania (`RO`), Bulgaria (`BG`), **Serbia (`RS`, queued)**, Lithuania (`LT`), Latvia (`LV`), Estonia (`EE`), Denmark (`DK`), Sweden (`SE`) |
 
 ## Per-country published dataset
 
@@ -55,7 +55,8 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 - **Italy and Spain** still have sparse mapped TIR truck parkings in OSM, so truck routes through them display a separate caution notice.
 - **Romania and Bulgaria:** for every vehicle except heavy trucks, the hotel corridor also includes main (`trunk`) roads (≤ 2 km), labelled *km from the main road*.
 - **UK:** clipped to the OSM boundary (Great Britain + Northern Ireland; Republic of Ireland excluded). **PT:** mainland only.
-- **Outside these countries:** routes can still be planned (e.g. Norway, Serbia) — the app clearly flags missing truck-parking coverage and advises following road signs.
+- **Serbia (`RS`) queued (first build pending, `v0.2.64`):** added to Group C (excludes Kosovo, separate `XK` extract; names automatically converted from Serbian Cyrillic to Latin, preferring `name:sr-Latn`; exit hotels only — `trunk` roads add only `4.5` hotels / `100 km`). Expected from the `31 Dec 2026` Overpass sample: **`~13`** TIR parkings (`0.17/1000 km²`, triggers the honest low-coverage notice), **`~12`** Safe Pair hotels, **`~318`** exit hotels (`~11 KB` gzip). Once merged, `tools/sync_countries.js` automatically updates the live count from `24 → 25`.
+- **Outside these countries:** routes can still be planned (e.g. Norway, North Macedonia) — the app clearly flags missing truck-parking coverage and advises following road signs.
 
 ## Found wrong or missing data?
 Open a **[Data issue](https://github.com/wlodrek/automotel-eu-hub/issues/new?template=data_issue.yml)**. Fixes are best added directly in OpenStreetMap — the next scheduled rotation picks them up automatically for everyone.

@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 31 December 2026 — v0.2.64 (Serbia `RS` ready in OSM pipeline — `HU → BG / GR` corridor)
+- **Serbia (`RS`) added to the Geofabrik rotation (Group C, first data build queued):** closes the main transit gap between Hungary, Bulgaria, and Greece. Based on a live Overpass sample (`31 Dec 2026`), the first build is expected to bring **`~13` TIR truck parkings** (`0.17 / 1,000 km²` — triggers the honest *"low data, follow road signs"* warning), **`~12` walkable *Safe Pair* hotels**, and **`~318` motorway-exit hotels** (`~265` on the main transit corridor, `~11 KB` gzip). Kosovo is excluded (`XK` is a separate extract).
+- **Automatic Serbian Cyrillic → Latin names:** prefers explicit `name:sr-Latn` tags and transliterates all 30 Serbian Cyrillic letters (handling `Љ → Lj` / `ЉУБИЋ → LJUBIĆ`) across hotel, brand, city, and place names while leaving non-Serbian Cyrillic untouched. Also filters generic lodging placeholders (*sobe*, *apartmani*, *prenoćište*, *konačište*, *pansion*, *smeštaj*).
+- **Honest fuel, Booking & help updates:** replaces the European average with Serbia's capped reference prices (**`1.92 €` diesel / `1.59 €` petrol**, never compared against live quotes from other countries), confirms Booking `CEE` region targeting, adds fallback bounding box coordinates, and updates help examples of countries without data across all 6 languages to **`NO, MK`** (`tools/sync_countries.js` will automatically bump `24 → 25` once the data PR merges). Note: transit through `RS` falls under **AETR** while the planner estimates schedules using **EC 561/2006**.
+
 ## 31 December 2026 — v0.2.63 (German 16-state borders for regional truck-ban holidays)
 - **Exact regional holiday checks in Germany:** added lazy-loaded **`15.7 KB` gzip** Natural Earth borders for all **16 German federal states** (`data/de_states.json`). Downloaded **only** when a planned route crosses Germany on a regional holiday (*Fronleichnam*, *Reformationstag*, *Allerheiligen*) — first-screen weight stays virtually unchanged (`~269 KB` gzip).
 - **Real-world example (`Fronleichnam 27 May 2027`):** *Berlin → Leipzig* shows **no warning**, while *Berlin → Munich* flags the ban starting at entry into Bavaria (`11:29`) and the departure button suggests `18:45`.
