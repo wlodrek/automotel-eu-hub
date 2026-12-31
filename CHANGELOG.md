@@ -2,6 +2,10 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## December 2026 — v0.2.62 (Switzerland CH dataset ready — automated 24-country sync)
+- **Automated country-count sync in data PRs:** every OpenStreetMap rebuild pull request now automatically updates published country counts across all 6 guide packs, About texts, landing metadata, `llms.txt`, and `README.md` directly from the dataset index — no manual drift when Switzerland (`CH`) goes live.
+- **Ready for the 24th country (`CH`):** full Group A (`DE, AT, CH, CZ, PL`) simulation passes **`1,163/1,163`** regression checks and **`101/101`** smoke tests. Honest low-coverage warning threshold (`4.0`) stays enabled for `CH`, and guides now reference `NO` / `RS` as examples of unmapped countries.
+
 ## December 2026 — v0.2.61 ("Depart at … — no bans" button, 100/100 smoke tests)
 - **One-tap clean departure (`≤ 72 h`):** directly beneath the driving-ban warning, a new button calculates the earliest ban-free departure time, fills the departure date/time fields, and recalculates the route (shifting the whole EC 561 shift, break, and rest plan together).
 - **Honest & stricter guardrails:** blocks entire unpublished `FR` Saturdays, treats regional and conditional bans (`CH` van + trailer) as banned, and explicitly names checked countries when a route also crosses countries without a calendar (e.g. `NL`, `SK`). Hidden in *Shift in Progress* (extending an active shift would violate daily spread), *Road Trip*, *SOS*, and offline copies, or when no clean window exists within `72 h`. Notes clearly that nighttime and local bans outside `CH` are not checked.

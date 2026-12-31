@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-23%20live%20%2F%2024%20plan-2563eb?style=flat-square" alt="23 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C162%2B%20checks%20(100%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C163%2B%20checks%20(101%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.61`, December 2026)
+## Latest highlights (`v0.2.54 → v0.2.62`, December 2026)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.62`** | **Switzerland (`CH`) parking & hotel publication ready (`24/24` plan):** automated country-count sync across all 6 languages & docs in data PRs, verified by a full 24-country Group A simulation (`1,163/1,163` checks, `101/101` smoke) |
 | **`v0.2.61`** | **One-tap *"Depart at … — no bans"* button** beside driving-ban warnings (`≤ 72 h` search, shifts the full EC 561 plan cleanly, stricter checks on `FR` pending / regional / `CH` conditional dates, names checked countries; **`100/100` smoke tests milestone!**) |
 | **`v0.2.60`** | **Switzerland (`CH`) driving bans** (`3.5 t`, Sundays/holidays `00:00–24:00`, **every night `22:00–05:00`**) + **permitted weight (`GVW`) selector** in B2B Fleet (`PL 12 t`, `DE/AT/FR/IT/CZ/HU 7.5 t`) |
 | **`v0.2.59`** | **8 static PL & DE SEO pages** built from live datasets (`/pl/`, `/de/`, 3 guides × 2 languages), clean `sitemap.xml` (`9` URLs, zero `?lang=` duplicates), offline app-shell fix & strict `404` |

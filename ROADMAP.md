@@ -13,11 +13,11 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Switzerland (`CH`) truck-parking & exit-hotel dataset (`v0.2.62`)** — the last missing country of the initial 24, so drivers can see where to wait out Swiss night & Sunday bans.
+- **Publish Switzerland (`CH`) truck-parking & exit-hotel build (`v0.2.62` data PR)** — code and 24-country simulation are ready; completing the initial 24 countries (`DE, AT, CH, CZ, PL` refresh).
+- **German federal-state borders (`v0.2.63`)** — lazy-loaded borders for the 16 states so regional holidays (*Corpus Christi*, etc.) only warn on routes actually entering that state.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next
-- **German federal-state borders** for regional holiday accuracy (e.g. *Corpus Christi* in Bavaria vs Berlin).
 - More mapped truck parkings in **Italy and Spain** (the countries with the thinnest data), working with OpenStreetMap mappers.
 - **Additional countries** beyond the initial 24 (`RS`, `NO`, `GR`, `IE`, `FI`, `BA`, `TR`) and **Spain (`ES`)** as the next UI language pilot.
 - Clearer **data-quality hints** on stop cards, for example "last checked" and "reported closed".
