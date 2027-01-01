@@ -2,6 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.71 (Greece `GR` ready — completes `HU → RS → MK → GR`, `110/110` smoke!)
+- **Greece (`GR`) added to Group C (first build queued alongside `MK`):** `greece` Geofabrik extract (`344 MB`, `132,000 km²`, whole country incl. islands), `CEE` Booking targeting, live EU fuel prices already active (fallback `1.79 €` diesel / `1.89 €` petrol). Includes `trunk` rest areas (`+23`, covering the 45 km A1 border stretch from `MK` to Thessaloniki incl. SEA Polykastro); excludes `trunk` hotels (`+271`, zero on that corridor).
+- **Expected from `01 Jan 2027` Overpass sample (`~32 KB` gzip):** **`~17`** TIR parkings (after `v0.2.70` drops `2` private yards and labels `3` *"Customers only"*), **`~367`** unconfirmed rest areas, **`~873`** exit hotels, and **`2`** *Safe Pair* matches (honest low-coverage notice shown).
+- **Greek ELOT 743 transliteration & cleaner hotel filtering:** prefers `name:el-Latn → name:en → int_name` before road-sign-standard ELOT 743 transliteration (handles `Aggeliki → Angeliki`, `Mpali → Bali`, `Efzonoi → Evzonoi`, diaeresis, homoglyph `«Ηotel» → «Hotel»`, `Ξενοδοχείο → Hotel`; towns strictly by letters: `Athina`, `Patra`). Also filters out refugee reception centres and nursing homes mistakenly tagged as `hotel` (`3` removed in Greece; `0` in existing 25 countries). Help examples updated to **`NO, AL`**.
+- **QA milestone:** **`110/110` smoke tests** and **`1,172/1,172` full regression checks** (`27`-country simulation green).
+
 ## 1 January 2027 — v0.2.70 (Closed & private TIR parkings removed, Customers / Trucks-only labels)
 - **Removes locked company gates from TIR parkings:** one shared `truckParkingAccess` rule excludes `access=private`, `permit`, `delivery`, `destination`, `access=no` without an explicit `hgv` tag, and closed/construction/disused lots (*"gesperrt"* with `access=no`). Data check showed only **`3 %`** (`14` of `481`) of `private` lots sit on motorway rest areas (vs `59–76 %` of public ones) — they are mostly BMW, Tesla, and EDEKA factory yards.
 - **Honest restricted-access badges (`bits 128 & 256`, format `4`):** keeps real truck stops with clear labels across popups, **What do the icons mean?**, *Safe Pair* cards, and all 6 help guides: **`Customers only`** (`access=customers`) and **`Trucks only`** (`access=no` with `hgv=yes|designated|only`, or `hgv=only`). A private yard next to a motorway no longer hides a legitimate unconfirmed rest area.
