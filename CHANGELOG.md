@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.69 (North Macedonia `MK` ready + `hgv=only` truck-parking fix)
+- **North Macedonia (`MK`) added to Group C (first build queued):** closes the middle link of the **`HU → RS → MK → GR`** transit corridor (`macedonia` extract, `25,700 km²`, exit hotels & motorway rest areas only — `trunk` off). Expected from the `01 Jan 2027` Overpass sample: **`~13`** TIR truck parkings (honest low-coverage notice), **`~1`** rest area, and **`~136`** exit hotels. Adds regulated reference fuel prices (**`1.42 €` diesel / `1.39 €` petrol**, ERC `29 Dec`, never compared with live EU quotes), `CEE` Booking targeting, fallback bounding box, and updated 6-language help examples (`NO, GR`).
+- **Smart Macedonian Cyrillic → Latin names:** prefers `name:mk-Latn → name:en → int_name` before letter-by-letter transliteration (`ѓ→gj, ќ→kj, ѕ→dz`), so *Meriot* / *Siti Palas* stay *Marriott* / *City Palace* while towns stay consistent with hotel addresses. Serbian transliteration is untouched.
+- **Europe-wide `hgv=only` bugfix:** previously ignored by the truck-parking classifier (`9` of `13` parkings in `MK` were missing!). Now classified as **TIR parking** except `access=private|permit` company yards (takes effect per country on its next rebuild: `DE +21`, `PL +5`, `RS +2`, `ES +2` in OSM).
+
 ## 1 January 2027 — v0.2.68 + **25 countries live** (PR #6: Serbia `RS` & `3,088` unconfirmed rest areas)
 - **Serbia (`RS`) is now live — 25 European countries published:** **`15`** TIR truck parkings (`0.19 / 1,000 km²`, honest low-coverage notice), **`12`** walkable *Safe Pair* hotels, **`318`** motorway-exit hotels, and **`128`** unconfirmed motorway rest areas (names in Serbian Latin, Kosovo excluded as `XK`).
 - **First live wave of unconfirmed rest areas across Group C (`3,088` sites in `13` countries):** `ES 889`, `IT 758`, **`RO 529`** (motorway + `trunk`), `HU 171`, `BG 169`, `HR 145`, `RS 128`, `SI 73`, `PT 59`, `DK 57`, `SK 48`, `SE 44`, `LT 18` — all strictly excluded from TIR counts, density warnings, and *Safe Pair*, with ***"Trucks park here? Report"*** active.

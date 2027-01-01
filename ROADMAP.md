@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **North Macedonia (`MK`) pipeline ready & `hgv=only` fix (`v0.2.69`):** Group C (`macedonia` extract, `1.42 / 1.39 €/l`, `CEE` Booking, `name:mk-Latn → name:en → int_name →` translit; `~13` TIR, `~136` exit hotels expected) plus Europe-wide `hgv=only` fix (excluding `private`/`permit` yards; `MK 4 → 13`).
 - **25 countries live (PR #6) & enclosing rest-area amenities (`v0.2.68`):** **Serbia (`RS`)** live (`15` TIR, `12` Safe Pair, `318` exit hotels, `128` rest areas) + **`3,088` unconfirmed rest areas** across `13` Group C countries (`RO 529`, `ES 889`, `IT 758`…); legend ×6 clarifies *"on site or within 150 m"*, and TIR parkings inherit WC/shower/`toilets=no` from enclosing `rest_area` / `services` outlines (`DE` WC `1,459 → 1,728`, shower `328 → 414` in samples).
 - **Standalone toilets & showers `≤ 150 m` (`v0.2.67`):** builder links nearby public OSM toilets/showers (excluding closed/private/seasonal and opposite-carriageway motorway objects) — in samples: **`PL` TIR WC `4 → 292 / 782`**, **shower `1 → 77`**, **`ES` `2 → 14`**, **`RO` `0 → 7`**.
 - **Honest popup badges, icon legend, `RO` `trunk` rest areas & driver reporting (`v0.2.66`):** distinguishes **WC**, **No toilet**, **Toilet not marked**, and **Amenities not marked** on white popups (live immediately for `7,338 / 9,929` TIR parkings), adds a **What do the icons mean?** modal, enables **`RO` `trunk` rest areas** (`101 → ~518`, repair shops filtered), and adds ***"Trucks park here? Report"*** via `/api/feedback`.
@@ -20,11 +21,12 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Trigger Group A OSM rebuild** (`DE, AT, CH, CZ, PL`) so **`DE` & `PL`** pick up the `v0.2.67–v0.2.68` WC/shower jump (`PL` TIR WC `4 → 304`, `DE` `1,459 → 1,728`).
-- **North Macedonia (`MK`) → Greece (`GR`) (`v0.2.69` candidate)** — together with Serbia (`RS`), closes the full **`HU → GR`** transit corridor (reusing Cyrillic → Latin transliteration with `ѓ, ќ, ѕ`).
+- **Finish Group A rebuild (#16 running)** → then trigger **Group C rebuild** (publishes **`MK` `25 → 26` countries** plus `v0.2.67–v0.2.69` WC/shower & `hgv=only` updates across `ES, RO, RS, IT, BG`…).
+- **Audit restricted/private TIR gates (`v0.2.70` priority!):** in `PL` alone, **`63` of `804`** published TIR parkings have `access=private|permit` (plus `36` with `access=no` + `hgv=yes|designated`) — filter or flag clearly **before** adding Greece (`GR`) so drivers are never sent to locked gates.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next
+- **Greece (`GR`)** — completes the full **`HU → RS → MK → GR`** transit corridor.
 - More mapped truck parkings in **Italy and Spain** (the countries with the thinnest data), working with OpenStreetMap mappers.
 - **Additional countries** beyond the initial 24 (`RS`, `NO`, `GR`, `IE`, `FI`, `BA`, `TR`) and **Spain (`ES`)** as the next UI language pilot.
 - Clearer **data-quality hints** on stop cards, for example "last checked" and "reported closed".
