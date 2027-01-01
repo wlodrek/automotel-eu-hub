@@ -19,7 +19,7 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 | Group | Countries |
 |---|---|
 | **A** | Germany (`DE`), Austria (`AT`), Switzerland (`CH`), Czechia (`CZ`), Poland (`PL`) |
-| **B** | France (`FR`), Belgium (`BE`), Netherlands (`NL`), Luxembourg (`LU`), United Kingdom (`UK`) |
+| **B** | France (`FR`), Belgium (`BE`), Netherlands (`NL`), Luxembourg (`LU`), United Kingdom (`UK`), **Ireland (`IE`, queued)** |
 | **C** | Spain (`ES`), Portugal (`PT`), Italy (`IT`), Hungary (`HU`), Slovakia (`SK`), Slovenia (`SI`), Croatia (`HR`), Romania (`RO`), Bulgaria (`BG`), **Serbia (`RS`)**, **North Macedonia (`MK`)**, **Greece (`GR`)**, **Norway (`NO`)**, Lithuania (`LT`), Latvia (`LV`), Estonia (`EE`), Denmark (`DK`), Sweden (`SE`) |
 
 ## Per-country published dataset
@@ -66,6 +66,7 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
   - **`NO`:** `1,075` TIR (`639` with space counts, `394` WC, `37` showers, `143` no toilet, **`193` snow-closure flags**, `3` *Customers only*, `2` *Trucks only*), `97` *Safe Pair*, `792` hotels (`488` trunk), `280` rest areas (`23` snow-closure), live SSB fuel `2.50 / 2.21 €/l` (`2026-11`).
   - **`GR`:** `19` TIR (`12` WC, `3` *Customers only*), `2` *Safe Pair*, `873` exit hotels, `368` rest areas (`168` WC, `5` showers, `83` no toilet), live EU fuel `1.79 / 1.89 €/l`.
   - **`MK`:** `14` TIR (`2` WC, **`9` *Trucks only***), `0` *Safe Pair*, `136` exit hotels, `2` rest areas, ERC ref fuel `1.42 / 1.39 €/l`.
+- **Ireland (`IE`) queued (`v0.2.73`, first build pending):** added to Group B sharing Geofabrik's `ireland-and-northern-ireland` (`422 MB`) extract with `UK` (zero duplicates between `GB-NIR` and `IE`, fetched once), `trunk` hotels & rest areas ON (`+265` / `+22`), `UK` Booking targeting, live EU fuel + `1.84 / 1.67 €/l` fallback. Expected from `01 Jan 2027` Overpass sample (`2 + 24 KB` gzip): **`~15`** TIR (`1` private yard dropped, `4` *Customers only*, `5` *Trucks only*), **`~61`** rest areas, **`~864`** hotels (`599` exit + `265` trunk), **`7`** *Safe Pair*.
 - **Outside these countries:** routes can still be planned (e.g. Albania, Finland) — the app clearly flags missing truck-parking coverage and advises following road signs.
 
 ## Found wrong or missing data?

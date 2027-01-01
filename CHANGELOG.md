@@ -2,6 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.73 (Ireland `IE` ready — `29` countries queued, closed/unnamed hotel cleanup)
+- **Ireland (`IE`) added to Group B alongside `UK` (`70,300 km²`, first build queued after running Group B):** `UK` Booking targeting, live EU fuel prices + updated `1.84 / 1.67 €/l` fallback (was `1.96 / 1.77`). Fixes Republic of Ireland bounding-box lookup so Dublin, Cork, and Letterkenny no longer resolve to `UK`.
+- **Single shared download & zero duplicates:** `UK` (`GB-NIR`) and `IE` (`ISO3166-1=IE`) share Geofabrik's `ireland-and-northern-ireland` (`422 MB`) extract with zero overlapping objects; the build queue now downloads it **once** and removes it only after both countries finish.
+- **`trunk` hotels & rest areas ON (`+265` / `+22`):** essential for Kerry, Mayo, and Donegal where there are no motorways (`primary` rest areas `+4` excluded). Expected from `01 Jan 2027` Overpass sample (`2 + 24 KB` gzip): **`~15`** TIR parkings (`1` private yard dropped, `4` *Customers only*, `5` *Trucks only*), **`~61`** rest areas, **`~864`** hotels (`599` exit + `265` trunk), and **`7`** *Safe Pair*.
+- **Closed & generic unnamed hotels removed across Europe:** drops listings explicitly marked closed in their title (e.g. *"(Closed)"*) and bare generic names (*"Bed & Breakfast"*, *"Lodge"*) — removes **`24`** noisy entries (`6` closed, `18` unnamed) on each country's next rebuild. First screen stays **`275 KB` gzip**; **`112/112` smoke · `1,174/1,174` full** (`29`-country simulation green).
+
 ## 1 January 2027 — **PR #9** (**28 countries live — `NO`, `GR`, `MK`!** Crossed **`10,000`** TIR parkings!)
 - **3 new European countries published in one Group C rebuild (`25 → 28` countries!):**
   - **Norway (`NO`):** **`1,075`** TIR parkings (`639` with space counts, **`394`** WC, **`37`** showers, `143` no toilet, **`193` flagged *"May close in snow"***, `3` *Customers only*, `2` *Trucks only*), **`97`** *Safe Pair*, **`792`** hotels (`488` trunk), and **`280`** rest areas (`71` WC, `4` showers, `56` no toilet, **`23` snow-closure**). Live SSB fuel quote verified (`2.50 €` diesel / `2.21 €` petrol, `NOK 10.593`, safely under `2.60 €` ceiling).

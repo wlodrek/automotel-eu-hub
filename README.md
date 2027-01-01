@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-28%20live-2563eb?style=flat-square" alt="28 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C173%2B%20checks%20(111%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C174%2B%20checks%20(112%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.72`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.73`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.73`** | **Ireland (`IE`) pipeline ready (`29` countries queued!) + closed/unnamed hotel cleanup:** Group B alongside `UK` — **zero duplicates** (`GB-NIR` vs `ISO3166-1=IE`), **single shared Geofabrik download** (`422 MB` fetched once, deleted after both countries finish!), `trunk` hotels & rest areas ON (`+265` / `+22` for Kerry, Mayo & Donegal), `UK` Booking targeting, live EU fuel + `1.84 / 1.67 €/l` fallback (`~15` TIR, `~61` rest areas, `~864` hotels, `7` Safe Pair expected!). Also drops closed-by-title & generic unnamed hotels (`-24` in current DB). **`112/112` smoke · `1,174/1,174` full!** |
 | **`PR #9` (Group C live!)** | **28 countries live — crossed `10,000` TIR parkings!** Publishes **Norway (`NO`: `1,075` TIR, `193` snow-closure flags, `97` Safe Pair, `792` hotels, `280` rest areas)**, **Greece (`GR`: `19` TIR, `873` exit hotels, `368` rest areas)**, and **North Macedonia (`MK`: `14` TIR, `136` exit hotels, `9` *Trucks only*)** + `v0.2.67–v0.2.72` toilets, showers & locked-yard cleanup across Group C (`IT 502 → 479`, `ES 125 → 117`, `HU 139 → 117`, `SK 116 → 104`, `SE 204 → 195`…). Totals: **`10,564` TIR · `2,334` Safe Pair · `66,532` exit/trunk hotels · `4,428` rest areas (`21` countries)**! |
 | **`v0.2.72` + PR #8** | **Norway (`NO`) pipeline ready + `PR #8` cleans `407` locked Group A yards:** `NO` in Group C (`5` extracts, `1.38 GB`, excl. Svalbard, `trunk` hotels & rest areas ON), **new *"May close in snow"* badge**, `name:no` multilingual towns (`Karasjok`), live SSB fuel (`2.50 / 2.21 €/l`). **`PR #8`** live: `DE 2,943 → 2,673`, `PL 804 → 734`, `AT 358 → 324`, `CZ 184 → 159`, `CH 111 → 103` |
 | **`v0.2.71`** | **Greece (`GR`) ready — completes the `HU → RS → MK → GR` corridor (`27` countries queued!):** Group C (`greece` `344 MB`, whole country incl. islands, `trunk` rest areas ON for the 45 km A1 border stretch, `CEE` Booking, fallback fuel `1.79 / 1.89 €/l` alongside live EU prices), **ELOT 743** Greek → Latin transliteration (`name:el-Latn → name:en → int_name →` translit; towns `Athina`/`Patra`), refugee camps & nursing homes excluded from hotels, **`110/110` smoke tests milestone!** (`~17` TIR, `~367` rest areas, `~873` exit hotels, `2` Safe Pair expected) |

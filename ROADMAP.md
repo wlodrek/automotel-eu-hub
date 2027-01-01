@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **Ireland (`IE`) pipeline ready (`v0.2.73`):** Group B alongside `UK` (`422 MB` shared `ireland-and-northern-ireland` extract fetched once, zero `GB-NIR`/`IE` duplicates, `trunk` hotels & rest areas ON — `~15` TIR, `~61` rest areas, `~864` hotels, `7` Safe Pair expected), plus Europe-wide removal of closed-by-title & bare unnamed hotels (`-24` on rebuild). **`112/112` smoke · `1,174/1,174` full.**
 - **28 countries live — crossed `10,000` TIR parkings (`PR #9`, `1 Jan 2027`):** published **Norway (`NO`: `1,075` TIR, `193` snow-closure flags, `97` Safe Pair, `792` hotels, `280` rest areas)**, **Greece (`GR`: `19` TIR, `873` exit hotels, `368` rest areas)**, and **North Macedonia (`MK`: `14` TIR, `136` exit hotels, `9` *Trucks only*)** plus `v0.2.67–v0.2.72` toilets/showers & locked-yard cleanup across Group C (**`10,564` TIR · `2,334` Safe Pair · `66,532` exit/trunk hotels · `4,428` rest areas in `21` countries**). Also fixed `rebuild-osm-data.yml` `add-paths` (`pl/*.html`, `de/*.html`).
 - **Norway (`NO`) pipeline ready & `PR #8` cleanup (`v0.2.72`):** Group C (`5` extracts, `1.38 GB`, `trunk` hotels/rest areas ON), new ***"May close in snow"*** badge (`bit 512`), `name:no` multilingual towns. **`PR #8`** live removed **`407` locked yards** across Group A.
 - **Greece (`GR`) pipeline ready (`v0.2.71`, `110/110` smoke milestone):** Group C (`greece` `344 MB`, whole country + `trunk` rest areas on A1 border stretch, ELOT 743 transliteration, refugee camps/nursing homes excluded from hotels; `~17` TIR, `~367` rest areas, `~873` exit hotels expected) — completes the **`HU → RS → MK → GR`** pipeline!
@@ -25,8 +26,9 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Group B scheduled rebuild (`04 Jan`)** — populates unconfirmed rest areas, `v0.2.67–v0.2.70` toilets/showers, and locked-yard cleanup across **`FR, BE, NL, LU, UK`**.
-- **Prepare Ireland (`IE`)** as the next European country.
+- **Finish running Group B rebuild** (`FR, BE, NL, LU, UK`) — then **`04 Jan` (or manual) Group B** adds **Ireland (`IE` → `29` countries!)** and cleans `24` closed/unnamed hotels.
+- **Mobile UX polish (`v0.2.74`):** let taps pass through the SOS red radius circle to parking markers underneath, enlarge the Help modal reading area on phones, and update the stale `1,500 → 6,000` hotel-dot hint in guides.
+- **Prepare Finland (`FI`)** as the next European country.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next
