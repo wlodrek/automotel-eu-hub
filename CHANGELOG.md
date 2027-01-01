@@ -2,6 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.74 (Taps pass through SOS circle & route lines, 90 % phone Help reader, `6,000` hint)
+- **Tapping parking markers under map overlays works reliably:** the SOS red radius circle now renders in its own lower pane with `interactive: false` (**`0/6 → 6/6`** parking popups open inside the circle!). Audited and fixed the same SVG-over-canvas stacking issue on the **route line (`0/8 → 8/8`)**, **night rest zone & shifted cyan window (`0/8 → 8/8`)**, **Safe Pair link lines**, and **rest areas on the route line (`0/3 → 3/3`)** — tapping empty route line still moves the overnight slider cleanly.
+- **Collapsible Help header on phones (`≤ 768px`):** only a **`48 px`** top bar (title, **`🔍`**, `×`) stays fixed while reading; tabs, search, chips, and articles drop down **over the text** on tap (`aria-expanded`, `toggleHelpNav`), and collapse again on tapping the text, picking a search result, switching tabs, or pressing `Escape`. Portrait reading area jumps **`312 → 760 px` of `844 px` (`90 %`!)**, landscape **`40 → 324 px` (`8×`!)**. Adds a subtle active-filter dot on `🔍` when filtered while collapsed; desktop stays unchanged.
+- **Updated Help limit ×6:** fixed the stale `1,500` exit-hotel dot cap mention to **`6,000`** (matches `v0.2.54`).
+- **Public showcase updated:** `showcase/src/dom_actions.js` synced byte-identically (`toggleHelpNav`; `MANIFEST.md` SHA-256 verified). First screen: `276 KB` gzip (`+1 KB`). **`113/113` smoke · `1,175/1,175` full.**
+
 ## 1 January 2027 — v0.2.73 (Ireland `IE` ready — `29` countries queued, closed/unnamed hotel cleanup)
 - **Ireland (`IE`) added to Group B alongside `UK` (`70,300 km²`, first build queued after running Group B):** `UK` Booking targeting, live EU fuel prices + updated `1.84 / 1.67 €/l` fallback (was `1.96 / 1.77`). Fixes Republic of Ireland bounding-box lookup so Dublin, Cork, and Letterkenny no longer resolve to `UK`.
 - **Single shared download & zero duplicates:** `UK` (`GB-NIR`) and `IE` (`ISO3166-1=IE`) share Geofabrik's `ireland-and-northern-ireland` (`422 MB`) extract with zero overlapping objects; the build queue now downloads it **once** and removes it only after both countries finish.
