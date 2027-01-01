@@ -7,12 +7,12 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 | Metric | Live count |
 |---|---:|
 | Published European countries | **25** *(Serbia `RS` live!)* |
-| TIR truck parkings (split payload, never downloaded by cars/bikes) | **9,944** |
+| TIR truck parkings (split payload, never downloaded by cars/bikes) | **9,946** |
 | Walkable hotels near TIR parkings (*Safe Pair* candidates) | **2,326** |
-| Unconfirmed rest areas (separate layer, excluded from density / *Safe Pair*) | **3,088** *(13 Group C countries live)* |
+| Unconfirmed rest areas (separate layer, excluded from density / *Safe Pair*) | **3,777** *(18 Group A & C countries live)* |
 | Motorway-exit & trunk-road corridor hotels | **64,670** |
 | Motorway junctions analyzed | **58,960** |
-| Open surface parking lots checked (VAN / camper verification) | **3,393,387** |
+| Open surface parking lots checked (VAN / camper verification) | **3,393,628** |
 
 ## Rotation groups
 
@@ -26,11 +26,11 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 
 | Country | Group | TIR parkings | Walkable hotels (Safe Pair) | Exit / trunk hotels | Unconfirmed rest areas | Parking coverage flag |
 |---|---|---:|---:|---:|---:|---|
-| `DE` Germany | A | 2,941 | 553 | 14,201 | — | `ok` |
-| `AT` Austria | A | 358 | 125 | 2,228 | — | `ok` |
-| `PL` Poland | A | 804 | 177 | 2,232 | — | `low` |
-| `CZ` Czechia | A | 184 | 54 | 1,584 | — | `low` |
-| `CH` Switzerland | A | 111 | 50 | 1,863 | — | `low` |
+| `DE` Germany | A | 2,943 | 553 | 14,201 | 300 | `ok` |
+| `AT` Austria | A | 358 | 125 | 2,228 | 51 | `ok` |
+| `PL` Poland | A | 804 | 177 | 2,232 | 218 | `low` |
+| `CZ` Czechia | A | 184 | 54 | 1,584 | 27 | `low` |
+| `CH` Switzerland | A | 111 | 50 | 1,863 | 93 | `low` |
 | `FR` France | B | 3,195 | 607 | 8,376 | — | `ok` |
 | `BE` Belgium | B | 252 | 35 | 1,359 | — | `ok` |
 | `NL` Netherlands | B | 253 | 82 | 2,415 | — | `ok` |
@@ -58,7 +58,7 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 - **Romania and Bulgaria:** for every vehicle except heavy trucks, the hotel corridor also includes main (`trunk`) roads (≤ 2 km), labelled *km from the main road*.
 - **UK:** clipped to the OSM boundary (Great Britain + Northern Ireland; Republic of Ireland excluded). **PT:** mainland only.
 - **Serbia (`RS`) is now live (1 Jan 2027, PR #6):** `15` TIR parkings (`0.19/1000 km²`, honest low-coverage notice), `12` walkable Safe Pair hotels, `318` exit hotels, and `128` unconfirmed motorway rest areas (Kosovo excluded as `XK`; names converted from Serbian Cyrillic to Latin).
-- **Unconfirmed motorway rest areas (`v0.2.65–v0.2.70`):** `3,088` sites live across `13` Group C countries (`RO 529` incl. `trunk`, `ES 889`, `IT 758`, `HU 171`, `BG 169`, `HR 145`, `RS 128`…); Groups A & B populate on their next rebuild (`—` above). Popups explicitly distinguish **WC**, **No toilet**, **Toilet not marked**, **Amenities not marked** (*"on site or within 150 m"*), **Customers only**, and **Trucks only**, and include ***"Trucks park here? Report"***. Locked `private`/`permit`/`delivery`/`destination` factory yards are excluded starting `v0.2.70` (`DE -284`, `PL -68`, `FR -158` expected on rebuild).
+- **Unconfirmed motorway rest areas (`v0.2.65–v0.2.70`):** `3,777` sites live across `18` Group A & C countries (`ES 889`, `IT 758`, `RO 529` incl. `trunk`, `DE 300`, `PL 218`, `HU 171`, `BG 169`, `HR 145`, `RS 128`, `CH 93`…); Group B populates automatically `04 Jan` (`—` above). Popups explicitly distinguish **WC**, **No toilet**, **Toilet not marked**, **Amenities not marked** (*"on site or within 150 m"*), **Customers only**, and **Trucks only**, and include ***"Trucks park here? Report"***. Locked `private`/`permit`/`delivery`/`destination` factory yards are excluded starting `v0.2.70` (`DE -284`, `PL -68`, `FR -158` expected on rebuild).
 - **North Macedonia (`MK`) queued (`v0.2.69`, first build pending):** added to Group C (`macedonia` extract; `name:mk-Latn → name:en → int_name →` translit with `ѓ, ќ, ѕ`; exit hotels only). Expected from the `01 Jan 2027` Overpass sample: **`~13`** TIR parkings (`low` coverage notice), **`~1`** rest area, **`~136`** exit hotels.
 - **Greece (`GR`) queued (`v0.2.71`, first build pending):** added to Group C (`greece` `344 MB`, whole country incl. islands, `trunk` rest areas ON for the 45 km A1 border stretch, ELOT 743 transliteration, `CEE` Booking, live EU fuel prices + `1.79 / 1.89 €/l` fallback). Expected from the `01 Jan 2027` Overpass sample: **`~17`** TIR parkings (`low` coverage, `2` private yards dropped + `3` *Customers only*), **`~367`** rest areas, **`~873`** exit hotels, **`2`** *Safe Pair* matches (`~32 KB` gzip).
 - **Outside these countries:** routes can still be planned (e.g. Norway, Albania) — the app clearly flags missing truck-parking coverage and advises following road signs.

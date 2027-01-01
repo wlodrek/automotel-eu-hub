@@ -74,7 +74,7 @@ Existing tools were split between 40-tonne fleet software and tourist hotel maps
 | **13 August 2026** | Domain registered and first public prototype online |
 | **November 2026** | Structured releases (`v0.2.1`), modular JS architecture, multi-country OSM data |
 | **December 2026** | **All 24 / 24 planned European countries live**, **8-country bans + `GVW`**, **6 languages**, **`266 KB` gzip first screen**, **8 PL/DE SEO pages**, live **`/api/feedback`**, honest popup badges |
-| **January 2027** | **25 countries live (Serbia `RS`!)**, **`3,088` unconfirmed rest areas** (incl. `RO` `trunk`), nearby & outline-inherited **WC / shower** matching (`≤ 150 m`) |
+| **January 2027** | **25 countries live (Serbia `RS`!)**, **`3,777` unconfirmed rest areas** (`18` countries, incl. `RO 529`, `DE 300`, `PL 218`), **DE WC `33 → 1,745` (53×) & showers `5 → 407` (81×)!** |
 
 > **One brand, one symbol:** The sunset-to-night teardrop pin combines **location on your route** (pin), **overnight rest** (sleeping figure), and **driving from dusk into night** (gradient).
 
@@ -87,11 +87,11 @@ Built offline from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) — *
 | Dataset (January 2027) | Live total | Notes |
 |---|---:|---|
 | **Published European countries** | **25** | **Serbia (`RS`) live 1 Jan 2027!** Expansion continues (`MK`, `GR` next) |
-| **TIR truck parkings** | **9,944** | Split dataset — cars, bikes & campers never download it |
+| **TIR truck parkings** | **9,946** | Split dataset — cars, bikes & campers never download it |
 | **Walkable hotels near TIR parkings** | **2,326** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
-| **Unconfirmed motorway rest areas** | **3,088** | Live across `13` Group C countries (`RO 529`, `ES 889`, `IT 758`, `RS 128`…); separate from TIR counts |
+| **Unconfirmed motorway rest areas** | **3,777** | Live across `18` countries (`ES 889`, `IT 758`, `RO 529`, `DE 300`, `PL 218`, `HU 171`, `BG 169`…); separate from TIR counts |
 | **Motorway-exit & trunk-road hotels** | **64,670** | Along **58,960** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
-| **Open surface parking lots checked** | **3,393,387** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
+| **Open surface parking lots checked** | **3,393,628** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
 
 See the full per-country breakdown and coverage warnings in **[docs/countries.md](docs/countries.md)**.
 

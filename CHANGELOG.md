@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — PR #7 (Group A live: **DE WC `33 → 1,745`, showers `5 → 407`**, **`3,777` rest areas** across `18` countries)
+- **Massive amenity jump from `v0.2.67–v0.2.68`:** live OpenStreetMap data for Germany (`DE`) jumped from **`33 → 1,745` toilets (`53×`!)** and **`5 → 407` showers (`81×`!)** — immediately reflected on the static PL & DE parking guides too.
+- **`+689` unconfirmed motorway rest areas across Group A (`3,777` total in `18` countries):** `DE 300`, `PL 218`, `CH 93`, `AT 51`, `CZ 27` (plus `DE` TIR `2,941 → 2,943`, open surface lots `3,393,628`).
+- *Note:* PR #7 was built just before `v0.2.70`; the running Group A rebuild cleans out the locked `private`/`permit` company yards next.
+
 ## 1 January 2027 — v0.2.71 (Greece `GR` ready — completes `HU → RS → MK → GR`, `110/110` smoke!)
 - **Greece (`GR`) added to Group C (first build queued alongside `MK`):** `greece` Geofabrik extract (`344 MB`, `132,000 km²`, whole country incl. islands), `CEE` Booking targeting, live EU fuel prices already active (fallback `1.79 €` diesel / `1.89 €` petrol). Includes `trunk` rest areas (`+23`, covering the 45 km A1 border stretch from `MK` to Thessaloniki incl. SEA Polykastro); excludes `trunk` hotels (`+271`, zero on that corridor).
 - **Expected from `01 Jan 2027` Overpass sample (`~32 KB` gzip):** **`~17`** TIR parkings (after `v0.2.70` drops `2` private yards and labels `3` *"Customers only"*), **`~367`** unconfirmed rest areas, **`~873`** exit hotels, and **`2`** *Safe Pair* matches (honest low-coverage notice shown).
