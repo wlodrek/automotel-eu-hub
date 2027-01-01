@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-24%20%2F%2024%20live-2563eb?style=flat-square" alt="24 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C167%2B%20checks%20(105%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C168%2B%20checks%20(106%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.66`, December 2026)
+## Latest highlights (`v0.2.54 → v0.2.67`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.67`** | **Nearby standalone toilets & showers (`≤ 150 m`):** links separate OpenStreetMap `amenity=toilets` / `amenity=shower` objects to TIR parkings & rest areas — excluding closed/private/seasonal spots and skipping objects across a motorway! Sample jumps on TIR parkings: **`PL` WC `4 → 292 / 782` (shower `1 → 77`)**, **`ES` `2 → 14 / 126`**, **`RO` `0 → 7 / 50`**; rest-area WC up too (`ES 186 → 234`, `PL 127 → 169`, `RO 81 → 86`) |
 | **`v0.2.66`** | **Honest parking popup badges, icon legend, `RO` `trunk` rest areas & *"Trucks park here?"* reporting:** distinguishes **WC**, **No toilet**, **Toilet not marked**, and **Amenities not marked** on white popups (now live for `7,338 / 9,929` unannotated TIR parkings!), adds a **What do the icons mean?** modal, enables Romania `trunk`-road rest areas (`101 → ~518`, repair shops filtered), and adds ***"Trucks park here? Report"*** via `/api/feedback` (syncs `dom_actions.js` & `feedback_report.js` in `showcase/`) |
 | **`v0.2.65`** | **Unconfirmed motorway rest areas (white circle, grey ring):** surfaces `highway=rest_area` / `services` without any `hgv` tag separately from TIR parkings, density counts, and *Safe Pair* — auto-on in low-data corridors, toggle button elsewhere (`ES ~885`, `IT ~762`, `DE ~309`, `FR ~228`, `PL ~223`, `BG ~149`, `RS ~127`, `RO ~101` in OSM samples; `+1.4…+15 KB` gzip, first screen `271 KB` gzip). `showcase/src/dom_actions.js` synced |
 | **`v0.2.64`** | **Serbia (`RS`) pipeline ready (Group C, `HU → BG / GR` corridor):** automated **Serbian Cyrillic → Latin** transliteration (prefers `name:sr-Latn`, preserves non-Serbian Cyrillic untouched), capped reference fuel prices (`1.92 / 1.59 €/l`), `CEE` Booking targeting, honest low-coverage warning (`~0.17 / 1,000 km²`), Kosovo excluded (`XK`), and updated help examples (`NO, MK`). First GitHub Actions data build queued (`~318` exit hotels expected) |

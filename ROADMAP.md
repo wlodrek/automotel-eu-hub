@@ -2,7 +2,8 @@
 
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
-## Completed recently (December 2026)
+## Completed recently (December 2026 – January 2027)
+- **Standalone toilets & showers `≤ 150 m` (`v0.2.67`):** builder links nearby public OSM toilets/showers (excluding closed/private/seasonal and opposite-carriageway motorway objects) — in samples: **`PL` TIR WC `4 → 292 / 782`**, **shower `1 → 77`**, **`ES` `2 → 14`**, **`RO` `0 → 7`**.
 - **Honest popup badges, icon legend, `RO` `trunk` rest areas & driver reporting (`v0.2.66`):** distinguishes **WC**, **No toilet**, **Toilet not marked**, and **Amenities not marked** on white popups (live immediately for `7,338 / 9,929` TIR parkings), adds a **What do the icons mean?** modal, enables **`RO` `trunk` rest areas** (`101 → ~518`, repair shops filtered), and adds ***"Trucks park here? Report"*** via `/api/feedback`.
 - **Unconfirmed motorway rest areas (`v0.2.65`):** white-circle / grey-ring layer for `highway=rest_area` / `services` without an `hgv` tag — strictly separate from TIR counts, density warnings, and *Safe Pair*; auto-on in low-data corridors, toggleable elsewhere (`ES ~885`, `IT ~762`, `BG ~149`, `RS ~127`, `RO ~101` in OSM samples; `+1.4…+15 KB` gzip).
 - **Serbia (`RS`) pipeline ready (`v0.2.64`):** added to Group C with **Serbian Cyrillic → Latin** transliteration (`name:sr-Latn` preferred), capped reference fuel prices (`1.92 / 1.59 €/l`), `CEE` Booking targeting, Kosovo excluded (`XK`), honest low-coverage flag (`~0.17 / 1,000 km²`), and updated 6-language help examples (`NO, MK`). First GitHub Actions data build queued (`~318` exit hotels expected).
@@ -18,11 +19,11 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Group C OSM rebuild (`ES, IT, RO, BG, RS`, etc.)** — publishes **Serbia (`RS`, `24 → 25` countries)**, **`RO` `~518` rest areas** (motorway + `trunk`), `FLAG.noToilets`, and the first wave of unconfirmed rest areas across Group C.
+- **Merge Group C PR #6 (`RS` `24 → 25` countries, `RO ~529` rest areas, `ES ~889`)** and trigger **Group A rebuild** (`PL` WC `4 → 292`, shower `1 → 77`, fresh `DE, AT, CH, CZ`).
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next
-- **Nearby standalone toilets / showers (`v0.2.67` candidate):** detect `amenity=toilets` / `amenity=shower` mapped as separate OSM nodes within `150 m` of parkings or rest areas to reduce *"not marked"* badges (`ES ~54 / 620`, `RO ~16 / 380` in samples).
+- **Legend wording & enclosing rest-area amenities (`v0.2.68` candidate):** clarify *"WC / Shower"* in all 6 legends as *"on site or within 150 m"* and inherit toilet/shower from the enclosing `rest_area` / `services` polygon containing a TIR parking (`PL +13`, `ES +9`).
 - More mapped truck parkings in **Italy and Spain** (the countries with the thinnest data), working with OpenStreetMap mappers.
 - **Additional countries** beyond the initial 24 (`RS`, `NO`, `GR`, `IE`, `FI`, `BA`, `TR`) and **Spain (`ES`)** as the next UI language pilot.
 - Clearer **data-quality hints** on stop cards, for example "last checked" and "reported closed".

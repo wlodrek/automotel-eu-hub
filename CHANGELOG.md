@@ -2,6 +2,14 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.67 (Nearby standalone toilets & showers within `150 m`)
+- **Fewer *"not marked"* badges across Europe:** the offline OpenStreetMap builder now links standalone `amenity=toilets` and `amenity=shower` objects within **`≤ 150 m`** of TIR parkings and unconfirmed rest areas — without changing file format (`4`), row counts, parking density, or *Safe Pair*.
+- **Real Overpass sample jumps (`01 Jan 2027`):**
+  - **TIR parkings with WC:** `PL` **`4 → 292`** of `782` (**73× more!**), `ES` **`2 → 14`** of `126`, `RO` **`0 → 7`** of `50`.
+  - **TIR parkings with shower:** `PL` **`1 → 77`**.
+  - **Rest areas with WC:** `ES` `186 → 234` of `884`, `PL` `127 → 169` of `219`, `RO` (motorway) `81 → 86` of `101`.
+- **Safety & honesty rules:** excludes closed, private, permit-only, disused, abandoned, construction, locked, and seasonal sites; **never** attaches toilets/showers on the opposite side of a motorway (unwalkable mirror rest areas — blocked `6` false toilets in `ES`); never marks a free parking as paid just because a nearby toilet charges a fee; and overrides an explicit `toilets=no` only for clearly public facilities (`access=yes|public|permissive`). Changes go live per country group as each rebuilds (starting with **Group A** for `PL`).
+
 ## 31 December 2026 — v0.2.66 (Honest amenity badges, icon legend, `RO` `trunk` rest areas & driver feedback)
 - **Honest white-popup badges (`poi_info.js`, live immediately):** replaces silent gaps and mismatched emoji with crisp self-hosted icons (`AM Icons`, `92` glyphs, `+0.5 KB`) and clear labels that never leave an empty row — explicitly distinguishing **`WC`**, **`No toilet`** (new `FLAG.noToilets = 64`), **`Toilet not marked`**, and **`Amenities not marked`** (immediately helpful for **`7,338` of `9,929`** published TIR parkings that lack amenity tags in OSM).
 - ***"What do the icons mean?"* modal:** standalone legend popup accessible from both parking popups and the map legend (fits cleanly on small mobile viewports).
