@@ -19,9 +19,9 @@
   <a href="https://auratir.com/"><img src="https://img.shields.io/badge/Alias-auratir.com-f59e0b?style=flat-square" alt="AuraTIR alias"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg?style=flat-square" alt="showcase-ci"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
-  <img src="https://img.shields.io/badge/Countries-24%20%2F%2024%20live-2563eb?style=flat-square" alt="24 countries live">
+  <img src="https://img.shields.io/badge/Countries-25%20live-2563eb?style=flat-square" alt="25 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C168%2B%20checks%20(106%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C169%2B%20checks%20(107%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.67`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.68`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.68` + PR #6** | **25 countries live (`RS`!) + `3,088` unconfirmed rest areas + enclosing rest-area toilets/showers:** Serbia (`RS`: `15` TIR, `12` Safe Pair, `318` exit hotels, `128` rest areas) & `RO` `529` rest areas live! Icon legend ×6 clarifies *"on site or within 150 m"*, and TIR parkings inside `rest_area` / `services` outlines inherit WC/shower (and `toilets=no` — `DE` WC **`1,459 → 1,728`**, shower `328 → 414` in samples!) |
 | **`v0.2.67`** | **Nearby standalone toilets & showers (`≤ 150 m`):** links separate OpenStreetMap `amenity=toilets` / `amenity=shower` objects to TIR parkings & rest areas — excluding closed/private/seasonal spots and skipping objects across a motorway! Sample jumps on TIR parkings: **`PL` WC `4 → 292 / 782` (shower `1 → 77`)**, **`ES` `2 → 14 / 126`**, **`RO` `0 → 7 / 50`**; rest-area WC up too (`ES 186 → 234`, `PL 127 → 169`, `RO 81 → 86`) |
 | **`v0.2.66`** | **Honest parking popup badges, icon legend, `RO` `trunk` rest areas & *"Trucks park here?"* reporting:** distinguishes **WC**, **No toilet**, **Toilet not marked**, and **Amenities not marked** on white popups (now live for `7,338 / 9,929` unannotated TIR parkings!), adds a **What do the icons mean?** modal, enables Romania `trunk`-road rest areas (`101 → ~518`, repair shops filtered), and adds ***"Trucks park here? Report"*** via `/api/feedback` (syncs `dom_actions.js` & `feedback_report.js` in `showcase/`) |
 | **`v0.2.65`** | **Unconfirmed motorway rest areas (white circle, grey ring):** surfaces `highway=rest_area` / `services` without any `hgv` tag separately from TIR parkings, density counts, and *Safe Pair* — auto-on in low-data corridors, toggle button elsewhere (`ES ~885`, `IT ~762`, `DE ~309`, `FR ~228`, `PL ~223`, `BG ~149`, `RS ~127`, `RO ~101` in OSM samples; `+1.4…+15 KB` gzip, first screen `271 KB` gzip). `showcase/src/dom_actions.js` synced |
@@ -69,7 +70,8 @@ Existing tools were split between 40-tonne fleet software and tourist hotel maps
 | **July 2026** | Idea and first local prototypes right after the 1 July 2026 EU rules took effect |
 | **13 August 2026** | Domain registered and first public prototype online |
 | **November 2026** | Structured releases (`v0.2.1`), modular JS architecture, multi-country OSM data |
-| **December 2026** | **All 24 / 24 planned European countries live**, **8-country bans + `GVW`**, **6 languages**, **`266 KB` gzip first screen**, **8 PL/DE SEO pages**, live **`/api/feedback`** |
+| **December 2026** | **All 24 / 24 planned European countries live**, **8-country bans + `GVW`**, **6 languages**, **`266 KB` gzip first screen**, **8 PL/DE SEO pages**, live **`/api/feedback`**, honest popup badges |
+| **January 2027** | **25 countries live (Serbia `RS`!)**, **`3,088` unconfirmed rest areas** (incl. `RO` `trunk`), nearby & outline-inherited **WC / shower** matching (`≤ 150 m`) |
 
 > **One brand, one symbol:** The sunset-to-night teardrop pin combines **location on your route** (pin), **overnight rest** (sleeping figure), and **driving from dusk into night** (gradient).
 
@@ -79,13 +81,14 @@ Existing tools were split between 40-tonne fleet software and tourist hotel maps
 
 Built offline from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) — **not** guessed or hardcoded, and refreshed continuously:
 
-| Dataset (December 2026) | Live total | Notes |
+| Dataset (January 2027) | Live total | Notes |
 |---|---:|---|
-| **Published European countries** | **24 / 24** | **All 24 planned countries live** (Switzerland `CH` added 31 Dec 2026!); expansion continues |
-| **TIR truck parkings** | **9,929** | Split dataset — cars, bikes & campers never download it |
-| **Walkable hotels near TIR parkings** | **2,314** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
-| **Motorway-exit & trunk-road hotels** | **64,346** | Along **58,502** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
-| **Open surface parking lots checked** | **3,381,140** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
+| **Published European countries** | **25** | **Serbia (`RS`) live 1 Jan 2027!** Expansion continues (`MK`, `GR` next) |
+| **TIR truck parkings** | **9,944** | Split dataset — cars, bikes & campers never download it |
+| **Walkable hotels near TIR parkings** | **2,326** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
+| **Unconfirmed motorway rest areas** | **3,088** | Live across `13` Group C countries (`RO 529`, `ES 889`, `IT 758`, `RS 128`…); separate from TIR counts |
+| **Motorway-exit & trunk-road hotels** | **64,670** | Along **58,960** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
+| **Open surface parking lots checked** | **3,393,387** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
 
 See the full per-country breakdown and coverage warnings in **[docs/countries.md](docs/countries.md)**.
 

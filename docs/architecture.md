@@ -53,7 +53,7 @@ Overnight, many van operators and drivers needed answers that heavy-truck driver
 ## 7. Open-data pipeline (private repository)
 The truck-parking and hotel layers are **not** queried live. They are built offline from raw OpenStreetMap extracts.
 - **Source:** Geofabrik PBF extracts per country, filtered with `osmium-tool`. The output is a compact JSON file per country: parkings with capacity and access classification, hotels within walking distance, and hotels near motorway junctions.
-- **Rotation:** 24 live countries (plus Serbia `RS` queued in Group C, `v0.2.64`, with automatic Serbian Cyrillic → Latin transliteration) in three groups (A, B, C), rebuilt in turn on a schedule (Monday and Thursday). Every country is refreshed roughly every ten days, without one giant job.
+- **Rotation:** 25 live countries (including Serbia `RS` with automatic Serbian Cyrillic → Latin transliteration) in three groups (A, B, C), rebuilt in turn on a schedule (Monday and Thursday). Every country is refreshed roughly every ten days, without one giant job.
 - **Robust downloads:** parallel downloads with HTTP range resume and checksum verification. A probe mode tests the sources in two minutes before a multi-hour run (the job limit is 4 hours).
 - **Size budget:** every country file must stay within 1.5 MB gzip, and the whole motorway-hotel layer within 4 MB. The check runs before anything is written. A country over budget fails instead of shipping, so phones never download too much.
 - **Review:** the result arrives as a pull request with a per-country summary: objects added and removed, file sizes and build time. The published index also records density per 1000 km² and a coverage flag for each country. Data never reaches production without review.

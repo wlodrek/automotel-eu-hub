@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.68 + **25 countries live** (PR #6: Serbia `RS` & `3,088` unconfirmed rest areas)
+- **Serbia (`RS`) is now live — 25 European countries published:** **`15`** TIR truck parkings (`0.19 / 1,000 km²`, honest low-coverage notice), **`12`** walkable *Safe Pair* hotels, **`318`** motorway-exit hotels, and **`128`** unconfirmed motorway rest areas (names in Serbian Latin, Kosovo excluded as `XK`).
+- **First live wave of unconfirmed rest areas across Group C (`3,088` sites in `13` countries):** `ES 889`, `IT 758`, **`RO 529`** (motorway + `trunk`), `HU 171`, `BG 169`, `HR 145`, `RS 128`, `SI 73`, `PT 59`, `DK 57`, `SK 48`, `SE 44`, `LT 18` — all strictly excluded from TIR counts, density warnings, and *Safe Pair*, with ***"Trucks park here? Report"*** active.
+- **Legend wording & enclosing rest-area amenities (`v0.2.68`):** all 6 languages now clarify ***"on site or within 150 m (straight line)"*** for WC and shower icons inside **What do the icons mean?** and in-app help guides. TIR parkings inside real `rest_area` / `services` outlines (never rough bounding boxes) now inherit WC, shower, and explicit `toilets=no` from the enclosing area (Overpass sample: `DE` WC **`1,459 → 1,728 / 2,915`**, shower `328 → 414`; `PL` WC `292 → 304`, shower `76 → 83`; `ES` WC `14 → 20`, shower `4 → 6`). `DE`/`PL` updates go live on the next **Group A** rebuild.
+
 ## 1 January 2027 — v0.2.67 (Nearby standalone toilets & showers within `150 m`)
 - **Fewer *"not marked"* badges across Europe:** the offline OpenStreetMap builder now links standalone `amenity=toilets` and `amenity=shower` objects within **`≤ 150 m`** of TIR parkings and unconfirmed rest areas — without changing file format (`4`), row counts, parking density, or *Safe Pair*.
 - **Real Overpass sample jumps (`01 Jan 2027`):**
