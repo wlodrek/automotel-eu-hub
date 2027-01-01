@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **Norway (`NO`) pipeline ready & `PR #8` cleanup (`v0.2.72`):** Group C (`5` extracts, `1.38 GB`, `trunk` hotels/rest areas ON — `~1,071` TIR, `~278` rest areas, `~790` hotels, `97` Safe Pair expected!), new ***"May close in snow"*** badge (`bit 512`: `193` parkings + `23` rest areas in `NO`), `name:no` multilingual towns. **`PR #8`** live removes **`407` locked yards** across Group A (`9,539` TIR, `2,264` Safe Pair, `64,719` exit hotels, `3,778` rest areas).
 - **Greece (`GR`) pipeline ready (`v0.2.71`, `110/110` smoke milestone):** Group C (`greece` `344 MB`, whole country + `trunk` rest areas on A1 border stretch, ELOT 743 transliteration, refugee camps/nursing homes excluded from hotels; `~17` TIR, `~367` rest areas, `~873` exit hotels expected) — completes the **`HU → RS → MK → GR`** pipeline!
 - **Closed & private TIR parkings removed (`v0.2.70`):** shared `truckParkingAccess` rule removes `private`/`permit`/`delivery`/`destination` factory yards (`DE -284`, `PL -68`, `FR -158`, `IT -28`, `ES -10`, `RS -3` expected on rebuild) and closed sites; explicitly labels **Customers only** and **Trucks only** in popups, legend & *Safe Pair*.
 - **North Macedonia (`MK`) pipeline ready & `hgv=only` fix (`v0.2.69`):** Group C (`macedonia` extract, `1.42 / 1.39 €/l`, `CEE` Booking, `name:mk-Latn → name:en → int_name →` translit; `~13` TIR, `~136` exit hotels expected) plus Europe-wide `hgv=only` fix (excluding `private`/`permit` yards; `MK 4 → 13`).
@@ -23,8 +24,8 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Merge Group A PR #7 → re-run Group A (`v0.2.70` cleans `352` locked yards in `DE` & `PL`) → run Group C (publishes `MK` + `GR` → `27` countries + `v0.2.67–v0.2.71`)**; Group B runs automatically `04 Jan`.
-- **Audit real PBF numbers for `MK` & `GR`**, then prepare **Norway (`NO`)** (live SSB fuel prices already integrated!).
+- **Run Group C OSM rebuild** — publishes **`MK`, `GR`, and `NO` all at once (`25 → 28` countries!)** plus `v0.2.67–v0.2.72` WC/showers, locked-yard cleanup, and winter badges; Group B runs automatically `04 Jan`.
+- **Audit real PBF numbers for `MK`, `GR`, and `NO`**, then prepare **Ireland (`IE`)**.
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next

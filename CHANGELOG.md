@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.72 + **PR #8** (Norway `NO` ready, *"May close in snow"* badge, `407` locked Group A yards removed!)
+- **`PR #8` (Group A cleanup live):** removes **`407` locked/private/closed factory yards** across Group A (`DE 2,943 → 2,673`, `PL 804 → 734`, `AT 358 → 324` — coverage honestly flips `ok → low`, `CZ 184 → 159`, `CH 111 → 103`), updating *Safe Pair* (`2,326 → 2,264`), exit hotels (**`64,719`**, `+49`), and rest areas (**`3,778`** in `18` countries).
+- **Norway (`NO`) added to Group C (queued with `MK` & `GR` → `28` countries!):** `5` Geofabrik extracts (`1.38 GB`, excl. Svalbard — balanced groups `A 9.4 / B 10.0 / C 10.1 GB`), `CEE` Booking targeting, live SSB fuel prices + `2.50 / 2.21 €/l` reference fallback. Includes **`trunk` hotels & rest areas** (`+484` hotels, `+257` rest areas — Norway has only `666 km` of motorway vs `8,967 km` of `trunk`, so without them there are zero hotels north of `64°`!). Expected from `01 Jan 2027` Overpass sample: **`~1,071`** TIR parkings (`940` official rest areas; `405` fit `1–2` trucks, `116` fit `5+`), **`~278`** unconfirmed rest areas, **`~790`** hotels, and **`97`** *Safe Pair* (`28 + 23 KB` gzip).
+- **New *"May close in snow"* badge (`bit 512`, format `4`):** `193` parkings and `23` rest areas in `NO` are marked as closing in snow or outside summer — now surfaced in popups, **What do the icons mean?**, *Safe Pair* cards, and 6 help guides. Multilingual northern town names (`«Kárášjohka - Karasjok»`) use Norwegian `name:no` for Booking; camp schools & hospital hotels are excluded. First screen stays **`275 KB` gzip**.
+
 ## 1 January 2027 — PR #7 (Group A live: **DE WC `33 → 1,745`, showers `5 → 407`**, **`3,777` rest areas** across `18` countries)
 - **Massive amenity jump from `v0.2.67–v0.2.68`:** live OpenStreetMap data for Germany (`DE`) jumped from **`33 → 1,745` toilets (`53×`!)** and **`5 → 407` showers (`81×`!)** — immediately reflected on the static PL & DE parking guides too.
 - **`+689` unconfirmed motorway rest areas across Group A (`3,777` total in `18` countries):** `DE 300`, `PL 218`, `CH 93`, `AT 51`, `CZ 27` (plus `DE` TIR `2,941 → 2,943`, open surface lots `3,393,628`).

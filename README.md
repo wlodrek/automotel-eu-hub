@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-25%20live-2563eb?style=flat-square" alt="25 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C172%2B%20checks%20(110%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C173%2B%20checks%20(111%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.71`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.72`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.72` + PR #8** | **Norway (`NO`) pipeline ready (`28` countries queued!) + `PR #8` cleans `407` locked Group A yards:** `NO` in Group C (`5` extracts, `1.38 GB`, excl. Svalbard, `trunk` hotels & rest areas ON — `~1,071` TIR, `~278` rest areas, `~790` hotels, `97` Safe Pair expected!), **new *"May close in snow"* badge** (`193` parkings + `23` rest areas), `name:no` multilingual towns (`Karasjok`), live SSB fuel + `2.50 / 2.21 €/l` ref. **`PR #8`** live: `DE 2,943 → 2,673`, `PL 804 → 734`, `AT 358 → 324`, `CZ 184 → 159`, `CH 111 → 103` |
 | **`v0.2.71`** | **Greece (`GR`) ready — completes the `HU → RS → MK → GR` corridor (`27` countries queued!):** Group C (`greece` `344 MB`, whole country incl. islands, `trunk` rest areas ON for the 45 km A1 border stretch, `CEE` Booking, fallback fuel `1.79 / 1.89 €/l` alongside live EU prices), **ELOT 743** Greek → Latin transliteration (`name:el-Latn → name:en → int_name →` translit; towns `Athina`/`Patra`), refugee camps & nursing homes excluded from hotels, **`110/110` smoke tests milestone!** (`~17` TIR, `~367` rest areas, `~873` exit hotels, `2` Safe Pair expected) |
 | **`v0.2.70`** | **No more locked company gates in TIR parkings:** single `truckParkingAccess` rule shared between builder & client removes `private` / `permit` / `delivery` / `destination` yards (`DE 2,941 → 2,657`, `PL 804 → 736`, `FR 3,195 → 3,037`, `IT 502 → 474`, `ES 125 → 115`, `RS 15 → 12` — only `3 %` of `private` lots sit on motorway rest areas!) and closed sites; explicitly labels **Customers only** and **Trucks only** (`access=no` + `hgv=yes|designated|only`) in popups, legend & *Safe Pair*. Private yards no longer hide nearby rest areas |
 | **`v0.2.69`** | **North Macedonia (`MK`) pipeline ready + `hgv=only` fix:** adds `MK` to Group C (`macedonia` extract, `1.42 / 1.39 €/l` ref fuel, `CEE` Booking, `name:mk-Latn → name:en → int_name →` translit with `ѓ→gj, ќ→kj, ѕ→dz`; `~13` TIR, `~136` exit hotels expected) and fixes `hgv=only` classification across Europe (excluding `private`/`permit` yards — `MK` jumped `4 → 13`, `DE +21`, `PL +5`, `RS +2`, `ES +2`!). Help examples → `NO, GR` |
@@ -74,7 +75,7 @@ Existing tools were split between 40-tonne fleet software and tourist hotel maps
 | **13 August 2026** | Domain registered and first public prototype online |
 | **November 2026** | Structured releases (`v0.2.1`), modular JS architecture, multi-country OSM data |
 | **December 2026** | **All 24 / 24 planned European countries live**, **8-country bans + `GVW`**, **6 languages**, **`266 KB` gzip first screen**, **8 PL/DE SEO pages**, live **`/api/feedback`**, honest popup badges |
-| **January 2027** | **25 countries live (Serbia `RS`!)**, **`3,777` unconfirmed rest areas** (`18` countries, incl. `RO 529`, `DE 300`, `PL 218`), **DE WC `33 → 1,745` (53×) & showers `5 → 407` (81×)!** |
+| **January 2027** | **25 countries live (Serbia `RS`!)**, **`3,778` unconfirmed rest areas** (`18` countries), **DE WC `33 → 1,745` & showers `5 → 407`**, **`PR #8` cleaned `407` locked Group A yards**; **`MK + GR + NO` queued → `28` countries!** |
 
 > **One brand, one symbol:** The sunset-to-night teardrop pin combines **location on your route** (pin), **overnight rest** (sleeping figure), and **driving from dusk into night** (gradient).
 
@@ -87,10 +88,10 @@ Built offline from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) — *
 | Dataset (January 2027) | Live total | Notes |
 |---|---:|---|
 | **Published European countries** | **25** | **Serbia (`RS`) live 1 Jan 2027!** Expansion continues (`MK`, `GR` next) |
-| **TIR truck parkings** | **9,946** | Split dataset — cars, bikes & campers never download it |
-| **Walkable hotels near TIR parkings** | **2,326** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
-| **Unconfirmed motorway rest areas** | **3,777** | Live across `18` countries (`ES 889`, `IT 758`, `RO 529`, `DE 300`, `PL 218`, `HU 171`, `BG 169`…); separate from TIR counts |
-| **Motorway-exit & trunk-road hotels** | **64,670** | Along **58,960** analyzed motorway junctions (+ trunk roads in `RO` & `BG`) |
+| **TIR truck parkings** | **9,539** | Split dataset — cars, bikes & campers never download it (`-407` locked yards removed in `PR #8`) |
+| **Walkable hotels near TIR parkings** | **2,264** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
+| **Unconfirmed motorway rest areas** | **3,778** | Live across `18` countries (`ES 889`, `IT 758`, `RO 529`, `DE 301`, `PL 218`, `HU 171`, `BG 169`…); separate from TIR counts |
+| **Motorway-exit & trunk-road hotels** | **64,719** | Along **58,960** analyzed motorway junctions (+ trunk roads in `RO` & `BG`, `NO` next) |
 | **Open surface parking lots checked** | **3,393,628** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
 
 See the full per-country breakdown and coverage warnings in **[docs/countries.md](docs/countries.md)**.
