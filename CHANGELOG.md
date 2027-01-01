@@ -2,6 +2,14 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 1 January 2027 — v0.2.70 (Closed & private TIR parkings removed, Customers / Trucks-only labels)
+- **Removes locked company gates from TIR parkings:** one shared `truckParkingAccess` rule excludes `access=private`, `permit`, `delivery`, `destination`, `access=no` without an explicit `hgv` tag, and closed/construction/disused lots (*"gesperrt"* with `access=no`). Data check showed only **`3 %`** (`14` of `481`) of `private` lots sit on motorway rest areas (vs `59–76 %` of public ones) — they are mostly BMW, Tesla, and EDEKA factory yards.
+- **Honest restricted-access badges (`bits 128 & 256`, format `4`):** keeps real truck stops with clear labels across popups, **What do the icons mean?**, *Safe Pair* cards, and all 6 help guides: **`Customers only`** (`access=customers`) and **`Trucks only`** (`access=no` with `hgv=yes|designated|only`, or `hgv=only`). A private yard next to a motorway no longer hides a legitimate unconfirmed rest area.
+- **Expected honest cleanup on rebuild (not a regression — documented in each data PR):**
+  - **TIR parkings:** `DE` `2,941 → 2,657`, `PL` `804 → 736`, `FR` `3,195 → 3,037`, `IT` `502 → 474`, `ES` `125 → 115`, `RS` `15 → 12`.
+  - ***Safe Pair*:** `DE` `553 → 507`, `FR` `607 → 550`, `IT` `133 → 121`, `ES` `64 → 55`, `RS` `12 → 9`, `PL` `177 → 175`.
+  - First screen: `275 KB` gzip (`+1 KB`).
+
 ## 1 January 2027 — v0.2.69 (North Macedonia `MK` ready + `hgv=only` truck-parking fix)
 - **North Macedonia (`MK`) added to Group C (first build queued):** closes the middle link of the **`HU → RS → MK → GR`** transit corridor (`macedonia` extract, `25,700 km²`, exit hotels & motorway rest areas only — `trunk` off). Expected from the `01 Jan 2027` Overpass sample: **`~13`** TIR truck parkings (honest low-coverage notice), **`~1`** rest area, and **`~136`** exit hotels. Adds regulated reference fuel prices (**`1.42 €` diesel / `1.39 €` petrol**, ERC `29 Dec`, never compared with live EU quotes), `CEE` Booking targeting, fallback bounding box, and updated 6-language help examples (`NO, GR`).
 - **Smart Macedonian Cyrillic → Latin names:** prefers `name:mk-Latn → name:en → int_name` before letter-by-letter transliteration (`ѓ→gj, ќ→kj, ѕ→dz`), so *Meriot* / *Siti Palas* stay *Marriott* / *City Palace* while towns stay consistent with hotel addresses. Serbian transliteration is untouched.

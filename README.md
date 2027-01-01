@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-25%20live-2563eb?style=flat-square" alt="25 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C170%2B%20checks%20(108%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C171%2B%20checks%20(109%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.69`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.70`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.70`** | **No more locked company gates in TIR parkings:** single `truckParkingAccess` rule shared between builder & client removes `private` / `permit` / `delivery` / `destination` yards (`DE 2,941 → 2,657`, `PL 804 → 736`, `FR 3,195 → 3,037`, `IT 502 → 474`, `ES 125 → 115`, `RS 15 → 12` — only `3 %` of `private` lots sit on motorway rest areas!) and closed sites; explicitly labels **Customers only** and **Trucks only** (`access=no` + `hgv=yes|designated|only`) in popups, legend & *Safe Pair*. Private yards no longer hide nearby rest areas |
 | **`v0.2.69`** | **North Macedonia (`MK`) pipeline ready + `hgv=only` fix:** adds `MK` to Group C (`macedonia` extract, `1.42 / 1.39 €/l` ref fuel, `CEE` Booking, `name:mk-Latn → name:en → int_name →` translit with `ѓ→gj, ќ→kj, ѕ→dz`; `~13` TIR, `~136` exit hotels expected) and fixes `hgv=only` classification across Europe (excluding `private`/`permit` yards — `MK` jumped `4 → 13`, `DE +21`, `PL +5`, `RS +2`, `ES +2`!). Help examples → `NO, GR` |
 | **`v0.2.68` + PR #6** | **25 countries live (`RS`!) + `3,088` unconfirmed rest areas + enclosing rest-area toilets/showers:** Serbia (`RS`: `15` TIR, `12` Safe Pair, `318` exit hotels, `128` rest areas) & `RO` `529` rest areas live! Icon legend ×6 clarifies *"on site or within 150 m"*, and TIR parkings inside `rest_area` / `services` outlines inherit WC/shower (and `toilets=no` — `DE` WC **`1,459 → 1,728`**, shower `328 → 414` in samples!) |
 | **`v0.2.67`** | **Nearby standalone toilets & showers (`≤ 150 m`):** links separate OpenStreetMap `amenity=toilets` / `amenity=shower` objects to TIR parkings & rest areas — excluding closed/private/seasonal spots and skipping objects across a motorway! Sample jumps on TIR parkings: **`PL` WC `4 → 292 / 782` (shower `1 → 77`)**, **`ES` `2 → 14 / 126`**, **`RO` `0 → 7 / 50`**; rest-area WC up too (`ES 186 → 234`, `PL 127 → 169`, `RO 81 → 86`) |
