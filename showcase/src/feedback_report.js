@@ -95,7 +95,7 @@ function getReportContext(env) {
     if (host === undefined) {
         try { host = typeof window !== "undefined" && window.location ? String(window.location.hostname || "") : ""; } catch (err) { host = ""; }
     }
-    const langs = ["en", "pl", "de", "ru", "ua", "be"];
+    const langs = ["en", "pl", "de", "ru", "ua", "be", "es"];
     const lang = typeof currentLang !== "undefined" && langs.includes(currentLang) ? currentLang : "en";
     const mode = typeof currentAppMode !== "undefined" && currentAppMode === "fleet" ? "fleet" : "trip";
     const vEl = typeof document !== "undefined" && document.getElementById ? document.getElementById("vehicleType") : null;

@@ -2,6 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — v0.2.82 (Español — 7th language)
+- **AutoMotel now speaks Spanish.** The whole planner is available in Spanish (`ES`): the interface, the PDF route sheet, all `20` help scenarios, and the `21`-entry glossary. Choose **ES** in the language menu or open [automotel.eu/?lang=es](https://automotel.eu/?lang=es). That makes **7 languages**, and all of them work offline.
+- **Written for drivers in Spain:** *tacógrafo*, *doble tripulación*, *gálibo*, *MMA*, *Gasóleo A*, *TIR Safe Pair*. The tachograph rules in the Spanish help match the full depth of the other languages.
+- **Help search does not need accents:** *tacografo* finds *tacógrafo* (and understands *45 horas*, *3,5 toneladas*).
+- **Spot an odd phrase?** Spanish-speaking drivers are welcome to [open an issue](https://github.com/wlodrek/automotel-eu-hub/issues/new/choose). `showcase/src/feedback_report.js` synced (**`26/26` hub tests**). **`121/121` smoke · `1,360/1,360` full.**
+
 ## 2 January 2027 — v0.2.81 + **PR #13** (**32 countries live — `TR` + `SE/EE/LV/LT` upgrade!** + **`ME` & `AL` prepared**)
 - **Turkey (`TR`) published — 32nd country (`PR #13`, `2061e0a`, `48 min`, `3.75 MB/s`):** **`51` TIR parkings** (`21` WC, `4` *Customers only*, `4` *Trucks only*), **`385` unconfirmed rest areas** (`61` WC), **`7` *Safe Pair***, and **`2,477` hotels** (`1,207` on `trunk`; `25 + 183 KB`).
 - **Sweden & Baltic states main-road upgrade live (`v0.2.76`):**

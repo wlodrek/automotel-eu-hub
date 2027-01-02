@@ -11,7 +11,7 @@
 <p align="center">
   <strong>Find hotels, parking and rest stops along your actual road route in Europe.</strong><br>
   Built for everyone — <b>car, motorbike, camper, 3.5 t van &amp; truck</b> — with pro <b>EC 561/2006</b> tachograph &amp; TIR tools.<br>
-  Free · No sign-up · 6 languages · Offline-ready PWA · 100 % self-hosted frontend
+  Free · No sign-up · 7 languages · Offline-ready PWA · 100 % self-hosted frontend
 </p>
 
 <p align="center">
@@ -20,8 +20,8 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg?style=flat-square" alt="showcase-ci"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-32%20live-2563eb?style=flat-square" alt="32 countries live">
-  <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C182%2B%20checks%20(120%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE%20%C2%B7%20ES-0f766e?style=flat-square" alt="7 languages">
+  <img src="https://img.shields.io/badge/Tests-1%2C360%2B%20checks%20(121%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.81`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.82`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.82`** | **Español — the 7th language:** the entire interface, PDF route sheet, 20 help scenarios, and glossary in Spanish (also offline), with accent-free help search (*tacografo* finds *tacógrafo*). Try **[automotel.eu/?lang=es](https://automotel.eu/?lang=es)**! Also rejects unknown/comma-separated build arguments (`ME,AL` → `ME AL`) before downloads. `showcase/src/feedback_report.js` synced. **`121/121` smoke · `1,360/1,360` full!** |
 | **`v0.2.81` + `PR #13`** | **32 European countries live (`TR` + `SE/EE/LV/LT` upgrade!) + `ME` & `AL` prepared:** **`TR`** published (**`51` TIR, `385` rest areas, `7` Safe Pair, `2,477` hotels** incl. `1,207` trunk!); **`SE` RA `44 → 445`**, **`LT` `18 → 93`**, **`LV` `0 → 43`**, **`EE` `0 → 14` (+ TIR `27 → 40`, hotels `13 → 104`)**! Crossed **`70,000` hotels (`71,670`)**: **`10,580` TIR · `2,306` Safe Pair · `6,908` rest areas (`32 / 32` countries, `0` outside `bbox`!)**. **`v0.2.81`** prepares **`ME` & `AL`** (`~588` hotels, `~43` RA, `1`/`3` TIR — live next fast `90 MB` build!) + drops `"Airbnb"` & closed rest areas. **`120/120` smoke · `1,182/1,182` full!** |
 | **`v0.2.80`** | **Booking reminder for Turkey:** hotel cards, map popups, *TIR Safe Pair*, empty lists, zone search, and direct routes tell you to book Turkish hotels on Booking.com before you enter the country (6 languages, `BG`/`GR` clean). **`119/119` smoke · `1,181/1,181` full!** |
 | **`v0.2.79` + `PR #12`** | **31 European countries live (`BA`!) + `401` rest areas restored + Turkey (`TR`) prepared:** **`BA`** published (**`4` TIR, `50` rest areas, `420` hotels** incl. `319` trunk); **`index.json` `bbox` fix confirmed (`0 / 6,017` rest areas outside!)**. Totals: **`10,481` TIR · `2,290` Safe Pair · `68,537` exit/trunk hotels · `6,017` rest areas (`29` countries)**! **`v0.2.79`** prepares **`TR`** (whole country, Group C, `~49` TIR, `~386` RA, `~2,470` hotels) + Help reminder to book Turkish hotels on Booking.com before crossing the border. **`118/118` smoke · `1,180/1,180` full!** |
@@ -183,8 +184,8 @@ flowchart LR
 - **Shared Canvas rendering:** Thousands of parking and exit-hotel dots render smoothly on mid-range phones with expanded touch hitboxes.
 - **Offline-first PWA:** Service worker caches the app shell; country data lives in a separate persistent cache across releases with retry + **Retry** button on flaky mobile networks; the last route is preserved locally (Douglas–Peucker simplified copy).
 - **100 % self-hosted frontend & strict CSP:** Leaflet `1.9.4`, variable `Inter` (`400–700`), and trimmed `AM Icons` (`89` icons, `~9.5 KB`) are all self-hosted — zero third-party font/style/JS CDNs, no inline scripts, cookie-free analytics.
-- **6 languages at 100 % key parity:** English, Polish, German, Russian, Ukrainian, Belarusian (*Мапа*), with **12 B2B + 8 Road Trip** built-in help scenarios, live search, and **21 glossary entries**.
-- **Fast first load (`584 → 266 KB` gzip, `−54 %`):** only the active language dictionary (`~12–15 KB` gzip) loads at startup (all 6 cached for offline), the static hotel catalogue (`78 KB` gzip) loads after the first screen, and deployments strip comments/whitespace with AST-verified parity while keeping full readable source code and JSDoc intact.
+- **7 languages at 100 % key parity:** English, Polish, German, Russian, Ukrainian, Belarusian (*Мапа*), Spanish, with **12 B2B + 8 Road Trip** built-in help scenarios, live search (accent-insensitive for Spanish), and **21 glossary entries**.
+- **Fast first load (`584 → 266 KB` gzip, `−54 %`):** only the active language dictionary (`~12–15 KB` gzip) loads at startup (all 7 cached for offline), the static hotel catalogue (`78 KB` gzip) loads after the first screen, and deployments strip comments/whitespace with AST-verified parity while keeping full readable source code and JSDoc intact.
 - **Clean landing URLs, static SEO pages & Search Console hygiene:** Clean `https://automotel.eu/` plus **8 static Polish & German pages** (`/pl/`, `/de/`, plus 3 topics × 2 languages built from live datasets: 2.5–3.5 t van tachograph, DE/FR TIR parkings, 8-country truck bans), clean `sitemap.xml` (`9` self-canonical URLs, zero `?lang=` duplicates), `robots.txt` (`Disallow: /cdn-cgi/`), `hreflang`, `BreadcrumbList`, and `noindex` on shared route links.
 
 ---
@@ -248,7 +249,7 @@ Five self-contained production modules are MIT-licensed with unit tests and a **
 ## Report a bug, suggest an idea, or fix map data
 
 - **In the planner:** tap **Report / Idea** in the footer or Contact window — send directly via the privacy-first `/api/feedback` endpoint (with **No parking** reports and optional opt-in map-centre coordinates at zoom `≥ 11`, never sent to GitHub), or fall back to **Copy**, e-mail, or a quiet link to this hub.
-- **Here on GitHub:** **[open an issue](https://github.com/wlodrek/automotel-eu-hub/issues/new/choose)** (*Bug report*, *Idea*, or *Data issue*) in any of the 6 supported languages.
+- **Here on GitHub:** **[open an issue](https://github.com/wlodrek/automotel-eu-hub/issues/new/choose)** (*Bug report*, *Idea*, or *Data issue*) in any of the 7 supported languages.
 - **Privately:** **support@automotel.eu** (for personal data or security topics — please never post names, phone numbers, plates, home addresses, or private GPS coordinates in public issues).
 
 ## Licence

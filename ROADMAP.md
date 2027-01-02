@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **Español (`ES`) — 7th language (`v0.2.82`, `2 Jan 2027`):** full UI, PDF route sheet, `20` help scenarios & `21`-entry glossary (offline-cached, accent-free search), CLI guard against bad/comma-separated build args, `showcase/src/feedback_report.js` synced. **`121/121` smoke · `1,360/1,360` full.**
 - **32 countries live (`TR` + `SE/EE/LV/LT` upgrade!) & `ME`/`AL` prepared (`PR #13` + `v0.2.81`, `2 Jan 2027`):** published **`TR`** (`51` TIR, `385` RA, `7` Safe Pair, `2,477` hotels) and **`v0.2.76`** Nordics/Baltics (`SE 44 → 445`, `LT 18 → 93`, `LV 0 → 43`, `EE 0 → 14` RA, `EE` TIR `27 → 40` / hotels `13 → 104`) → **`10,580` TIR · `2,306` Safe Pair · `71,670` hotels · `6,908` RA (`32 / 32` countries, `0` outside `bbox`!)**. `v0.2.81` prepares **`ME` & `AL`** (`35 + 55 MB`, `~588` hotels, `~43` RA, `1`/`3` TIR) + `"Airbnb"` & `closed=yes` cleanup. **`120/120` smoke · `1,182/1,182` full.**
 - **Turkey Booking.com card reminder (`v0.2.80`, `2 Jan 2027`):** single helper shows *"book before entering Turkey"* directly above Booking.com buttons on TR hotel cards, map popups, *TIR Safe Pair*, empty lists, zone search & direct routes (`6` languages, `BG`/`GR` clean, ≥ 7:1 contrast). **`119/119` smoke · `1,181/1,181` full.**
 - **31 countries live (`BA`!) + `401` rest areas restored & Turkey (`TR`) prepared (`PR #12` + `v0.2.79`, `2 Jan 2027`):** published **`BA`** (`4` TIR, `50` RA, `420` hotels incl. `319` trunk) → **`10,481` TIR · `2,290` Safe Pair · `68,537` exit/trunk hotels · `6,017` rest areas (`29` countries, `0` outside `bbox`!)**. `v0.2.79` prepares **`TR`** (whole country, Group C, `~49` TIR, `~386` RA, `~2,470` hotels, Booking-before-border help notice). **`118/118` smoke · `1,180/1,180` full.**
@@ -35,8 +36,8 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Publish Montenegro (`ME`) & Albania (`AL`)** — fast `90 MB` build (`countries: ME,AL` → **`34` countries!**).
-- **Next major feature:** Spanish (`ES`) UI language pilot (or evaluate Kosovo `XK`, `31 MB`).
+- **Publish Montenegro (`ME`) & Albania (`AL`)** — fast `90 MB` build (`countries: ME AL` → **`34` countries!**).
+- **Next major expansion:** French (`FR`) / Italian (`IT`) UI languages or evaluate Kosovo (`XK`, `31 MB`) & static `/es/` SEO pages.
 - **Test `v0.2.74` / `v0.2.78` on real iPhone & Android devices** (SOS circle taps, route-line taps, `🔍` Help drawer & active-filter bar).
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
