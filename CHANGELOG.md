@@ -2,6 +2,15 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — v0.2.79 + **PR #12** (**31 countries live — `BA`!** + **`401`** rest areas restored + **Turkey `TR` prepared**)
+- **Bosnia and Herzegovina (`BA`) published — 31st European country (`PR #12`, `a6a5eb9`):** **`4`** TIR parkings, **`50`** unconfirmed rest areas (`1` WC, `1` no toilet), **`0`** *Safe Pair*, and **`420`** exit/trunk hotels (`319` on `trunk`/`primary`; `4 + 31 KB`). Group B refreshed (`FR 3,056` / `2,116` WC / `229` RA, `BE 241`, `NL 221`, `UK 212`, `IE 15` / `422 MB` cached once, `LU 18`).
+- **`401` missing rest areas restored:** verified **`0` of `6,017`** published rest areas now lie outside `index.json` country bounding boxes (previously `401` across `GR 110`, `RO 87`, `IT 83`, `FI 28`, `HR 27`).
+- **New 31-country live totals:** **`10,481` TIR parkings** · **`2,290` *Safe Pair*** · **`68,537` exit/trunk hotels** (`2,129` trunk, `62,570` junctions) · **`6,017` unconfirmed rest areas (`29` countries)** · **`3,568,118` open surface lots**. Exit-hotel gzip budget: `2,021 / 4,096 KB` (`49.3 %`).
+- **Turkey (`TR`) is ready for its first data build (`v0.2.79`, Group C, `659 MB`, whole country):** not live yet (`31` countries stay published until Group C merges). A sample of 2 January 2027 gives **`49` truck parkings**, about **`386` rest areas**, **`2,470` hotels** along motorways and `trunk` roads, and **`8` *Safe Pair*** (`9 + 73 KB` gzip; reference fuel `1.55 / 1.42 €/l`, `02 Jan 2027`).
+- **Book before you cross the border:** Booking.com does not offer hotels in Turkey to people who are in Turkey, because of a 2017 court ruling. The in-app help now says so.
+- **You can add truck parkings yourself:** at least `57` parkings in Turkey are called *"TIR Parkı"* or similar in OpenStreetMap but have no truck tag, so we do not show them. Add `hgv=yes` or `hgv=designated` and the next rebuild will pick them up.
+- **Cleaner lists:** student dormitories, police guest houses, road depots, and petrol stations mapped as hotels or rest areas are left out (plus border posts in `BG` and `HU`). **`118/118` smoke · `1,180/1,180` full.**
+
 ## 2 January 2027 — v0.2.78 (Help search shows its active filter)
 - **You can see when the help is filtered.** A compact status bar above the text shows your search query, how many sections match on the current tab, and a **Reset** button — on phones and desktops alike. Previously, when the mobile search panel collapsed, a tab with zero matches looked empty.
 - **No more blank tabs.** A tab without matches says so and links directly to the tabs that have them (with match counts). On phones it also links to **Quick answers**. Switching tabs keeps the filter active; resetting keeps your reading position.

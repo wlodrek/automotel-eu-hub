@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **31 countries live (`BA`!) + `401` rest areas restored & Turkey (`TR`) prepared (`PR #12` + `v0.2.79`, `2 Jan 2027`):** published **`BA`** (`4` TIR, `50` RA, `420` hotels incl. `319` trunk) → **`10,481` TIR · `2,290` Safe Pair · `68,537` exit/trunk hotels · `6,017` rest areas (`29` countries, `0` outside `bbox`!)**. `v0.2.79` prepares **`TR`** (whole country, Group C, `~49` TIR, `~386` RA, `~2,470` hotels, Booking-before-border help notice). **`118/118` smoke · `1,180/1,180` full.**
 - **Help search active-filter bar (`v0.2.78`, `2 Jan 2027`):** compact status bar above the guide text shows the active query, match count, and **Reset** button on phones and desktops; empty tabs link to matching tabs (and *Quick answers* on phones); desktop results capped to preserve ≥ 25 % reading height; `showcase/src/dom_actions.js` synced (`resetHelpSearch`). **`117/117` smoke · `1,179/1,179` full.**
 - **Bosnia & Herzegovina (`BA`) pipeline ready & missing rest areas fixed (`v0.2.77`, `2 Jan 2027`):** Group B (`164 MB`, `trunk` + `primary` hotels & rest areas, `services` on motorways only, Latin names, ref fuel `1.73 / 1.42 €/l` — `~413` hotels, `~50` rest areas, `1` TIR expected; `30` countries stay live until merged). Also fixes country bounding boxes to cover rest areas (**restores `401` published rest areas** in `GR`, `RO`, `IT`, `FI`, `HR` on next build) and filters border crossings & private flats. **`116/116` smoke · `1,178/1,178` full.**
 - **30 countries live — Finland (`FI`) + `SE, EE, LV, LT` main-road upgrade (`PR #11` + `v0.2.76`, `2 Jan 2027`):** published **`FI`** (`103` TIR, **`909` rest areas — `#1` in Europe!**, `16` Safe Pair, `689` hotels incl. `280` trunk) → **`10,458` TIR · `2,284` Safe Pair · `68,119` exit/trunk hotels · `5,969` rest areas (`28` countries)**. `v0.2.76` queues `trunk`/`primary` rest areas & `trunk` hotels in **`SE, EE, LV, LT`** (`SE 43 → 422`, `LT 16 → 90`, `LV 0 → 42`, `EE 0 → 14` RA; `EE` hotels `13 → 102`) + `truck=*` tag support (`EE` TIR `26 → 39`). **`115/115` smoke · `1,177/1,177` full.**
@@ -32,9 +33,9 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Publish Bosnia & Herzegovina (`BA`)** (Group B rebuild — also restores `401` rest areas outside TIR bboxes).
-- **Next Group C rebuild (`07 Jan` scheduled, or manual)** — publishes **`v0.2.76`** main-road upgrades for **`SE`, `EE`, `LV`, `LT`** (`SE 44 → ~422`, `EE 0 → ~14`, `LV 0 → ~42`, `LT 18 → ~90` rest areas; `EE` hotels `13 → ~102`).
-- **Test `v0.2.74` on real iPhone & Android devices** (SOS circle taps, route-line taps, `🔍` Help drawer).
+- **Next Group C rebuild** — publishes **Turkey (`TR`)** alongside **`v0.2.76`** main-road upgrades for **`SE`, `EE`, `LV`, `LT`** (`SE 44 → ~422`, `EE 0 → ~14`, `LV 0 → ~42`, `LT 18 → ~90` rest areas; `EE` hotels `13 → ~102`).
+- **TR Booking.com card notice (`v0.2.80`)** — show the "book before entering Turkey" line directly on TR hotel cards as well as in Help.
+- **Test `v0.2.74` / `v0.2.78` on real iPhone & Android devices** (SOS circle taps, route-line taps, `🔍` Help drawer & active-filter bar).
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 
 ## Next

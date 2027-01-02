@@ -19,9 +19,9 @@
   <a href="https://auratir.com/"><img src="https://img.shields.io/badge/Alias-auratir.com-f59e0b?style=flat-square" alt="AuraTIR alias"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg?style=flat-square" alt="showcase-ci"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
-  <img src="https://img.shields.io/badge/Countries-30%20live-2563eb?style=flat-square" alt="30 countries live">
+  <img src="https://img.shields.io/badge/Countries-31%20live-2563eb?style=flat-square" alt="31 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C179%2B%20checks%20(117%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C180%2B%20checks%20(118%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.78`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.79`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.79` + `PR #12`** | **31 European countries live (`BA`!) + `401` rest areas restored + Turkey (`TR`) prepared:** **`BA`** published (**`4` TIR, `50` rest areas, `420` hotels** incl. `319` trunk); **`index.json` `bbox` fix confirmed (`0 / 6,017` rest areas outside!)**. Totals: **`10,481` TIR · `2,290` Safe Pair · `68,537` exit/trunk hotels · `6,017` rest areas (`29` countries)**! **`v0.2.79`** prepares **`TR`** (whole country, Group C, `~49` TIR, `~386` RA, `~2,470` hotels) + Help reminder to book Turkish hotels on Booking.com before crossing the border. **`118/118` smoke · `1,180/1,180` full!** |
 | **`v0.2.78`** | **Help search shows its active filter:** the query, the number of matching sections, and a **Reset** button stay above the text on phones and desktops — no more blank-looking tabs when the mobile search bar is folded away. A tab without matches names itself and links to tabs that have them (plus *Quick answers* on phones); desktop results no longer squeeze the guide out on shorter laptop screens. `showcase/src/dom_actions.js` synced (`resetHelpSearch`). **`117/117` smoke · `1,179/1,179` full!** |
 | **`v0.2.77`** | **Bosnia and Herzegovina (`BA`) prepared, missing rest areas fixed:** about `410` hotels and `50` rest areas expected with the first build (`Group B`, `164 MB`); `30` countries stay live until then. **`401` published rest areas** far from truck parkings return to the map with the next data build (`GR`, `RO`, `IT`, `FI`, `HR`). Border crossings and private flats are left out. **`116/116` smoke · `1,178/1,178` full!** |
 | **`v0.2.76` + `PR #11`** | **30 European countries live (Finland `FI`!) + Nordics/Baltics main-road upgrade:** **`FI`** published (**`103` TIR**, **`909` rest areas — `#1` in Europe!**, `16` Safe Pair, **`689` hotels** incl. `280` trunk!). **`v0.2.76`** enables `trunk` (+ `primary` in `SE`, `LV`, `LT`) rest areas & `trunk` hotels in **`SE, EE, LV, LT`** (samples: **`SE` RA `43 → 422`**, **`LT` `16 → 90`**, **`LV` `0 → 42`**, **`EE` `0 → 14`**, **`EE` hotels `13 → 102`**!) and reads `truck=*` like `hgv=*` (`EE` TIR `26 → 39`!). Totals: **`10,458` TIR · `2,284` Safe Pair · `68,119` exit/trunk hotels · `5,969` rest areas (`28` countries)**! **`115/115` smoke · `1,177/1,177` full!** |
@@ -83,7 +84,7 @@ Existing tools were split between 40-tonne fleet software and tourist hotel maps
 | **13 August 2026** | Domain registered and first public prototype online |
 | **November 2026** | Structured releases (`v0.2.1`), modular JS architecture, multi-country OSM data |
 | **December 2026** | **All 24 / 24 planned European countries live**, **8-country bans + `GVW`**, **6 languages**, **`266 KB` gzip first screen**, **8 PL/DE SEO pages**, live **`/api/feedback`**, honest popup badges |
-| **January 2027** | **30 countries live (`RS`, `MK`, `GR`, `NO`, `IE`, `FI`!)**, **`10,458` TIR parkings**, **`5,969` unconfirmed rest areas** (`28` countries; `FI 909` `#1` in Europe!), **`68,119` exit/trunk hotels**; **`SE / EE / LV / LT` main-road upgrade (`v0.2.76`) queued!** |
+| **January 2027** | **31 countries live (`RS`, `MK`, `GR`, `NO`, `IE`, `FI`, `BA`!)**, **`10,481` TIR parkings**, **`6,017` unconfirmed rest areas** (`29` countries; **`0` outside `bbox`!**), **`68,537` exit/trunk hotels**; **`SE / EE / LV / LT` (`v0.2.76`) & `TR` (`v0.2.79`) queued in Group C!** |
 
 > **One brand, one symbol:** The sunset-to-night teardrop pin combines **location on your route** (pin), **overnight rest** (sleeping figure), and **driving from dusk into night** (gradient).
 
