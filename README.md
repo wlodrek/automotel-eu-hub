@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-28%20live-2563eb?style=flat-square" alt="28 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C175%2B%20checks%20(113%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C176%2B%20checks%20(114%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.74`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.75`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.75`** | **Finland (`FI`) pipeline ready (`30` countries queued!) + `Test 56` corridor-bbox fix:** Group A (`0.78 GB` incl. Åland — balanced `A 10.2 / B 10.0 / C 10.1 GB`), **`trunk` hotels & rest areas + `primary` rest areas ON** (`+237`, `91` north of `65°`!), smart **FI/SV Booking town lookup** (`Pargas`, `Mariehamn` vs `Pietarsaari`, `Tammisaari`), live EU fuel + `2.42 / 2.08 €/l` fallback (`~93` TIR, `~906` rest areas, `~677` hotels, `16` Safe Pair expected!). Also fixes `Test 56` / `sos_point` to compare against `corridorBbox` (unblocking Group B + `IE`) and upgrades `simulate_countries.js` to drop extreme edge objects! **`114/114` smoke · `1,176/1,176` full!** |
 | **`v0.2.74`** | **3 mobile UX fixes (real phone testing!):** **SOS red circle, route line, night zone & shifted corridor line no longer steal taps** (`0/6 → 6/6` under SOS circle, `0/8 → 8/8` on route/window, `0/3 → 3/3` on rest areas over the line — empty route still moves slider!); **collapsible `48 px` Help header on phones (`≤ 768px`)** expands tabs, search, chips & articles over the text via `🔍` (**`312 → 760 px` reading height, `90 %`!**, landscape `40 → 324 px`, active-filter dot, desktop unchanged); stale `1,500 → 6,000` hotel-dot hint fixed ×6. `showcase/src/dom_actions.js` synced (`toggleHelpNav`) |
 | **`v0.2.73`** | **Ireland (`IE`) pipeline ready (`29` countries queued!) + closed/unnamed hotel cleanup:** Group B alongside `UK` — **zero duplicates** (`GB-NIR` vs `ISO3166-1=IE`), **single shared Geofabrik download** (`422 MB` fetched once, deleted after both countries finish!), `trunk` hotels & rest areas ON (`+265` / `+22` for Kerry, Mayo & Donegal), `UK` Booking targeting, live EU fuel + `1.84 / 1.67 €/l` fallback (`~15` TIR, `~61` rest areas, `~864` hotels, `7` Safe Pair expected!). Also drops closed-by-title & generic unnamed hotels (`-24` in current DB). **`112/112` smoke · `1,174/1,174` full!** |
 | **`PR #9` (Group C live!)** | **28 countries live — crossed `10,000` TIR parkings!** Publishes **Norway (`NO`: `1,075` TIR, `193` snow-closure flags, `97` Safe Pair, `792` hotels, `280` rest areas)**, **Greece (`GR`: `19` TIR, `873` exit hotels, `368` rest areas)**, and **North Macedonia (`MK`: `14` TIR, `136` exit hotels, `9` *Trucks only*)** + `v0.2.67–v0.2.72` toilets, showers & locked-yard cleanup across Group C (`IT 502 → 479`, `ES 125 → 117`, `HU 139 → 117`, `SK 116 → 104`, `SE 204 → 195`…). Totals: **`10,564` TIR · `2,334` Safe Pair · `66,532` exit/trunk hotels · `4,428` rest areas (`21` countries)**! |
