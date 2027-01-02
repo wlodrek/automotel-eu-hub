@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **Bosnia & Herzegovina (`BA`) pipeline ready & missing rest areas fixed (`v0.2.77`, `2 Jan 2027`):** Group B (`164 MB`, `trunk` + `primary` hotels & rest areas, `services` on motorways only, Latin names, ref fuel `1.73 / 1.42 €/l` — `~413` hotels, `~50` rest areas, `1` TIR expected; `30` countries stay live until merged). Also fixes country bounding boxes to cover rest areas (**restores `401` published rest areas** in `GR`, `RO`, `IT`, `FI`, `HR` on next build) and filters border crossings & private flats. **`116/116` smoke · `1,178/1,178` full.**
 - **30 countries live — Finland (`FI`) + `SE, EE, LV, LT` main-road upgrade (`PR #11` + `v0.2.76`, `2 Jan 2027`):** published **`FI`** (`103` TIR, **`909` rest areas — `#1` in Europe!**, `16` Safe Pair, `689` hotels incl. `280` trunk) → **`10,458` TIR · `2,284` Safe Pair · `68,119` exit/trunk hotels · `5,969` rest areas (`28` countries)**. `v0.2.76` queues `trunk`/`primary` rest areas & `trunk` hotels in **`SE, EE, LV, LT`** (`SE 43 → 422`, `LT 16 → 90`, `LV 0 → 42`, `EE 0 → 14` RA; `EE` hotels `13 → 102`) + `truck=*` tag support (`EE` TIR `26 → 39`). **`115/115` smoke · `1,177/1,177` full.**
 - **29 countries live — all 3 rotation groups cleaned (`PR #10`, `2 Jan 2027`):** published **Ireland (`IE`: `15` TIR, `7` Safe Pair, `60` rest areas, `864` hotels incl. `265` trunk)** via single cached `422 MB` download with `UK`, plus Group B WC/showers & locked-yard cleanup (`FR 3,195 → 3,043` / `2,111` WC / `231` RA, `NL 219` RA, `UK 141` WC / `101` showers / `62` RA, `BE 56` RA, `LU 4` RA). Totals: **`10,354` TIR · `2,269` Safe Pair · `67,436` exit/trunk hotels · `5,060` rest areas (`27` countries)**!
 - **Finland (`FI`) pipeline ready (`v0.2.75`, `2 Jan 2027`):** Group A (`0.78 GB` incl. Åland, `trunk` hotels/rest areas + `FI` `primary` rest areas `+237`, FI/SV Booking town lookup — `~93` TIR, `~906` rest areas, `~677` hotels, `16` Safe Pair expected!), plus `Test 56` / `sos_point` `corridorBbox` fix unblocking Group B + `IE` (`simulate_countries.js` now drops edge objects!). **`114/114` smoke · `1,176/1,176` full.**
@@ -30,8 +31,8 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
+- **Publish Bosnia & Herzegovina (`BA`)** (Group B rebuild — also restores `401` rest areas outside TIR bboxes).
 - **Next Group C rebuild (`07 Jan` scheduled, or manual)** — publishes **`v0.2.76`** main-road upgrades for **`SE`, `EE`, `LV`, `LT`** (`SE 44 → ~422`, `EE 0 → ~14`, `LV 0 → ~42`, `LT 18 → ~90` rest areas; `EE` hotels `13 → ~102`).
-- **Prepare Bosnia & Herzegovina (`BA`)** (`v0.2.77`) as the next European country.
 - **Test `v0.2.74` on real iPhone & Android devices** (SOS circle taps, route-line taps, `🔍` Help drawer).
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 

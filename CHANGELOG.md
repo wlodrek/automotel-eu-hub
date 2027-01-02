@@ -2,6 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — v0.2.77 (Bosnia and Herzegovina prepared, missing rest areas fixed)
+- **Bosnia and Herzegovina (`BA`) is ready for its first data build.** It is not live yet: **30 countries** stay published until that build is merged. A sample of 2 January 2027 gives about **`413` hotels** and **`50` rest areas** along motorways and main roads (`trunk` + `primary`, `services` only on motorways; reference fuel `1.73 / 1.42 €/l`, `CijeneGoriva.ba`, `01 Jan 2027`).
+- **Truck parking there is barely mapped.** OpenStreetMap has **`1`** public truck parking for the whole country, so the planner will show its *"few parkings known"* notice. If you know one, please add it to OpenStreetMap.
+- **Fixed: some rest areas did not appear on the map.** **`401` of `5,969`** published rest areas lie far from any truck parking — mostly in Greece (`110`), Romania (`87`), Italy (`83`), Finland (`28`), and Croatia (`27`) — and were skipped on some routes because the country bounding box covered only truck parkings. They return with the next data build.
+- **Cleaner lists:** border crossings are no longer shown as rest areas (also cleans `HR`, `RS`, `SI`). Private flats with personal names (`45` in `BA`), care homes, and student residences mapped as guest houses are left out. **`116/116` smoke · `1,178/1,178` full.**
+
 ## 2 January 2027 — v0.2.76 + **PR #11** (**30 countries live — Finland `FI`!** + `SE, EE, LV, LT` main-road upgrade)
 - **Finland (`FI`) published — 30th European country (`PR #11`, `41dcbf0`):** **`103`** TIR parkings (`28` WC, `3` showers, `3` *Customers only*, **`27` *Trucks only***), **`909`** unconfirmed rest areas (**`#1` in Europe**, ahead of `ES 889` and `IT 758`; `99` WC, `1` shower, `351` no toilet), **`16`** *Safe Pair*, and **`689`** exit/trunk hotels (`280` on `trunk`; `46 + 52 KB`).
 - **New 30-country live totals:** **`10,458` TIR parkings** · **`2,284` *Safe Pair*** · **`68,119` exit/trunk hotels** (`1,810` trunk, `62,477` junctions) · **`5,969` unconfirmed rest areas (`28` countries)** · **`3,561,879` open surface lots**. Exit-hotel gzip budget: `2,008 / 4,096 KB` (`49.0 %`). Static PL/DE pages updated automatically.
