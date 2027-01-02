@@ -2,6 +2,16 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — **PR #10** (**29 countries live — Ireland `IE`!** All 3 groups cleaned, **`5,060`** rest areas!)
+- **Ireland (`IE`) published (29th European country!):** **`15`** TIR parkings (`11` WC, `6` showers, `4` *Customers only*, `5` *Trucks only*), **`7`** *Safe Pair*, **`60`** rest areas (`20` WC, `4` showers, `10` no toilet), and **`864`** exit/trunk hotels (`265` on `trunk`; `5 + 63 KB`). Shared Geofabrik `ireland-and-northern-ireland` (`422 MB`) download cached once with zero `GB-NIR`/`IE` duplicates!
+- **Group B upgraded to `v0.2.67–v0.2.73` (`+643` TIR WC, `+225` TIR showers, `268` locked yards removed):**
+  - `FR`: `3,195 → 3,043` TIR (**`2,111` WC**, `279` showers, `146` *Customers only*, `93` *Trucks only*), `552` *Safe Pair*, **`231` rest areas** (`167` WC), `8,409` exit hotels.
+  - `BE`: `252 → 240` TIR (`92` WC, `23` showers, `25` *Trucks only*), `34` *Safe Pair*, **`56` rest areas**, `1,362` exit hotels.
+  - `NL`: `253 → 217` TIR (`87` WC, `9` showers), `74` *Safe Pair*, **`219` rest areas** (`70` WC), `2,424` exit hotels.
+  - `UK`: `232 → 211` TIR (**`141` WC**, **`101` showers**, `29` *Trucks only*), `158` *Safe Pair*, **`62` rest areas** (`30` WC, `17` showers), `5,541` exit hotels.
+  - `LU`: `22 → 18` TIR (`9` WC, `3` showers), `1` *Safe Pair*, **`4` rest areas**, `100` exit hotels.
+- **New 29-country live totals (all 3 groups refreshed!):** **`10,354` TIR parkings** · **`2,269` *Safe Pair*** · **`67,436` exit/trunk hotels** (`1,530` trunk, `61,362` junctions) · **`5,060` unconfirmed rest areas (`27` countries)** · **`3,494,547` open surface lots**. Exit-hotel gzip budget: `1,987 KB` of `4,096 KB` (`48.5 %`). Static PL/DE parking pages automatically updated too.
+
 ## 2 January 2027 — v0.2.75 (Finland `FI` ready — `30` countries queued, corridor-bbox test fix)
 - **Finland (`FI`) added to Group A (`0.78 GB`, `338,500 km²` incl. Åland — balanced groups `A 10.2 / B 10.0 / C 10.1 GB`):** `CEE` Booking targeting, live EU fuel prices + `2.42 / 2.08 €/l` fallback. Includes **`trunk` hotels & rest areas** (`952 km` motorway vs `7,833 km` trunk) plus **`primary` rest areas** in `FI` only (`+237`, `91` north of `65°`!; `primary` hotels excluded).
 - **Smart Finnish / Swedish (`FI/SV`) town resolution:** checked live against Booking — keeps Finnish names where Booking indexes them (*Pietarsaari*, *Tammisaari*, *Karjaa*) and Swedish names where appropriate (*Pargas*, *Mariehamn*; affects `5` hotels).

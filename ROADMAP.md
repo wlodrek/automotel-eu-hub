@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **29 countries live — all 3 rotation groups cleaned (`PR #10`, `2 Jan 2027`):** published **Ireland (`IE`: `15` TIR, `7` Safe Pair, `60` rest areas, `864` hotels incl. `265` trunk)** via single cached `422 MB` download with `UK`, plus Group B WC/showers & locked-yard cleanup (`FR 3,195 → 3,043` / `2,111` WC / `231` RA, `NL 219` RA, `UK 141` WC / `101` showers / `62` RA, `BE 56` RA, `LU 4` RA). Totals: **`10,354` TIR · `2,269` Safe Pair · `67,436` exit/trunk hotels · `5,060` rest areas (`27` countries)**!
 - **Finland (`FI`) pipeline ready (`v0.2.75`, `2 Jan 2027`):** Group A (`0.78 GB` incl. Åland, `trunk` hotels/rest areas + `FI` `primary` rest areas `+237`, FI/SV Booking town lookup — `~93` TIR, `~906` rest areas, `~677` hotels, `16` Safe Pair expected!), plus `Test 56` / `sos_point` `corridorBbox` fix unblocking Group B + `IE` (`simulate_countries.js` now drops edge objects!). **`114/114` smoke · `1,176/1,176` full.**
 - **Mobile UX polish (`v0.2.74`, `1 Jan 2027`):** SOS circle, route line, night zone, shifted window & Safe Pair lines no longer eat taps (`0/6 → 6/6`, `0/8 → 8/8`, `0/3 → 3/3`); collapsible **`48 px`** Help header on phones expands `🔍` panel over text (**`312 → 760 px` / `90 %`**, landscape `40 → 324 px`); `1,500 → 6,000` guide hint fixed ×6; `showcase/src/dom_actions.js` synced (`toggleHelpNav`).
 - **Ireland (`IE`) pipeline ready (`v0.2.73`):** Group B alongside `UK` (`422 MB` shared `ireland-and-northern-ireland` extract fetched once, zero `GB-NIR`/`IE` duplicates, `trunk` hotels & rest areas ON — `~15` TIR, `~61` rest areas, `~864` hotels, `7` Safe Pair expected), plus Europe-wide removal of closed-by-title & bare unnamed hotels (`-24` on rebuild). **`112/112` smoke · `1,174/1,174` full.**
@@ -28,7 +29,7 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 - **Modular UI (`⚙ View`), pinned stays (`📌`), and worked scenarios** ([docs/scenarios.md](docs/scenarios.md)).
 
 ## Now
-- **Run Group B (`FR, BE, NL, LU, UK + IE → 29` countries!)**, then **Group A (`FI → 30` countries!)**.
+- **Run Group A (`FI → 30` countries!)** — brings Finland (`~93` TIR, `~906` rest areas, `~677` hotels, `16` Safe Pair).
 - **Test `v0.2.74` on real iPhone & Android devices** (SOS circle taps, route-line taps, `🔍` Help drawer).
 - **Next data upgrade (`v0.2.76`):** enable `trunk`-road rest areas in **`SE`, `EE`, `LV`, `LT`** (`SE` has `761` mapped rest areas, only `44` shown; `EE` & `LV` currently show `0`!).
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
