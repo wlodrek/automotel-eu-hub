@@ -19,7 +19,7 @@
   <a href="https://auratir.com/"><img src="https://img.shields.io/badge/Alias-auratir.com-f59e0b?style=flat-square" alt="AuraTIR alias"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/showcase-ci.yml/badge.svg?style=flat-square" alt="showcase-ci"></a>
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
-  <img src="https://img.shields.io/badge/Countries-32%20live-2563eb?style=flat-square" alt="32 countries live">
+  <img src="https://img.shields.io/badge/Countries-34%20live-2563eb?style=flat-square" alt="34 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE%20%C2%B7%20ES-0f766e?style=flat-square" alt="7 languages">
   <img src="https://img.shields.io/badge/Tests-1%2C360%2B%20checks%20(121%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
@@ -39,6 +39,7 @@
 
 | Release | Highlight |
 |---|---|
+| **`PR #14`** | **34 European countries live (`ME` & `AL`!):** **`ME` (Montenegro):** `3` TIR, `14` rest areas, `161` hotels (`160` trunk); **`AL` (Albania):** `3` TIR, `29` rest areas, `1` *Safe Pair*, `428` hotels (`254` trunk). Fast **`90 MB`** build (`3m 15s`, green in CI)! Totals: **`10,586` TIR · `2,307` Safe Pair · `72,259` exit/trunk hotels · `6,951` rest areas (`34 / 34` countries, `0` outside `bbox`!)**. Exit-hotel gzip: `2,129 / 4,096 KB` (`52.0 %`). |
 | **`v0.2.82`** | **Español — the 7th language:** the entire interface, PDF route sheet, 20 help scenarios, and glossary in Spanish (also offline), with accent-free help search (*tacografo* finds *tacógrafo*). Try **[automotel.eu/?lang=es](https://automotel.eu/?lang=es)**! Also rejects unknown/comma-separated build arguments (`ME,AL` → `ME AL`) before downloads. `showcase/src/feedback_report.js` synced. **`121/121` smoke · `1,360/1,360` full!** |
 | **`v0.2.81` + `PR #13`** | **32 European countries live (`TR` + `SE/EE/LV/LT` upgrade!) + `ME` & `AL` prepared:** **`TR`** published (**`51` TIR, `385` rest areas, `7` Safe Pair, `2,477` hotels** incl. `1,207` trunk!); **`SE` RA `44 → 445`**, **`LT` `18 → 93`**, **`LV` `0 → 43`**, **`EE` `0 → 14` (+ TIR `27 → 40`, hotels `13 → 104`)**! Crossed **`70,000` hotels (`71,670`)**: **`10,580` TIR · `2,306` Safe Pair · `6,908` rest areas (`32 / 32` countries, `0` outside `bbox`!)**. **`v0.2.81`** prepares **`ME` & `AL`** (`~588` hotels, `~43` RA, `1`/`3` TIR — live next fast `90 MB` build!) + drops `"Airbnb"` & closed rest areas. **`120/120` smoke · `1,182/1,182` full!** |
 | **`v0.2.80`** | **Booking reminder for Turkey:** hotel cards, map popups, *TIR Safe Pair*, empty lists, zone search, and direct routes tell you to book Turkish hotels on Booking.com before you enter the country (6 languages, `BG`/`GR` clean). **`119/119` smoke · `1,181/1,181` full!** |
@@ -87,7 +88,7 @@ Existing tools were split between 40-tonne fleet software and tourist hotel maps
 | **13 August 2026** | Domain registered and first public prototype online |
 | **November 2026** | Structured releases (`v0.2.1`), modular JS architecture, multi-country OSM data |
 | **December 2026** | **All 24 / 24 planned European countries live**, **8-country bans + `GVW`**, **6 languages**, **`266 KB` gzip first screen**, **8 PL/DE SEO pages**, live **`/api/feedback`**, honest popup badges |
-| **January 2027** | **32 countries live (`RS`, `MK`, `GR`, `NO`, `IE`, `FI`, `BA`, `TR`!)**, **`10,580` TIR parkings**, **`6,908` unconfirmed rest areas (`32 / 32` countries, `0` outside `bbox`!)**, **`71,670` exit/trunk hotels**; **`ME` & `AL` (`v0.2.81`) queued (`90 MB` fast build)!** |
+| **January 2027** | **34 countries live (`RS`, `MK`, `GR`, `NO`, `IE`, `FI`, `BA`, `TR`, `ME`, `AL`!)**, **`10,586` TIR parkings**, **`6,951` unconfirmed rest areas (`34 / 34` countries, `0` outside `bbox`!)**, **`72,259` exit/trunk hotels**, **7 languages (incl. `ES`)**; French (`FR`) prepared next! |
 
 > **One brand, one symbol:** The sunset-to-night teardrop pin combines **location on your route** (pin), **overnight rest** (sleeping figure), and **driving from dusk into night** (gradient).
 
@@ -99,12 +100,12 @@ Built offline from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) — *
 
 | Dataset (January 2027) | Live total | Notes |
 |---|---:|---|
-| **Published European countries** | **30** | **`RS`, `MK`, `GR`, `NO`, `IE`, `FI` live!** Next planned: Bosnia & Herzegovina (`BA`) |
-| **TIR truck parkings** | **10,458** | Split dataset — cars, bikes & campers never download it (all 3 groups cleaned of locked yards!) |
-| **Walkable hotels near TIR parkings** | **2,284** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
-| **Unconfirmed motorway rest areas** | **5,969** | Live across `28` countries (**`FI 909`**, `ES 889`, `IT 758`, `RO 529`, `GR 368`, `DE 301`, `NO 280`, `FR 231`, `NL 219`…); separate from TIR counts |
-| **Motorway-exit & trunk-road hotels** | **68,119** | Along **62,477** analyzed motorway junctions (+ `1,810` trunk hotels in `RO`, `NO`, `FI`, `IE` & `BG`) |
-| **Open surface parking lots checked** | **3,561,879** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
+| **Published European countries** | **34** | **All 34 prepared countries live (`ME` & `AL` added in `PR #14`!)** |
+| **TIR truck parkings** | **10,586** | Split dataset — cars, bikes & campers never download it (all 3 groups cleaned of locked yards!) |
+| **Walkable hotels near TIR parkings** | **2,307** | Matched into **TIR Safe Pair** (parking + hotel on foot) |
+| **Unconfirmed motorway rest areas** | **6,951** | Live across **`34 / 34` countries** (**`0` outside `bbox`!**); separate from TIR counts |
+| **Motorway-exit & trunk-road hotels** | **72,259** | Along **65,889** analyzed motorway junctions (+ **`4,427` trunk/primary** hotels) |
+| **Open surface parking lots checked** | **3,597,601** | Used to verify `VAN` / camper surface parking (excludes underground / low-height lots) |
 
 See the full per-country breakdown and coverage warnings in **[docs/countries.md](docs/countries.md)**.
 

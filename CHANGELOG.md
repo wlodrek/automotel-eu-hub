@@ -2,6 +2,12 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — **PR #14** (**34 countries live — Montenegro `ME` & Albania `AL`!**)
+- **Montenegro (`ME`) published — 33rd country (`PR #14`, `07b576d`, fast `90 MB` build in `3m 15s`):** **`3` TIR parkings** (`3` designated), **`14` unconfirmed rest areas**, **`0` *Safe Pair***, and **`161` hotels** (`160` on `trunk`/`primary`; `2 + 12 KB`, `5.2 KB` gz).
+- **Albania (`AL`) published — 34th country (`PR #14`):** **`3` TIR parkings** (`2` designated, `1` allowed), **`29` unconfirmed rest areas**, **`1` *Safe Pair***, and **`428` hotels** (`254` on `trunk`/`primary`; `3 + 31 KB`, `12.5 KB` gz).
+- **New 34-country live totals:** **`10,586` TIR parkings** · **`2,307` *Safe Pair*** · **`72,259` exit/trunk hotels** (`4,427` trunk/primary, `65,889` junctions) · **`6,951` rest areas (`34 / 34` countries, `0` outside `bbox`!)** · **`3,597,601` open surface lots**. Exit-hotel gzip budget: `2,129 / 4,096 KB` (`52.0 %`).
+- Mainly useful for cars, vans, campers & motorbikes in `ME` and `AL` until more truck parkings are added in OpenStreetMap. `4` TIR WC, `2` RA WC & `1` RA shower attached; `1` *Customers only*, `2` *Trucks only*. All country-count texts across all 7 languages & `llms.txt` synced automatically.
+
 ## 2 January 2027 — v0.2.82 (Español — 7th language)
 - **AutoMotel now speaks Spanish.** The whole planner is available in Spanish (`ES`): the interface, the PDF route sheet, all `20` help scenarios, and the `21`-entry glossary. Choose **ES** in the language menu or open [automotel.eu/?lang=es](https://automotel.eu/?lang=es). That makes **7 languages**, and all of them work offline.
 - **Written for drivers in Spain:** *tacógrafo*, *doble tripulación*, *gálibo*, *MMA*, *Gasóleo A*, *TIR Safe Pair*. The tachograph rules in the Spanish help match the full depth of the other languages.
