@@ -2,6 +2,11 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — v0.2.78 (Help search shows its active filter)
+- **You can see when the help is filtered.** A compact status bar above the text shows your search query, how many sections match on the current tab, and a **Reset** button — on phones and desktops alike. Previously, when the mobile search panel collapsed, a tab with zero matches looked empty.
+- **No more blank tabs.** A tab without matches says so and links directly to the tabs that have them (with match counts). On phones it also links to **Quick answers**. Switching tabs keeps the filter active; resetting keeps your reading position.
+- **More room for the text on laptops:** search results are capped so they no longer squeeze the guide text out of shorter screens (≥ 25 % of viewport reserved). Public showcase synced (`dom_actions.js`: `resetHelpSearch`, **`26/26` hub tests**). **`117/117` smoke · `1,179/1,179` full.**
+
 ## 2 January 2027 — v0.2.77 (Bosnia and Herzegovina prepared, missing rest areas fixed)
 - **Bosnia and Herzegovina (`BA`) is ready for its first data build.** It is not live yet: **30 countries** stay published until that build is merged. A sample of 2 January 2027 gives about **`413` hotels** and **`50` rest areas** along motorways and main roads (`trunk` + `primary`, `services` only on motorways; reference fuel `1.73 / 1.42 €/l`, `CijeneGoriva.ba`, `01 Jan 2027`).
 - **Truck parking there is barely mapped.** OpenStreetMap has **`1`** public truck parking for the whole country, so the planner will show its *"few parkings known"* notice. If you know one, please add it to OpenStreetMap.

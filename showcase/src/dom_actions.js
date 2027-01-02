@@ -114,6 +114,7 @@ const DOM_ACTIONS = Object.freeze({
     setGuideTab: "string",
     toggleHelpNav: "none",           // v0.2.74: «🔍» в шапке справки на телефоне (user_guides.js)
     onHelpSearchInput: "value",
+    resetHelpSearch: "none",         // v0.2.78: «Сбросить» в плашке фильтра справки (user_guides.js)
     closeRadiusExpandModal: "boolean",
     confirmRadiusExpand: "none",
     acceptCookies: "none"
