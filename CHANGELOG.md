@@ -2,6 +2,14 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — v0.2.76 + **PR #11** (**30 countries live — Finland `FI`!** + `SE, EE, LV, LT` main-road upgrade)
+- **Finland (`FI`) published — 30th European country (`PR #11`, `41dcbf0`):** **`103`** TIR parkings (`28` WC, `3` showers, `3` *Customers only*, **`27` *Trucks only***), **`909`** unconfirmed rest areas (**`#1` in Europe**, ahead of `ES 889` and `IT 758`; `99` WC, `1` shower, `351` no toilet), **`16`** *Safe Pair*, and **`689`** exit/trunk hotels (`280` on `trunk`; `46 + 52 KB`).
+- **New 30-country live totals:** **`10,458` TIR parkings** · **`2,284` *Safe Pair*** · **`68,119` exit/trunk hotels** (`1,810` trunk, `62,477` junctions) · **`5,969` unconfirmed rest areas (`28` countries)** · **`3,561,879` open surface lots**. Exit-hotel gzip budget: `2,008 / 4,096 KB` (`49.0 %`). Static PL/DE pages updated automatically.
+- **Sweden & Baltic states main-road upgrade (`v0.2.76`, takes effect on next Group C rebuild):** enables `trunk` rest areas and `trunk` hotels in **`SE, EE, LV, LT`**, plus `primary` rest areas in **`SE` (`+107`), `LV` (`+18`), and `LT` (`+33`)** (excluded in `EE` — would only add `5` Tallinn stations). Overpass sample jumps (`02 Jan 2027`):
+  - **Rest areas:** `SE` **`43 → 422`**, `LT` **`16 → 90`**, `LV` **`0 → 42`**, `EE` **`0 → 14`**.
+  - **Hotels:** `SE` `1,142 → 1,419`, `LT` `224 → 335`, `LV` `41 → 210`, **`EE` `13 → 102`**.
+  - Also treats OSM `truck=*` like `hgv=*` (when `hgv` is unset — rescues a third of Estonia's TIR parkings: **`26 → 39`**!) and filters local car washes, tyre shops, forest picnic spots (`LT/LV/EE`), shelters, and hostels. First screen stays **`276 KB` gzip**; **`115/115` smoke · `1,177/1,177` full**.
+
 ## 2 January 2027 — **PR #10** (**29 countries live — Ireland `IE`!** All 3 groups cleaned, **`5,060`** rest areas!)
 - **Ireland (`IE`) published (29th European country!):** **`15`** TIR parkings (`11` WC, `6` showers, `4` *Customers only*, `5` *Trucks only*), **`7`** *Safe Pair*, **`60`** rest areas (`20` WC, `4` showers, `10` no toilet), and **`864`** exit/trunk hotels (`265` on `trunk`; `5 + 63 KB`). Shared Geofabrik `ireland-and-northern-ireland` (`422 MB`) download cached once with zero `GB-NIR`/`IE` duplicates!
 - **Group B upgraded to `v0.2.67–v0.2.73` (`+643` TIR WC, `+225` TIR showers, `268` locked yards removed):**
