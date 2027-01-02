@@ -2,6 +2,17 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — v0.2.81 + **PR #13** (**32 countries live — `TR` + `SE/EE/LV/LT` upgrade!** + **`ME` & `AL` prepared**)
+- **Turkey (`TR`) published — 32nd country (`PR #13`, `2061e0a`, `48 min`, `3.75 MB/s`):** **`51` TIR parkings** (`21` WC, `4` *Customers only*, `4` *Trucks only*), **`385` unconfirmed rest areas** (`61` WC), **`7` *Safe Pair***, and **`2,477` hotels** (`1,207` on `trunk`; `25 + 183 KB`).
+- **Sweden & Baltic states main-road upgrade live (`v0.2.76`):**
+  - `SE`: rest areas **`44 → 445` (`+401`!)**, hotels **`1,143 → 1,432` (`+297`)**.
+  - `LT`: rest areas **`18 → 93` (`+75`!)**, hotels **`225 → 338` (`+115`)**.
+  - `LV`: rest areas **`0 → 43` (`+43`!)**, hotels **`41 → 217` (`+176`)**.
+  - `EE`: TIR **`27 → 40` (`+13`!)**, rest areas **`0 → 14` (`+14`!)**, *Safe Pair* **`5 → 9`**, hotels **`13 → 104` (`+91`!)**.
+- **New 32-country live totals (crossed `70,000` hotels!):** **`10,580` TIR parkings** · **`2,306` *Safe Pair*** · **`71,670` exit/trunk hotels** (`4,013` trunk, `65,749` junctions) · **`6,908` rest areas (`32 / 32` countries, `0` outside `bbox`!)** · **`3,593,087` open surface lots**. Exit-hotel gzip budget: `2,112 / 4,096 KB` (`51.6 %`).
+- **Montenegro (`ME`) and Albania (`AL`) are ready for their first data build (`v0.2.81`, Group B, `35 + 55 MB`):** not live yet (`32` countries stay published until that build is merged). Sample of 2 January 2027 gives about **`161` hotels / `14` rest areas / `1` TIR** in `ME` and **`427` hotels / `29` rest areas / `3` TIR / `1` *Safe Pair*** in `AL` (mainly useful for cars, vans, campers & motorbikes until more truck parkings are added in OSM).
+- **Cleaner lists in every country:** closed rest areas (`closed=yes`), children's camps, and places with *"Airbnb"* in the name (`16` entries across `9` countries) are left out. Petrol stations mapped as rest areas on ordinary roads are excluded in `ME` and `AL`. **`120/120` smoke · `1,182/1,182` full.**
+
 ## 2 January 2027 — v0.2.80 (Booking reminder for Turkey)
 - **Book Turkish hotels before you enter Turkey.** Booking.com does not offer hotels in Turkey to people who are in the country, because of a 2017 court ruling. The reminder now appears right above the Booking.com button: on hotel cards, in map popups, in *TIR Safe Pair*, in empty lists, zone search, and direct-route summaries.
 - **Only where it applies.** Hotels across the border in Bulgaria (`BG`) and Greece (`GR`) do not show it (checked at Edirne / Svilengrad / Orestiada). Available in all 6 languages; high-contrast styling (≥ 7:1) without inline styles. **`119/119` smoke · `1,181/1,181` full.**

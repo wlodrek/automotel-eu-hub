@@ -2,25 +2,25 @@
 
 Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenStreetMap contributors, ODbL 1.0) in three rotating country groups (Monday & Thursday). Each country is refreshed roughly every 10 days.
 
-## Live totals (2 January 2027 — **31 countries live**)
+## Live totals (2 January 2027 — **32 countries live**)
 
 | Metric | Live count |
 |---|---:|
-| Published European countries | **31** *(`RS`, `MK`, `GR`, `NO`, `IE`, `FI`, `BA` live!)* |
-| TIR truck parkings (split payload, never downloaded by cars/bikes) | **10,481** |
-| Walkable hotels near TIR parkings (*Safe Pair* candidates) | **2,290** |
-| Unconfirmed rest areas (separate layer, excluded from density / *Safe Pair*) | **6,017** *(29 countries live; **`0` outside `bbox`!**)* |
-| Motorway-exit & trunk-road corridor hotels | **68,537** *(`2,129` on `trunk`/`primary` in `RO`, `NO`, `FI`, `IE`, `BG`, `BA`)* |
-| Motorway junctions analyzed | **62,570** |
-| Open surface parking lots checked (VAN / camper verification) | **3,568,118** |
+| Published European countries | **32** *(`RS`, `MK`, `GR`, `NO`, `IE`, `FI`, `BA`, `TR` live!)* |
+| TIR truck parkings (split payload, never downloaded by cars/bikes) | **10,580** |
+| Walkable hotels near TIR parkings (*Safe Pair* candidates) | **2,306** |
+| Unconfirmed rest areas (separate layer, excluded from density / *Safe Pair*) | **6,908** *(**`32 / 32` countries**, **`0` outside `bbox`!**)* |
+| Motorway-exit & trunk-road corridor hotels | **71,670** *(`4,013` on `trunk`/`primary`)* |
+| Motorway junctions analyzed | **65,749** |
+| Open surface parking lots checked (VAN / camper verification) | **3,593,087** |
 
 ## Rotation groups
 
 | Group | Countries |
 |---|---|
 | **A** | Germany (`DE`), Austria (`AT`), Switzerland (`CH`), Czechia (`CZ`), Poland (`PL`), **Finland (`FI`)** |
-| **B** | France (`FR`), Belgium (`BE`), Netherlands (`NL`), Luxembourg (`LU`), United Kingdom (`UK`), **Ireland (`IE`)**, **Bosnia and Herzegovina (`BA`)** |
-| **C** | Spain (`ES`), Portugal (`PT`), Italy (`IT`), Hungary (`HU`), Slovakia (`SK`), Slovenia (`SI`), Croatia (`HR`), Romania (`RO`), Bulgaria (`BG`), **Serbia (`RS`)**, **North Macedonia (`MK`)**, **Greece (`GR`)**, **Norway (`NO`)**, **Turkey (`TR`, first build pending)**, Lithuania (`LT`), Latvia (`LV`), Estonia (`EE`), Denmark (`DK`), Sweden (`SE`) |
+| **B** | France (`FR`), Belgium (`BE`), Netherlands (`NL`), Luxembourg (`LU`), United Kingdom (`UK`), **Ireland (`IE`)**, **Bosnia and Herzegovina (`BA`)**, **Montenegro (`ME`, pending)**, **Albania (`AL`, pending)** |
+| **C** | Spain (`ES`), Portugal (`PT`), Italy (`IT`), Hungary (`HU`), Slovakia (`SK`), Slovenia (`SI`), Croatia (`HR`), Romania (`RO`), Bulgaria (`BG`), **Serbia (`RS`)**, **North Macedonia (`MK`)**, **Greece (`GR`)**, **Norway (`NO`)**, **Turkey (`TR`)**, Lithuania (`LT`), Latvia (`LV`), Estonia (`EE`), Denmark (`DK`), Sweden (`SE`) |
 
 ## Per-country published dataset
 
@@ -39,24 +39,25 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
 | `UK` United Kingdom | B | 212 | 158 | 5,541 | 62 | `low` |
 | `IE` Ireland | B | 15 | 7 | 864 | 60 | `low` *(`+ trunk`)* |
 | `BA` Bosnia and Herzegovina | B | **4** | **0** | **420** | **50** | `low` *(new — `+ trunk/primary`)* |
-| `NO` Norway | C | **1,075** | **97** | **792** | **280** | `low` *(new — `193` snow flags, `+ trunk`)* |
-| `IT` Italy | C | 479 | 124 | 10,077 | 758 | `low` *(warning shown)* |
-| `ES` Spain | C | 117 | 55 | 6,874 | 889 | `low` *(warning shown)* |
-| `PT` Portugal | C | 136 | 98 | 1,742 | 59 | `low` |
-| `SE` Sweden | C | 195 | 43 | 1,143 | 44 | `low` |
-| `HU` Hungary | C | 117 | 13 | 885 | 171 | `low` |
-| `SK` Slovakia | C | 104 | 46 | 653 | 48 | `low` |
+| `NO` Norway | C | 1,076 | 97 | 791 | 279 | `low` *(`193` snow flags, `+ trunk`)* |
+| `IT` Italy | C | 487 | 124 | 10,075 | 755 | `low` *(warning shown)* |
+| `ES` Spain | C | 123 | 55 | 6,872 | 889 | `low` *(warning shown)* |
+| `PT` Portugal | C | 137 | 98 | 1,742 | 59 | `low` |
+| `SE` Sweden | C | 196 | 43 | **1,432** | **445** | `low` *(`+ trunk/primary` RA)* |
+| `HU` Hungary | C | 121 | 13 | 885 | 168 | `low` |
+| `SK` Slovakia | C | 107 | 46 | 653 | 47 | `low` |
 | `DK` Denmark | C | 103 | 16 | 401 | 57 | `low` |
-| `HR` Croatia | C | 52 | 3 | 475 | 145 | `low` |
-| `BG` Bulgaria | C | 51 | 9 | 298 | 169 | `low` *(+ trunk roads)* |
-| `RO` Romania | C | 53 | 19 | 1,249 | **529** | `low` *(+ trunk hotels & rest areas)* |
-| `GR` Greece | C | **19** | **2** | **873** | **368** | `low` *(new — `+ trunk` rest areas)* |
-| `RS` Serbia | C | 14 | 9 | 318 | 128 | `low` |
-| `MK` North Macedonia | C | **14** | **0** | **136** | **2** | `low` *(new — `9` Trucks only)* |
-| `SI` Slovenia | C | 22 | 4 | 384 | 73 | `low` |
-| `LV` Latvia | C | 21 | 1 | 41 | 0 | `low` |
-| `LT` Lithuania | C | 18 | 2 | 225 | 18 | `low` |
-| `EE` Estonia | C | 27 | 5 | 13 | 0 | `low` |
+| `HR` Croatia | C | 59 | 4 | 473 | 137 | `low` |
+| `BG` Bulgaria | C | 53 | 10 | 297 | 167 | `low` *(+ trunk roads)* |
+| `RO` Romania | C | 54 | 19 | 1,249 | **529** | `low` *(+ trunk hotels & rest areas)* |
+| `GR` Greece | C | 19 | 2 | 872 | 368 | `low` *(+ trunk RA)* |
+| `RS` Serbia | C | 14 | 9 | 317 | 122 | `low` |
+| `MK` North Macedonia | C | 14 | 0 | 136 | 2 | `low` *(`9` Trucks only)* |
+| `TR` Turkey | C | **51** | **7** | **2,477** | **385** | `low` *(new — `+ trunk`, whole country)* |
+| `SI` Slovenia | C | 23 | 7 | 381 | 70 | `low` |
+| `LV` Latvia | C | 21 | 1 | **217** | **43** | `low` *(`+ trunk/primary` RA)* |
+| `LT` Lithuania | C | 18 | 2 | **338** | **93** | `low` *(`+ trunk/primary` RA)* |
+| `EE` Estonia | C | **40** | **9** | **104** | **14** | `low` *(`truck=*` + `trunk`)* |
 
 ## Current notes
 - **Switzerland (`CH`) is now live** (`111` TIR parkings, `50` walkable Safe Pair hotels, `1,863` exit hotels, `2.69/1000 km²` → honest low-coverage warning displayed just like `PL` and `CZ`).
@@ -71,10 +72,10 @@ Truck-parking and corridor-hotel data is built from **OpenStreetMap** (© OpenSt
   - **`MK`:** `14` TIR (`2` WC, **`9` *Trucks only***), `0` *Safe Pair*, `136` exit hotels, `2` rest areas, ERC ref fuel `1.42 / 1.39 €/l`.
 - **Ireland (`IE`) is now live (2 Jan 2027, PR #10):** `15` TIR (`11` WC, `6` showers, `4` *Customers only*, `5` *Trucks only*), `7` *Safe Pair*, `60` rest areas (`20` WC, `4` showers), `864` hotels (`265` trunk), shared `422 MB` download with `UK` cached once (`GB-NIR` vs `IE`, zero duplicates).
 - **Finland (`FI`) is now live (2 Jan 2027, PR #11):** `103` TIR (`28` WC, `3` showers, `3` *Customers only*, **`27` *Trucks only***), **`909` rest areas (`#1` in Europe!**; `99` WC, `1` shower, `351` no toilet), `16` *Safe Pair*, `689` hotels (`280` trunk), live EU fuel + `2.42 / 2.08 €/l` fallback.
-- **Sweden & Baltic states main-road upgrade (`v0.2.76`, pending next Group C rebuild):** enables `trunk` hotels & rest areas in `SE, EE, LV, LT` (+ `primary` rest areas in `SE, LV, LT`) and treats `truck=*` like `hgv=*` (`SE 43 → ~422`, `LT 16 → ~90`, `LV 0 → ~42`, `EE 0 → ~14` RA; `EE` hotels `13 → ~102`, `EE` TIR `26 → ~39`).
-- **Bosnia and Herzegovina (`BA`) is now live (`PR #12`, Group B):** **`4`** TIR parkings, **`50`** rest areas (`1` WC, `1` no toilet), **`0`** *Safe Pair*, and **`420`** hotels (`319` on `trunk`/`primary`). All **`6,017`** published rest areas now sit inside their country `bbox` (`0` outside — **`401` restored** across `GR`, `RO`, `IT`, `FI`, `HR`!).
-- **Turkey (`TR`) — first build pending (`v0.2.79`, Group C):** whole country (`659 MB`), expected **`49` truck parkings**, about **`386` rest areas**, **`2,470` hotels**, and **`8` *Safe Pair***. Truck parkings are thinly mapped, so the planner shows its *"few parkings known"* notice. Fuel prices are reference values (`1.55 / 1.42 €/l`, `02 Jan 2027`). Reminder: Booking.com does not offer Turkish hotels to users inside Turkey (2017 ruling) — book before crossing the border.
-- **Outside these countries:** routes can still be planned (e.g. Albania, Montenegro) — the app clearly flags missing truck-parking coverage and advises following road signs.
+- **Turkey (`TR`) is now live (`PR #13`, Group C):** whole country (`659 MB`), **`51` TIR parkings** (`21` WC, `4` *Customers only*, `4` *Trucks only*), **`385` rest areas** (`61` WC), **`7` *Safe Pair***, and **`2,477` hotels** (`1,207` on `trunk`). Reference fuel prices (`1.55 / 1.42 €/l`, `02 Jan 2027`). Reminder: Booking.com does not offer Turkish hotels to users inside Turkey (2017 ruling) — book before crossing the border.
+- **Sweden & Baltic states main-road upgrade is now live (`PR #13`):** **`SE` `44 → 445` RA (`1,143 → 1,432` hotels)**, **`LT` `18 → 93` RA (`225 → 338` hotels)**, **`LV` `0 → 43` RA (`41 → 217` hotels)**, **`EE` `0 → 14` RA, TIR `27 → 40`, hotels `13 → 104`**. All **`32 / 32`** countries now include rest areas (**`6,908`** total, **`0` outside `bbox`**).
+- **Montenegro (`ME`) and Albania (`AL`) — first build pending (`v0.2.81`, Group B, `35 + 55 MB`):** sample gives `161` hotels / `14` RA / `1` TIR (`ME`) and `427` hotels / `29` RA / `3` TIR / `1` *Safe Pair* (`AL`); mainly useful for cars, vans, campers & motorbikes until more truck parkings are added in OSM.
+- **Outside these countries:** routes can still be planned (e.g. Moldova, Ukraine) — the app clearly flags missing truck-parking coverage and advises following road signs.
 
 ## Found wrong or missing data?
 Open a **[Data issue](https://github.com/wlodrek/automotel-eu-hub/issues/new?template=data_issue.yml)**. Fixes are best added directly in OpenStreetMap — the next scheduled rotation picks them up automatically for everyone.
