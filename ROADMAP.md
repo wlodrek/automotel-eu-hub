@@ -3,6 +3,7 @@
 These are plans, not promises. Priorities change with your feedback, so vote with a 👍 on issues that matter to you.
 
 ## Completed recently (December 2026 – January 2027)
+- **Turkey Booking.com card reminder (`v0.2.80`, `2 Jan 2027`):** single helper shows *"book before entering Turkey"* directly above Booking.com buttons on TR hotel cards, map popups, *TIR Safe Pair*, empty lists, zone search & direct routes (`6` languages, `BG`/`GR` clean, ≥ 7:1 contrast). **`119/119` smoke · `1,181/1,181` full.**
 - **31 countries live (`BA`!) + `401` rest areas restored & Turkey (`TR`) prepared (`PR #12` + `v0.2.79`, `2 Jan 2027`):** published **`BA`** (`4` TIR, `50` RA, `420` hotels incl. `319` trunk) → **`10,481` TIR · `2,290` Safe Pair · `68,537` exit/trunk hotels · `6,017` rest areas (`29` countries, `0` outside `bbox`!)**. `v0.2.79` prepares **`TR`** (whole country, Group C, `~49` TIR, `~386` RA, `~2,470` hotels, Booking-before-border help notice). **`118/118` smoke · `1,180/1,180` full.**
 - **Help search active-filter bar (`v0.2.78`, `2 Jan 2027`):** compact status bar above the guide text shows the active query, match count, and **Reset** button on phones and desktops; empty tabs link to matching tabs (and *Quick answers* on phones); desktop results capped to preserve ≥ 25 % reading height; `showcase/src/dom_actions.js` synced (`resetHelpSearch`). **`117/117` smoke · `1,179/1,179` full.**
 - **Bosnia & Herzegovina (`BA`) pipeline ready & missing rest areas fixed (`v0.2.77`, `2 Jan 2027`):** Group B (`164 MB`, `trunk` + `primary` hotels & rest areas, `services` on motorways only, Latin names, ref fuel `1.73 / 1.42 €/l` — `~413` hotels, `~50` rest areas, `1` TIR expected; `30` countries stay live until merged). Also fixes country bounding boxes to cover rest areas (**restores `401` published rest areas** in `GR`, `RO`, `IT`, `FI`, `HR` on next build) and filters border crossings & private flats. **`116/116` smoke · `1,178/1,178` full.**
@@ -34,7 +35,6 @@ These are plans, not promises. Priorities change with your feedback, so vote wit
 
 ## Now
 - **Next Group C rebuild** — publishes **Turkey (`TR`)** alongside **`v0.2.76`** main-road upgrades for **`SE`, `EE`, `LV`, `LT`** (`SE 44 → ~422`, `EE 0 → ~14`, `LV 0 → ~42`, `LT 18 → ~90` rest areas; `EE` hotels `13 → ~102`).
-- **TR Booking.com card notice (`v0.2.80`)** — show the "book before entering Turkey" line directly on TR hotel cards as well as in Help.
 - **Test `v0.2.74` / `v0.2.78` on real iPhone & Android devices** (SOS circle taps, route-line taps, `🔍` Help drawer & active-filter bar).
 - **Gather Google Search Console & real-world usage metrics** (2–4 weeks after launching the 8 PL/DE pages).
 

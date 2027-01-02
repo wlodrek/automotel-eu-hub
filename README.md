@@ -21,7 +21,7 @@
   <a href="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml"><img src="https://github.com/wlodrek/automotel-eu-hub/actions/workflows/leak-guard.yml/badge.svg?style=flat-square" alt="Leak guard"></a>
   <img src="https://img.shields.io/badge/Countries-31%20live-2563eb?style=flat-square" alt="31 countries live">
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PL%20%C2%B7%20DE%20%C2%B7%20RU%20%C2%B7%20UK%20%C2%B7%20BE-0f766e?style=flat-square" alt="6 languages">
-  <img src="https://img.shields.io/badge/Tests-1%2C180%2B%20checks%20(118%20smoke)-16a34a?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1%2C181%2B%20checks%20(119%20smoke)-16a34a?style=flat-square" alt="Tests">
 </p>
 
 <p align="center">
@@ -35,10 +35,11 @@
 
 ---
 
-## Latest highlights (`v0.2.54 → v0.2.79`, December 2026 – January 2027)
+## Latest highlights (`v0.2.54 → v0.2.80`, December 2026 – January 2027)
 
 | Release | Highlight |
 |---|---|
+| **`v0.2.80`** | **Booking reminder for Turkey:** hotel cards, map popups, *TIR Safe Pair*, empty lists, zone search, and direct routes tell you to book Turkish hotels on Booking.com before you enter the country (6 languages, `BG`/`GR` clean). **`119/119` smoke · `1,181/1,181` full!** |
 | **`v0.2.79` + `PR #12`** | **31 European countries live (`BA`!) + `401` rest areas restored + Turkey (`TR`) prepared:** **`BA`** published (**`4` TIR, `50` rest areas, `420` hotels** incl. `319` trunk); **`index.json` `bbox` fix confirmed (`0 / 6,017` rest areas outside!)**. Totals: **`10,481` TIR · `2,290` Safe Pair · `68,537` exit/trunk hotels · `6,017` rest areas (`29` countries)**! **`v0.2.79`** prepares **`TR`** (whole country, Group C, `~49` TIR, `~386` RA, `~2,470` hotels) + Help reminder to book Turkish hotels on Booking.com before crossing the border. **`118/118` smoke · `1,180/1,180` full!** |
 | **`v0.2.78`** | **Help search shows its active filter:** the query, the number of matching sections, and a **Reset** button stay above the text on phones and desktops — no more blank-looking tabs when the mobile search bar is folded away. A tab without matches names itself and links to tabs that have them (plus *Quick answers* on phones); desktop results no longer squeeze the guide out on shorter laptop screens. `showcase/src/dom_actions.js` synced (`resetHelpSearch`). **`117/117` smoke · `1,179/1,179` full!** |
 | **`v0.2.77`** | **Bosnia and Herzegovina (`BA`) prepared, missing rest areas fixed:** about `410` hotels and `50` rest areas expected with the first build (`Group B`, `164 MB`); `30` countries stay live until then. **`401` published rest areas** far from truck parkings return to the map with the next data build (`GR`, `RO`, `IT`, `FI`, `HR`). Border crossings and private flats are left out. **`116/116` smoke · `1,178/1,178` full!** |

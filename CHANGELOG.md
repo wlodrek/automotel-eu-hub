@@ -2,6 +2,10 @@
 
 User-facing changes of the planner at automotel.eu / auratir.com. Newest first.
 
+## 2 January 2027 — v0.2.80 (Booking reminder for Turkey)
+- **Book Turkish hotels before you enter Turkey.** Booking.com does not offer hotels in Turkey to people who are in the country, because of a 2017 court ruling. The reminder now appears right above the Booking.com button: on hotel cards, in map popups, in *TIR Safe Pair*, in empty lists, zone search, and direct-route summaries.
+- **Only where it applies.** Hotels across the border in Bulgaria (`BG`) and Greece (`GR`) do not show it (checked at Edirne / Svilengrad / Orestiada). Available in all 6 languages; high-contrast styling (≥ 7:1) without inline styles. **`119/119` smoke · `1,181/1,181` full.**
+
 ## 2 January 2027 — v0.2.79 + **PR #12** (**31 countries live — `BA`!** + **`401`** rest areas restored + **Turkey `TR` prepared**)
 - **Bosnia and Herzegovina (`BA`) published — 31st European country (`PR #12`, `a6a5eb9`):** **`4`** TIR parkings, **`50`** unconfirmed rest areas (`1` WC, `1` no toilet), **`0`** *Safe Pair*, and **`420`** exit/trunk hotels (`319` on `trunk`/`primary`; `4 + 31 KB`). Group B refreshed (`FR 3,056` / `2,116` WC / `229` RA, `BE 241`, `NL 221`, `UK 212`, `IE 15` / `422 MB` cached once, `LU 18`).
 - **`401` missing rest areas restored:** verified **`0` of `6,017`** published rest areas now lie outside `index.json` country bounding boxes (previously `401` across `GR 110`, `RO 87`, `IT 83`, `FI 28`, `HR 27`).
